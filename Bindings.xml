@@ -1,0 +1,17 @@
+<Bindings>
+    <Binding name="NEMUISWAP_TOGGLE" header="NEMUISWAP" category="ADDONS">
+        if NemUISwap and NemUISwap.ToggleMode then NemUISwap:ToggleMode() end
+    </Binding>
+    <Binding name="NEMUISWAP_PVE" category="ADDONS">
+        if NemUISwap and NemUISwap.ApplyMode then NemUISwap:ApplyMode("pve", not NemUISwap.ShouldDirectReload or NemUISwap:ShouldDirectReload()) end
+    </Binding>
+    <Binding name="NEMUISWAP_PVP" category="ADDONS">
+        if NemUISwap and NemUISwap.ApplyMode then NemUISwap:ApplyMode("pvp", not NemUISwap.ShouldDirectReload or NemUISwap:ShouldDirectReload()) end
+    </Binding>
+    <Binding name="NEMUISWAP_MANAGER" category="ADDONS">
+        if SlashCmdList and SlashCmdList["NEMADDONS"] then SlashCmdList["NEMADDONS"]("") end
+    </Binding>
+    <Binding name="NEMUISWAP_OPTIONS" category="ADDONS">
+        if NemUISwap and NemUISwap.OpenOptions then NemUISwap:OpenOptions() end
+    </Binding>
+</Bindings>

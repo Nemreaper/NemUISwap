@@ -1,0 +1,45 @@
+## Interface: 120105, 120200, 120107, 120100, 120007, 120005, 120001
+## Title: Nem: UI Swap
+## Notes: One-click PvE/PvP UI swapper (addons, profiles, CVars, Edit Mode) with built-in Addon Manager and optional setup. Type /nemui.
+## Category-enUS: Miscellaneous
+## IconTexture: Interface\AddOns\NemUISwap\Media\minimap-neutral
+## AddonCompartmentFunc: NemUISwap_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: NemUISwap_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: NemUISwap_OnAddonCompartmentLeave
+## Author: Nemreaper
+## Version: 12.1.21
+## OptionalDeps: LibSharedMedia-3.0, SharedMedia
+## SavedVariables: NemUISwapSV, NemUISwapBackupSV, NemDiagnosticsDB
+## X-License: MIT
+## X-Credits: Addon set format compatible with SimpleAddonManager by Eliote (MIT)
+
+Libs\LibStub\LibStub.lua
+Libs\LibSerialize\LibSerialize.lua
+Libs\LibDeflate\LibDeflate.lua
+Libs\LibDeflate\LibDeflateBounded.lua
+
+NemFramework.lua
+NemDiagnostics.lua
+
+Locales\Locale.lua
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\esMX.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\koKR.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+
+NemAddonSetCodec.lua
+NemAddonManager.lua
+NemAddonManagerUI.lua
+
+NemUIInstallerEngine.lua
+Data\Data.xml
+NemUIInstallerWriters.lua
+NemUISetupUI.lua
+NemUISwap.lua
