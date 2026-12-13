@@ -701,6 +701,39 @@ local function IsCharacterStoredCVar(name)
     return FALLBACK_CHAR_CVARS[name] == true
 end
 
+local function IsRogue()
+    return ns.PlayerClass() == (ns.Data.meta and ns.Data.meta.sourceClass)
+end
+
+local function ApplyCooldownViewerLayout(data)
+    if InCombatLockdown and InCombatLockdown() then
+        return false, "in combat"
+    end
+    if not IsPlainString(data) then
+        return false, "layout data unreadable"
+    end
+    local cv = _G.C_CooldownViewer
+    if not (cv and cv.SetLayoutData) then
+        return false, "Cooldown Viewer API unavailable"
+    end
+    if type(cv.IsCooldownViewerAvailable) == "function" then
+        local availOk, isAvailable, failureReason = pcall(cv.IsCooldownViewerAvailable)
+        if not availOk then
+            return false, tostring(isAvailable)
+        end
+        if isAvailable == false then
+            return false, tostring(failureReason or "Cooldown Viewer unavailable")
+        end
+    end
+    -- Pass 1 arg only: on 12.2+, autoReload defaults to false so SetLayoutData never triggers
+    -- a premature reload before sv.installed/sv.verify/HandOff complete.
+    local ok, err = pcall(cv.SetLayoutData, data)
+    if not ok then
+        return false, tostring(err)
+    end
+    return true
+end
+
 function ns.BackupCharacter(charKey, selectedAddons, options)
     local key = charKey or ns.DashKey()
     local backups = GetBackupContainer()
@@ -717,9 +750,10 @@ function ns.BackupCharacter(charKey, selectedAddons, options)
             end
         end
     end
-    if options and options.rogue == true and b.cdm == nil and _G.C_CooldownViewer and _G.C_CooldownViewer.GetLayoutData then
+    if options and options.rogue == true and IsRogue() and b.cdm == nil
+        and _G.C_CooldownViewer and _G.C_CooldownViewer.GetLayoutData then
         local ok, data = pcall(_G.C_CooldownViewer.GetLayoutData)
-        if ok and data ~= nil then b.cdm = data end
+        if ok and IsPlainString(data) then b.cdm = data end
     end
     if b.cvars == nil then
         b.cvars = {
@@ -858,10 +892,6 @@ function ns.WriteAccount(selectedAddons, options)
     end
 end
 
-local function IsRogue()
-    return ns.PlayerClass() == (ns.Data.meta and ns.Data.meta.sourceClass)
-end
-
 function ns.WriteCharacter(charKey, selectedAddons, options)
     for addon, payload in pairs(ns.Data.addons or {}) do
         if ShouldProcessAddon(addon, selectedAddons) then
@@ -907,8 +937,16 @@ function ns.WriteCharacter(charKey, selectedAddons, options)
         end
         local cdm = ns.Data.meta and ns.Data.meta.rogue and ns.Data.meta.rogue._blizzardCooldownManager
         if cdm and _G.C_CooldownViewer and _G.C_CooldownViewer.SetLayoutData then
-            local ok, err = pcall(_G.C_CooldownViewer.SetLayoutData, cdm)
+            local ok, err = ApplyCooldownViewerLayout(cdm)
             ns.Log("install", "cooldown manager layout %s", ok and "ok" or tostring(err))
+            if not ok then
+                local msg = string.format(
+                    (ns.L and ns.L["Cooldown Manager layout could not be applied (%s)."]
+                        or "Cooldown Manager layout could not be applied (%s)."),
+                    tostring(err))
+                local sv = ns.sv or GetInstallerSV()
+                sv.lastInstallNotice = sv.lastInstallNotice and (sv.lastInstallNotice .. "; " .. msg) or msg
+            end
         end
     else
         ns.Log("install", "class %s: rogue-only settings skipped", tostring(ns.PlayerClass()))
@@ -1394,10 +1432,32 @@ function ns.Restore()
             pcall(_G.SetActionBarToggles, c.actionBarToggles[1], c.actionBarToggles[2], c.actionBarToggles[3], c.actionBarToggles[4])
             if _G.MultiActionBar_Update then pcall(_G.MultiActionBar_Update) end
         end
+        local cdmRestored = true
         if c.cdm ~= nil and _G.C_CooldownViewer and _G.C_CooldownViewer.SetLayoutData then
-            pcall(_G.C_CooldownViewer.SetLayoutData, c.cdm)
+            local cdmOk, cdmErr = ApplyCooldownViewerLayout(c.cdm)
+            if not cdmOk then
+                cdmRestored = false
+                local msg = string.format(
+                    (ns.L and ns.L["Cooldown Manager layout could not be restored (%s); backup kept."]
+                        or "Cooldown Manager layout could not be restored (%s); backup kept."),
+                    tostring(cdmErr))
+                ns.Log("install", "restore kept the Cooldown Manager backup: %s", tostring(cdmErr))
+                ns.Print("%s", msg)
+                if ns.SetSetupStatus then
+                    ns.SetSetupStatus(msg, "warn")
+                end
+            end
         end
-        b.chars[key] = nil
+        if cdmRestored then
+            b.chars[key] = nil
+        else
+            b.chars[key] = {
+                at = c.at,
+                vars = {},
+                cvars = {},
+                cdm = c.cdm,
+            }
+        end
     end
     local sv = GetInstallerSV()
     sv.pendingInstall = nil

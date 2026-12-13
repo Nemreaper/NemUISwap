@@ -2,7 +2,7 @@
 
 One-click PvE/PvP UI swapper (addons, profiles, CVars, Edit Mode) with built-in Addon Manager and optional setup. Type /nemui.
 
-Latest release: **`v12.1.21`**
+Latest release: **`v12.1.22`**
 
 ## Supported Game Versions
 

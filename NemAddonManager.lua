@@ -756,6 +756,7 @@ function NemAddonManager:SetCategoryEnabled(key, enabled, profileName)
     local count = 0
     local function apply(name)
         if not self:IsAddonInstalled(name) then return end
+        if not enabled and self:IsAddonLocked(name) then return end
         if enabled then self:EnableAddOn(name) else self:DisableAddOn(name) end
         if profileName then self:SetAddonInProfile(profileName, name, enabled) end
         count = count + 1

@@ -2,6 +2,16 @@
 
 ---
 
+## v12.1.22 — December 13, 2026
+
+### Hardening & 12.2 Compatibility
+
+- **Safer Cooldown Manager apply and restore.** `C_CooldownViewer.SetLayoutData` calls now check combat lockdown, `C_CooldownViewer.IsCooldownViewerAvailable()`, and plain-string layout data, always pass a single argument so Patch 12.2's `autoReload` stays off, surface a non-fatal notice if apply fails, and preserve your Cooldown Manager backup if restore fails. `BackupCharacter` also skips non-Rogue characters and unreadable layout strings.
+- **Dynamic Edit Mode preset offset and guarded layout reads.** `NemUISwap.lua` now reads `Enum.EditModePresetLayoutsMeta.NumValues` at call time instead of caching it at file load, wraps `C_EditMode.GetLayouts()` in `pcall`, and guards `CaptureEditMode` against secret or non-numeric active layout indices.
+- **Cleaned stale dropped addons from bundled Retail addon sets.** Removed `PanzaUI`, `SharedMedia_MyMedia`, `TradeSkillMaster`, `ArenaCoach`, `ClassCodex`, `ArchonTooltip`, `!ArchonLogger`, `Syndicator`, and `MiniCC` from the shipped `NemPvE`/`NemPvP` addon sets and generator exports, and fixed the `EnchancedQOL` label typo.
+- **Input size limit for Addon Set imports.** `NemAddonSetCodec.Decode` now refuses strings larger than 1 MB to prevent client freezes from oversized pastes.
+- **Safer EnhanceQoL GUID handling and Addon Manager category disable.** `W.eqol` now guards against missing or secret player GUIDs during write and verification, and disabling a category in `Nem: Addon Manager` now skips user-locked addons instead of removing them from the active set.
+
 ## v12.1.21 — December 11, 2026
 
 ### Custom Borders & Visual Polish

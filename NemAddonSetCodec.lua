@@ -15,6 +15,7 @@
 --- See .claude/tests/codec_spec.lua.
 
 local Codec = {}
+local MAX_IMPORT_LENGTH = 1048576
 
 local function EscapeString(s)
     s = s:gsub("\\", "\\\\")
@@ -122,6 +123,7 @@ end
 --- from a stranger and the only acceptable failure is a polite refusal.
 function Codec.Decode(text)
     if type(text) ~= "string" then return nil, "not a string" end
+    if #text > MAX_IMPORT_LENGTH then return nil, "export is too large" end
     text = text:match("^%s*(.-)%s*$")
     if text == "" then return nil, "empty" end
 

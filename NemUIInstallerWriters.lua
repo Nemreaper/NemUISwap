@@ -183,6 +183,13 @@ W.ace = {
     end,
 }
 
+local function ReadPlayerGUID()
+    local guid = UnitGUID and UnitGUID("player")
+    if type(guid) ~= "string" or guid == "" then return nil end
+    if _G.issecretvalue and _G.issecretvalue(guid) then return nil end
+    return guid
+end
+
 W.eqol = {
     account = function(var, data)
         local db = Global(var)
@@ -191,11 +198,16 @@ W.eqol = {
         for k, v in pairs(data.top) do db[k] = ns.DeepCopy(v) end
     end,
     character = function(var, data)
-        Sub(Global(var), "profileKeys")[UnitGUID("player")] = data.activeProfile
+        local guid = ReadPlayerGUID()
+        if guid == nil then error("character GUID unreadable") end
+        Sub(Global(var), "profileKeys")[guid] = data.activeProfile
     end,
     expect = function(var, data, _selectedAddons, options)
+        local guid = ReadPlayerGUID()
+        if guid == nil then
+            return nil, nil, true
+        end
         local db = _G[var]
-        local guid = UnitGUID("player")
         local actualKey = type(db) == "table" and type(db.profileKeys) == "table" and db.profileKeys[guid] or nil
         local expectedKey = (actualKey and data.profiles and data.profiles[actualKey]) and actualKey or data.activeProfile
         if options and options.characterOnly then

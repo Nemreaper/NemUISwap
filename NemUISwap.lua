@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.21"
+local NUS_VERSION = "v12.1.22"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -24,8 +24,12 @@ local SlashCmdList            = SlashCmdList
 
 local PREFIX        = "|cff33ff99Nem: UI Swap|r: "
 local MINIMAP_BORDER_OVERLAP = 6
-local EDIT_MODE_PRESET_COUNT = Enum and Enum.EditModePresetLayoutsMeta
-    and Enum.EditModePresetLayoutsMeta.NumValues or 2
+local function EditModePresetCount()
+    local meta = Enum and Enum.EditModePresetLayoutsMeta
+    local n = meta and meta.NumValues
+    if type(n) == "number" and n >= 1 then return n end
+    return 2
+end
 
 ns.version = NUS_VERSION
 ns.prefix  = PREFIX
@@ -1255,11 +1259,14 @@ local function SetEditModeLayout(name)
     if not (C_EditMode and C_EditMode.GetLayouts and C_EditMode.SetActiveLayout) then
         return false, "Edit Mode API unavailable"
     end
-    local info = C_EditMode.GetLayouts()
-    if not (info and info.layouts) then return false, "no layouts" end
+    local getOk, info = pcall(C_EditMode.GetLayouts)
+    if not getOk or type(info) ~= "table" or type(info.layouts) ~= "table" then
+        return false, "no layouts"
+    end
+    local presetCount = EditModePresetCount()
     for i, layout in ipairs(info.layouts) do
-        if layout.layoutName == name then
-            local ok, err = pcall(C_EditMode.SetActiveLayout, i + EDIT_MODE_PRESET_COUNT)
+        if type(layout) == "table" and layout.layoutName == name then
+            local ok, err = pcall(C_EditMode.SetActiveLayout, i + presetCount)
             if not ok then return false, tostring(err) end
             return true
         end
@@ -3137,10 +3144,15 @@ end
 
 local function CaptureEditMode()
     if not (C_EditMode and C_EditMode.GetLayouts) then return nil end
-    local info = C_EditMode.GetLayouts()
-    if not (info and info.layouts and info.activeLayout) then return nil end
-    local layout = info.layouts[info.activeLayout - EDIT_MODE_PRESET_COUNT]
-    return layout and layout.layoutName or nil
+    local ok, info = pcall(C_EditMode.GetLayouts)
+    if not ok or type(info) ~= "table" or type(info.layouts) ~= "table" then return nil end
+    local activeLayout = info.activeLayout
+    local presetCount = EditModePresetCount()
+    if type(activeLayout) ~= "number" or IsSecretValue(activeLayout) or activeLayout <= presetCount then
+        return nil
+    end
+    local layout = info.layouts[activeLayout - presetCount]
+    return type(layout) == "table" and layout.layoutName or nil
 end
 
 local function CaptureCurrent(ttype, key)
