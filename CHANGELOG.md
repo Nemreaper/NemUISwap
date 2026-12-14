@@ -2,6 +2,14 @@
 
 ---
 
+## v12.1.23 — December 13, 2026
+
+### UI & Visual Polish
+
+- **Updated NemFramework V4 emblem collar and V4A addon icons.** Updated the header emblem collar (`Media/emblem-frame.tga`) to the V4 flat-top 6-bar segmented hex design and refreshed the per-addon emblem mark (`Media/emblem-mark.tga`) and unified Nem Orange V4A addon logo (`Media/logo.tga`).
+- **Crisper small-icon rendering.** Enabled trilinear filtering with pixel-snap guards on emblem and logo textures, including Addon Manager and UI Setup emblem icons.
+- **Preserved full V4A logo colors.** Removed vertex tinting on `Media/logo.tga` fallback slots and removed status vertex-tint overrides in swap and verify toasts so full V4A colors remain intact while border and text indicate mode.
+
 ## v12.1.22 — December 13, 2026
 
 ### Hardening & 12.2 Compatibility

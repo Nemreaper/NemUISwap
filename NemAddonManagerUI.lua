@@ -2062,11 +2062,11 @@ function UI:CreateFrame()
     emblemBox:SetPoint("CENTER", seatBox, "CENTER", 0, 0)
     local emblemFrameTex = emblemBox:CreateTexture(nil, "ARTWORK", nil, 0)
     emblemFrameTex:SetAllPoints(true)
-    emblemFrameTex:SetTexture(AM.TEX.EMBLEM_FRAME)
+    emblemFrameTex:SetTexture(AM.TEX.EMBLEM_FRAME, nil, nil, "TRILINEAR")
     AM.DisablePixelSnap(emblemFrameTex)
     local emblemMarkTex = emblemBox:CreateTexture(nil, "ARTWORK", nil, 1)
     emblemMarkTex:SetAllPoints(true)
-    emblemMarkTex:SetTexture(AM.TEX.EMBLEM_ADDONS)
+    emblemMarkTex:SetTexture(AM.TEX.EMBLEM_ADDONS, nil, nil, "TRILINEAR")
     AM.DisablePixelSnap(emblemMarkTex)
     emblemMarkTex:SetVertexColor(t.lr, t.lg, t.lb, 1)
     f.emblemFrameTex = emblemFrameTex
@@ -2900,7 +2900,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footerBar = footerBar
 
-    local vStr = tostring(ns.version or "v12.1.22")
+    local vStr = tostring(ns.version or "v12.1.23")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footerBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")

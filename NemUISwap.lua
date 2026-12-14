@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.22"
+local NUS_VERSION = "v12.1.23"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -1782,7 +1782,9 @@ local function EnsureSwapToast()
     local logo = f:CreateTexture(nil, "ARTWORK")
     logo:SetSize(28, 28)
     logo:SetPoint("LEFT", f, "LEFT", 12, 0)
-    logo:SetTexture("Interface\\AddOns\\NemUISwap\\Media\\logo")
+    logo:SetTexture("Interface\\AddOns\\NemUISwap\\Media\\logo", nil, nil, "TRILINEAR")
+    if logo.SetSnapToPixelGrid then logo:SetSnapToPixelGrid(false) end
+    if logo.SetTexelSnappingBias then logo:SetTexelSnappingBias(0) end
     f.logo = logo
 
     local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -1880,7 +1882,6 @@ function NUS:ShowSwapToast(mode)
         f.holdAnim:SetDuration(2.75)
     end
 
-    f.logo:SetVertexColor(r, g, b)
     local atlas = isPvP and "|A:countdown-swords:14:14|a " or "|A:Dungeon:16:16|a "
     local label = isPvP and (L["PvP Active"] or "PvP Active") or (L["PvE Active"] or "PvE Active")
     f.sub:SetText(atlas .. label)
@@ -1928,7 +1929,6 @@ function NUS:ShowVerifyToast(state, text)
         if f.SetBackdropBorderColor then
             f:SetBackdropBorderColor(r, g, b, 0.90)
         end
-        f.logo:SetVertexColor(r, g, b)
         f.sub:SetText(text)
         f.sub:SetTextColor(r, g, b)
         f.verifyText:SetText("")
