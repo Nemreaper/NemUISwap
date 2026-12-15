@@ -2,6 +2,12 @@
 
 ---
 
+## v12.1.24 — December 14, 2026
+
+### Localization — Complete 10-Language Translation Pass
+
+- **Complete 10-language UI translations and English string parity.** Translated the full `/nemui` options panel, Addon Manager (`/nemaddons`), UI Setup wizard (`/nemsetup`), swap target controls, Healer spec override tooltips, WowUp import/export controls, and Cooldown Manager status notices across all 10 supported non-English languages (German, Spanish EU/MX, French, Italian, Korean, Portuguese, Russian, Simplified Chinese, and Traditional Chinese).
+
 ## v12.1.23 — December 13, 2026
 
 ### UI & Visual Polish
