@@ -4,9 +4,16 @@ One-click PvE and PvP UI swapper for addons, profiles, CVars, and Edit Mode with
 
 [Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download GitHub ZIP (v12.1.24)](https://github.com/Nemreaper/NemUISwap/releases/latest) · [Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P)
 
+![Nem: UI Swap](images/cover.png)
+
+<details>
+<summary>Screenshots</summary>
+
 ![PvE and PvP layouts compared in Nem UI Swap](https://media.forgecdn.net/attachments/2294/966/uiswap-g1-pve-vs-pvp-jpg.jpg)
 
 *One configured character, two UI layouts. Choose your own addon and profile rules before switching. From the [public CurseForge gallery](https://www.curseforge.com/wow/addons/nem-ui-swap/gallery).*
+
+</details>
 
 ## Download and install
 
