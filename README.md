@@ -1,8 +1,20 @@
 # Nem: UI Swap
 
-One-click PvE/PvP UI swapper (addons, profiles, CVars, Edit Mode) with built-in Addon Manager and optional setup. Type /nemui.
+Switch your addons, profiles and UI settings between PvE and PvP in one place.
 
-Latest release: **`v12.1.24`**
+[Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download the GitHub ZIP](https://github.com/Nemreaper/NemUISwap/releases/latest)
+
+![PvE and PvP layouts compared in Nem UI Swap](https://media.forgecdn.net/attachments/2294/966/uiswap-g1-pve-vs-pvp-jpg.jpg)
+
+*One configured character, two UI layouts. Choose your own addon and profile rules before switching. From the [public CurseForge gallery](https://www.curseforge.com/wow/addons/nem-ui-swap/gallery).*
+
+## Start here
+
+1. Install the addon with CurseForge, or extract the release ZIP into `Interface/AddOns/`.
+2. Restart WoW or run `/reload`, then enter `/nemui` to open options.
+3. Configure your PvE and PvP rules, then choose the mode you want. The optional UI setup is separate from using your own layouts.
+
+Requires World of Warcraft Retail or WoW Forever. The supported interface versions and manual installation steps are below.
 
 ## Supported Game Versions
 
