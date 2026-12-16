@@ -1,50 +1,44 @@
 # Nem: UI Swap
 
-Switch your addons, profiles and UI settings between PvE and PvP in one place.
+One-click PvE and PvP UI swapper for addons, profiles, CVars, and Edit Mode with a built-in Addon Manager (Retail and WoW Forever).
 
-[Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download the GitHub ZIP](https://github.com/Nemreaper/NemUISwap/releases/latest)
+[Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download GitHub ZIP (v12.1.24)](https://github.com/Nemreaper/NemUISwap/releases/latest) · [Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P)
 
 ![PvE and PvP layouts compared in Nem UI Swap](https://media.forgecdn.net/attachments/2294/966/uiswap-g1-pve-vs-pvp-jpg.jpg)
 
 *One configured character, two UI layouts. Choose your own addon and profile rules before switching. From the [public CurseForge gallery](https://www.curseforge.com/wow/addons/nem-ui-swap/gallery).*
 
-## Start here
+## Download and install
 
-1. Install the addon with CurseForge, or extract the release ZIP into `Interface/AddOns/`.
-2. Restart WoW or run `/reload`, then enter `/nemui` to open options.
-3. Configure your PvE and PvP rules, then choose the mode you want. The optional UI setup is separate from using your own layouts.
+Latest release: **v12.1.24** (see [CHANGELOG.md](CHANGELOG.md)).
 
-Requires World of Warcraft Retail or WoW Forever. The supported interface versions and manual installation steps are below.
+- **CurseForge (recommended):** Install from [CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap).
+- **Manual ZIP:** Download the latest `.zip` from [GitHub Releases](https://github.com/Nemreaper/NemUISwap/releases/latest) and extract `NemUISwap` into your `Interface/AddOns/` folder.
+- **Git clone:** `git clone https://github.com/Nemreaper/NemUISwap.git NemUISwap` inside `Interface/AddOns/`.
 
-## Supported Game Versions
+### Supported game versions
 
 - **World of Warcraft Retail:** Interface `120105, 120200, 120107, 120100, 120007, 120005, 120001` (`NemUISwap.toc`)
 - **WoW Forever (Camelot):** Interface `16001` (`NemUISwap_Camelot.toc`)
 
-## Installation
-
-### Option 1: GitHub Releases (recommended for manual install)
-
-1. Download the latest `.zip` from [Releases](https://github.com/Nemreaper/NemUISwap/releases/latest).
-2. Extract the `NemUISwap` folder into your World of Warcraft `Interface/AddOns/` directory.
-3. Restart WoW or type `/reload` in game.
-
-### Option 2: Git Clone
-
-```bash
-git clone https://github.com/Nemreaper/NemUISwap.git NemUISwap
-```
-
-Place or clone `NemUISwap` directly inside `Interface/AddOns/`.
-
 ## Usage
 
-- Open options in game with `/nemui`.
-- See [CHANGELOG.md](CHANGELOG.md) for version history.
+1. Restart WoW or type `/reload`.
+2. Open options in game with `/nemui`.
+3. Configure your PvE and PvP addon, profile, and CVar rules, then switch modes with one click. The optional UI setup is separate from your own layouts.
 
-## Bug Reports & Contributions
+Report bugs or request features in [Issues](https://github.com/Nemreaper/NemUISwap/issues) or in [Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P).
 
-Open an [Issue](https://github.com/Nemreaper/NemUISwap/issues) or Pull Request on this repository.
+## More Nem projects
+
+**WoW Addons** ([Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P)):
+- [Nem: DPS Alerts](https://github.com/Nemreaper/NemDpsAlerts) · [Nem: Tank Alerts](https://github.com/Nemreaper/NemTankAlerts) · [Nem: Healer Alerts](https://github.com/Nemreaper/NemHealerAlerts) · [Nem: Pet Alerts](https://github.com/Nemreaper/NemPetAlerts) · [Nem: UI Swap](https://github.com/Nemreaper/NemUISwap)
+
+**WoW Tools & Guides:**
+- [Nem WoW Keybinds](https://github.com/Nemreaper/Nem-WoW-Keybinds) · [Nem Sim Coach](https://github.com/Nemreaper/Nem-Sim-Coach) · [Nem PvP Coach](https://github.com/Nemreaper/Nem-PvP-Coach) · [Nem: Blitz Caller](https://github.com/Nemreaper/Nem-Blitz-Caller)
+
+**Editor Themes:**
+- [Nem Obsidian for Orca](https://github.com/Nemreaper/Nem-Obsidian-Orca) · [Nem Obsidian for VS Code](https://github.com/Nemreaper/Nem-Obsidian-VSCode)
 
 ## License
 
