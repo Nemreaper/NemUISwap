@@ -2,6 +2,14 @@
 
 ---
 
+## v12.1.26 — December 19, 2026
+
+### Shared Diagnostics Hardening
+
+- **Secret-value and WoW Forever identity safety.** Hardened shared `NemDiagnostics.lua` character, realm, combat, group, and specialization reads against secret or inaccessible values during combat and added support for WoW Forever regional two-name characters.
+- **Player-scoped specialization logging.** Scoped `PLAYER_SPECIALIZATION_CHANGED` registration to the player unit so nearby party and raid spec changes no longer clutter diagnostic logs.
+- **Mixed-version upgrade guard.** Added an in-place singleton revision upgrade path so newer Nem addons cleanly upgrade over an older shared diagnostics instance loaded earlier in the session without duplicating event hooks.
+
 ## v12.1.25 — December 18, 2026
 
 ### Masque Class-Colored Borders & Retail Profile Refresh

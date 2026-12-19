@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.25"
+local NUS_VERSION = "v12.1.26"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
