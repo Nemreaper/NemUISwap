@@ -2,6 +2,14 @@
 
 ---
 
+## v12.1.25 — December 18, 2026
+
+### Masque Class-Colored Borders & Retail Profile Refresh
+
+- **Automatic class-colored Masque borders.** Added skin-agnostic class-colored Masque borders (`NemMasqueClassColor.lua`) with a **Settings → Masque Borders** card and `/nemui masque [on|off|reset|apply|status]` commands. Enabled automatically out of the box when installing NemUI's Masque profile (with full pre-install account and character backup and restore support), while keeping standalone non-installer setups opt-in.
+- **Refreshed Retail UI settings snapshot (`2026-12-18`, 37 `Data/` files).** Added dual Masque `NemPvE` and `NemPvP` profiles and wired `MasqueDB` as a PvE/PvP swap target in `NemUISwap`.
+- **Updated Core suggested addons catalog.** Added `Masque: Serenity` (`Masque_Serenity`), `Masque Blizzard Bars` (`MasqueBlizzBars`), and `Masque Skinner: Blizz Buffs` (`BlizzBuffsFacade`), and removed uninstalled `WeeklyKnowledge`.
+
 ## v12.1.24 — December 14, 2026
 
 ### Localization — Complete 10-Language Translation Pass

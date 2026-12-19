@@ -8,25 +8,25 @@ ns.Data.addons["FrameSort"] = {
 					["AutoLeader"] = {
 						["Enabled"] = true,
 					},
-					["Spacing"] = {
-						["Party"] = {
-							["Vertical"] = 0,
-							["Horizontal"] = 0,
-						},
-						["Raid"] = {
-							["Vertical"] = 0,
-							["Horizontal"] = 0,
-						},
-						["EnemyArena"] = {
-							["Vertical"] = 0,
-							["Horizontal"] = 0,
-						},
-					},
-					["Version"] = 29,
 					["EnemyAssignments"] = {
 						["PopupEnabled"] = false,
 						["AutoCloseEnabled"] = false,
 						["SpecPickerEnabled"] = false,
+					},
+					["Version"] = 29,
+					["Spacing"] = {
+						["Party"] = {
+							["Horizontal"] = 0,
+							["Vertical"] = 0,
+						},
+						["Raid"] = {
+							["Horizontal"] = 0,
+							["Vertical"] = 0,
+						},
+						["EnemyArena"] = {
+							["Horizontal"] = 0,
+							["Vertical"] = 0,
+						},
 					},
 					["Nameplates"] = {
 						["EnemyFormat"] = "$framenumber",
@@ -34,10 +34,10 @@ ns.Data.addons["FrameSort"] = {
 						["EnemyEnabled"] = false,
 						["FriendlyFormat"] = "$framenumber",
 					},
-					["Locale"] = "",
 					["Logging"] = {
 						["Enabled"] = false,
 					},
+					["Locale"] = "",
 					["Sorting"] = {
 						["Method"] = "Secure",
 						["Ordering"] = {
@@ -61,12 +61,6 @@ ns.Data.addons["FrameSort"] = {
 							["Enabled"] = false,
 							["Reverse"] = false,
 						},
-						["Raid"] = {
-							["PlayerSortMode"] = "Top",
-							["Enabled"] = true,
-							["GroupSortMode"] = "Role",
-							["Reverse"] = false,
-						},
 						["Arena"] = {
 							["Default"] = {
 								["PlayerSortMode"] = "Top",
@@ -80,6 +74,12 @@ ns.Data.addons["FrameSort"] = {
 								["GroupSortMode"] = "Group",
 								["Reverse"] = false,
 							},
+						},
+						["Raid"] = {
+							["PlayerSortMode"] = "Top",
+							["Enabled"] = true,
+							["GroupSortMode"] = "Role",
+							["Reverse"] = false,
 						},
 						["SpecPriority"] = {
 							["Tanks"] = {

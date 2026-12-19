@@ -654,10 +654,10 @@ local function ReadCheck(cb, default)
 end
 
 -------------------------------------------------------------------------------
--- Master Addon Catalog (68 addons)
+-- Master Addon Catalog (69 addons)
 -------------------------------------------------------------------------------
 UI.ALL_ADDONS = {
-    -- Core UI & Nem: Alerts (Tab 2 & Tab 3 shared - 20 addons)
+    -- Core UI & Nem: Alerts (Tab 2 & Tab 3 shared - 23 addons)
     { folder = "EnhanceQoL", title = "Enhance QoL Core", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1076354" },
     { folder = "Chattynator", title = "Chattynator", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1273281" },
     { folder = "MiniAuras", title = "MiniAuras", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1439482" },
@@ -669,6 +669,9 @@ UI.ALL_ADDONS = {
     { folder = "HealthBarColor", title = "HealthBarColor", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/682398" },
     { folder = "Masque", title = "Masque", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/13592" },
     { folder = "Masque_RetinaReborn", title = "Masque: RetinaReborn", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/415741" },
+    { folder = "Masque_Serenity", title = "Masque: Serenity", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/13601" },
+    { folder = "MasqueBlizzBars", title = "Masque Blizzard Bars", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/694481" },
+    { folder = "BlizzBuffsFacade", title = "Masque Skinner: Blizz Buffs", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/27778" },
     { folder = "SharedMedia", title = "SharedMedia", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/14638" },
     { folder = "MiniOvershields", title = "MiniOvershields", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/1429179" },
     { folder = "OPie", title = "OPie", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/19406" },
@@ -723,10 +726,9 @@ UI.ALL_ADDONS = {
     { folder = "MiniCombatNotifier", title = "MiniCombatNotifier", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/1421099" },
     { folder = "Simulationcraft", title = "Simulationcraft", tab = "bonus", section = "bonus_interface", hasProfile = false, url = "https://www.curseforge.com/projects/82745" },
 
-    -- Bonus: Economy & Professions (Tab 4 - 3 addons)
+    -- Bonus: Economy & Professions (Tab 4 - 2 addons)
     { folder = "Auctionator", title = "Auctionator", tab = "bonus", section = "bonus_economy", hasProfile = true, url = "https://www.curseforge.com/projects/6124" },
     { folder = "VendorFilter", title = "Vendor Filter", tab = "bonus", section = "bonus_economy", hasProfile = true, url = "https://www.curseforge.com/projects/1366459" },
-    { folder = "WeeklyKnowledge", title = "WeeklyKnowledge", tab = "bonus", section = "bonus_economy", hasProfile = false, url = "https://www.curseforge.com/projects/1092009" },
 
     -- Bonus: PvE & PvP Companions (Tab 4 - 8 addons)
     { folder = "PVPHUB", title = "PVPHUB", tab = "bonus", section = "bonus_companions", hasProfile = false, url = "https://www.curseforge.com/projects/1278845" },
@@ -4134,7 +4136,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footer = footer
 
-    local vStr = tostring(ns.version or "v12.1.24")
+    local vStr = tostring(ns.version or "v12.1.25")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")

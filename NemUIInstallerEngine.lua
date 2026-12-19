@@ -637,6 +637,65 @@ local function ShouldProcessAddon(addon, selectedAddons)
     return IsAddonLoadedForWrite(addon)
 end
 
+local function GetMasqueClassColorPref()
+    local prefs = type(ns.GetPrefs) == "function" and ns.GetPrefs() or nil
+    if type(prefs) == "table" then
+        return prefs.masqueClassColor == true
+    end
+    local sv = _G.NemUISwapSV
+    return type(sv) == "table" and type(sv.prefs) == "table" and sv.prefs.masqueClassColor == true
+end
+
+local function SetMasqueClassColorPref(enabled)
+    local prefs = type(ns.GetPrefs) == "function" and ns.GetPrefs() or nil
+    if type(prefs) ~= "table" then
+        if type(_G.NemUISwapSV) ~= "table" then
+            _G.NemUISwapSV = {}
+        end
+        if type(_G.NemUISwapSV.prefs) ~= "table" then
+            _G.NemUISwapSV.prefs = {}
+        end
+        prefs = _G.NemUISwapSV.prefs
+    end
+    prefs.masqueClassColor = (enabled == true)
+    if type(ns.RefreshMasqueUI) == "function" then
+        pcall(ns.RefreshMasqueUI)
+    end
+end
+
+local function FindCharMasqueClassColorBackup(backups)
+    if type(backups) ~= "table" or type(backups.chars) ~= "table" then
+        return nil
+    end
+    for _, entry in pairs(backups.chars) do
+        if type(entry) == "table" and entry.masqueClassColor ~= nil then
+            return entry.masqueClassColor == true
+        end
+    end
+    return nil
+end
+
+local function HasMasqueClassColorBackup(backups)
+    if type(backups) ~= "table" then
+        return false
+    end
+    if type(backups.account) == "table" and backups.account.masqueClassColor ~= nil then
+        return true
+    end
+    return FindCharMasqueClassColorBackup(backups) ~= nil
+end
+
+local function ClearCharMasqueClassColorBackups(backups)
+    if type(backups) ~= "table" or type(backups.chars) ~= "table" then
+        return
+    end
+    for _, entry in pairs(backups.chars) do
+        if type(entry) == "table" then
+            entry.masqueClassColor = nil
+        end
+    end
+end
+
 function ns.BackupAccount(incoming, selectedAddons)
     local emBackup, emTypes, emActiveName, emActivePreset
     if incoming then
@@ -659,6 +718,14 @@ function ns.BackupAccount(incoming, selectedAddons)
             for var, _ in pairs(payload.account or {}) do
                 if b.vars[var] == nil then
                     b.vars[var] = ns.DeepCopy(_G[var]) or false
+                end
+                if var == "MasqueDB" and b.masqueClassColor == nil then
+                    local priorCharFlag = FindCharMasqueClassColorBackup(backups)
+                    if priorCharFlag ~= nil then
+                        b.masqueClassColor = priorCharFlag
+                    else
+                        b.masqueClassColor = GetMasqueClassColorPref()
+                    end
                 end
             end
         end
@@ -747,6 +814,10 @@ function ns.BackupCharacter(charKey, selectedAddons, options)
                 if b.vars[var] == nil then
                     b.vars[var] = ns.DeepCopy(_G[var]) or false
                 end
+            end
+            if payload.account and payload.account.MasqueDB
+                and b.masqueClassColor == nil and not HasMasqueClassColorBackup(backups) then
+                b.masqueClassColor = GetMasqueClassColorPref()
             end
         end
     end
@@ -1381,11 +1452,17 @@ function ns.Restore()
         ns.ClearPendingLogoutFlats()
     end
     local restoredAccount = false
+    local restoredMasqueClassColor = false
     if b.account then
         restoredAccount = true
         local accountVars = b.account.vars or {}
         RestoreVars(accountVars)
         QueueRestoredFlats(accountVars, "account")
+        if b.account.masqueClassColor ~= nil then
+            SetMasqueClassColorPref(b.account.masqueClassColor == true)
+            restoredMasqueClassColor = true
+            ClearCharMasqueClassColorBackups(b)
+        end
         for name, value in pairs(b.account.cvars or {}) do
             if value ~= false then pcall(C_CVar.SetCVar, name, value) end
         end
@@ -1425,6 +1502,10 @@ function ns.Restore()
         local charVars = c.vars or {}
         RestoreVars(charVars)
         QueueRestoredFlats(charVars, "character")
+        if not restoredMasqueClassColor and c.masqueClassColor ~= nil then
+            SetMasqueClassColorPref(c.masqueClassColor == true)
+            ClearCharMasqueClassColorBackups(b)
+        end
         for name, value in pairs(c.cvars or {}) do
             if value ~= false then pcall(C_CVar.SetCVar, name, value) end
         end

@@ -1438,9 +1438,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Apotheosis",
 						["showMine"] = true,
 					},
-					[455020] = {
-						["id"] = 455020,
-						["name"] = "WoW's Anniversary",
+					[93821] = {
+						["id"] = 93821,
+						["name"] = "Gnomeregan Champion",
 					},
 					[126434] = {
 						["id"] = 126434,
@@ -1456,9 +1456,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Stormbringer",
 						["showMine"] = true,
 					},
-					[459834] = {
-						["id"] = 459834,
-						["name"] = "Sulfur-Lined Pockets",
+					[431190] = {
+						["id"] = 431190,
+						["name"] = "Severe Temperatures",
 						["showMine"] = true,
 					},
 					[32645] = {
@@ -1480,28 +1480,28 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Hot Hand",
 						["showMine"] = true,
 					},
-					[131493] = {
-						["id"] = 131493,
-						["name"] = "B.F.F.",
-					},
-					[85739] = {
-						["id"] = 85739,
-						["name"] = "Whirlwind",
+					[292363] = {
+						["id"] = 292363,
+						["name"] = "Embrace of Kimbul",
 						["showMine"] = true,
 					},
-					[381664] = {
-						["id"] = 381664,
-						["name"] = "Amplifying Poison",
+					[458043] = {
+						["id"] = 458043,
+						["name"] = "Malign Omen",
 						["showMine"] = true,
+					},
+					[343312] = {
+						["id"] = 343312,
+						["name"] = "Furious Gaze",
 					},
 					[260286] = {
 						["id"] = 260286,
 						["name"] = "Tip of the Spear",
 						["showMine"] = true,
 					},
-					[452416] = {
-						["id"] = 452416,
-						["name"] = "Demonsurge",
+					[93795] = {
+						["id"] = 93795,
+						["name"] = "Stormwind Champion",
 					},
 					[298837] = {
 						["id"] = 298837,
@@ -1523,9 +1523,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Enduring Brawler",
 						["showMine"] = true,
 					},
-					[307185] = {
-						["id"] = 307185,
-						["name"] = "Spectral Flask of Power",
+					[246851] = {
+						["id"] = 246851,
+						["name"] = "Barbed Shot",
 						["showMine"] = true,
 					},
 					[93827] = {
@@ -1542,9 +1542,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Wildfire",
 						["showMine"] = true,
 					},
-					[401521] = {
-						["id"] = 401521,
-						["name"] = "Emerald Resonance",
+					[386176] = {
+						["id"] = 386176,
+						["name"] = "Annihilan Training",
 						["showMine"] = true,
 					},
 					[176785] = {
@@ -1567,14 +1567,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Seething Chaos",
 						["showMine"] = true,
 					},
-					[383169] = {
-						["id"] = 383169,
-						["name"] = "Lucky Horseshoe",
+					[461924] = {
+						["id"] = 461924,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[384129] = {
-						["id"] = 384129,
-						["name"] = "Neural Silencer Mk3",
+					[93347] = {
+						["id"] = 93347,
+						["name"] = "Champion of Therazane",
 					},
 					[461242] = {
 						["id"] = 461242,
@@ -1586,9 +1586,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Enduring Torment",
 						["showMine"] = true,
 					},
-					[394670] = {
-						["id"] = 394670,
-						["name"] = "Elemental Mastery",
+					[452688] = {
+						["id"] = 452688,
+						["name"] = "Wisdom of the Wall",
 						["showMine"] = true,
 					},
 					[377101] = {
@@ -1609,9 +1609,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 93828,
 						["name"] = "Silvermoon Champion",
 					},
-					[457273] = {
-						["id"] = 457273,
-						["name"] = "Lingering Darkness",
+					[274156] = {
+						["id"] = 274156,
+						["name"] = "Consumption",
 						["showMine"] = true,
 					},
 					[458175] = {
@@ -1648,9 +1648,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Monster Rising",
 						["showMine"] = true,
 					},
-					[457666] = {
-						["id"] = 457666,
-						["name"] = "Dawnthread Lining",
+					[390148] = {
+						["id"] = 390148,
+						["name"] = "Flow State",
 						["showMine"] = true,
 					},
 					[427487] = {
@@ -1658,24 +1658,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ride Along",
 						["showMine"] = true,
 					},
-					[459830] = {
-						["id"] = 459830,
-						["name"] = "Sulfur-Lined Pockets",
+					[441416] = {
+						["id"] = 441416,
+						["name"] = "Exterminate",
 						["showMine"] = true,
 					},
-					[390148] = {
-						["id"] = 390148,
-						["name"] = "Flow State",
+					[457666] = {
+						["id"] = 457666,
+						["name"] = "Dawnthread Lining",
 						["showMine"] = true,
 					},
-					[426341] = {
-						["id"] = 426341,
-						["name"] = "Tindral's Fowl Fantasia",
-						["showMine"] = true,
+					[203850] = {
+						["id"] = 203850,
+						["name"] = "Elite Pennant",
 					},
-					[454982] = {
-						["id"] = 454982,
-						["name"] = "Vivacity of the Faire",
+					[387263] = {
+						["id"] = 387263,
+						["name"] = "Flashpoint",
 						["showMine"] = true,
 					},
 					[262652] = {
@@ -1703,9 +1702,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Serrated Bone Spike",
 						["showMine"] = true,
 					},
-					[459878] = {
-						["id"] = 459878,
-						["name"] = "Golden Opportunity",
+					[432794] = {
+						["id"] = 432794,
+						["name"] = "Demonic Art: Mother of Chaos",
 						["showMine"] = true,
 					},
 					[192225] = {
@@ -1722,9 +1721,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[456120] = {
-						["id"] = 456120,
-						["name"] = "Opportunist",
+					[450884] = {
+						["id"] = 450884,
+						["name"] = "Lunar Storm",
 						["showMine"] = true,
 					},
 					[439893] = {
@@ -1732,9 +1731,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Strategic Infusion",
 						["showMine"] = true,
 					},
-					[208963] = {
-						["id"] = 208963,
-						["name"] = "Totem of Wrath",
+					[450380] = {
+						["id"] = 450380,
+						["name"] = "Chi Wave",
 						["showMine"] = true,
 					},
 					[400126] = {
@@ -1766,9 +1765,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 93830,
 						["name"] = "Bilgewater Champion",
 					},
-					[382079] = {
-						["id"] = 382079,
-						["name"] = "Incarnate's Mark of Frost",
+					[315584] = {
+						["id"] = 315584,
+						["name"] = "Instant Poison",
 						["showMine"] = true,
 					},
 					[457160] = {
@@ -1776,14 +1775,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Deathstalker's Mark",
 						["showMine"] = true,
 					},
-					[201671] = {
-						["id"] = 201671,
-						["name"] = "Gory Fur",
+					[455369] = {
+						["id"] = 455369,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[447954] = {
-						["id"] = 447954,
-						["name"] = "Exterminate",
+					[383696] = {
+						["id"] = 383696,
+						["name"] = "Hit Scheme",
 						["showMine"] = true,
 					},
 					[389387] = {
@@ -1796,9 +1795,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Oversized Bobbers",
 						["showMine"] = true,
 					},
-					[440645] = {
-						["id"] = 440645,
-						["name"] = "Fire Flies",
+					[264689] = {
+						["id"] = 264689,
+						["name"] = "Fatigued",
 						["showMine"] = true,
 					},
 					[392375] = {
@@ -1816,9 +1815,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ruthless Aggression",
 						["showMine"] = true,
 					},
-					[392360] = {
-						["id"] = 392360,
-						["name"] = "Reforestation",
+					[257946] = {
+						["id"] = 257946,
+						["name"] = "Thrill of the Hunt",
 						["showMine"] = true,
 					},
 					[385747] = {
@@ -1826,13 +1825,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Indiscriminate Carnage",
 						["showMine"] = true,
 					},
-					[311492] = {
-						["id"] = 311492,
-						["name"] = "Ace of the Indomitable",
+					[451248] = {
+						["id"] = 451248,
+						["name"] = "Shadowy Accretion",
+						["showMine"] = true,
 					},
-					[382146] = {
-						["id"] = 382146,
-						["name"] = "Well Fed",
+					[456652] = {
+						["id"] = 456652,
+						["name"] = "Voltaic Stormsurge",
 						["showMine"] = true,
 					},
 					[21172] = {
@@ -1840,9 +1840,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Grip of Command",
 						["showMine"] = true,
 					},
-					[456652] = {
-						["id"] = 456652,
-						["name"] = "Voltaic Stormsurge",
+					[342076] = {
+						["id"] = 342076,
+						["name"] = "Streamline",
 						["showMine"] = true,
 					},
 					[381623] = {
@@ -1870,9 +1870,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ancient Concordance",
 						["showMine"] = true,
 					},
-					[417492] = {
-						["id"] = 417492,
-						["name"] = "Cryopathy",
+					[461409] = {
+						["id"] = 461409,
+						["name"] = "Sic' Em",
 						["showMine"] = true,
 					},
 					[460490] = {
@@ -1880,9 +1880,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Chi Burst",
 						["showMine"] = true,
 					},
-					[433618] = {
-						["id"] = 433618,
-						["name"] = "For Whom the Bell Tolls",
+					[396752] = {
+						["id"] = 396752,
+						["name"] = "Crushing Blow",
 						["showMine"] = true,
 					},
 					[101568] = {
@@ -1899,9 +1899,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 452307,
 						["name"] = "Sign of the Past",
 					},
-					[72221] = {
-						["id"] = 72221,
-						["name"] = "Luck of the Draw",
+					[382889] = {
+						["id"] = 382889,
+						["name"] = "Flurry",
 						["showMine"] = true,
 					},
 					[382232] = {
@@ -1919,14 +1919,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ancient Flame",
 						["showMine"] = true,
 					},
-					[388599] = {
-						["id"] = 388599,
-						["name"] = "Ride Along",
-						["showMine"] = true,
-					},
-					[428524] = {
-						["id"] = 428524,
-						["name"] = "Demonic Art: Overlord",
+					[450962] = {
+						["id"] = 450962,
+						["name"] = "Void Pactstone",
 						["showMine"] = true,
 					},
 					[455122] = {
@@ -1934,9 +1929,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Permafrost Lances",
 						["showMine"] = true,
 					},
-					[442688] = {
-						["id"] = 442688,
-						["name"] = "Thrill of the Fight",
+					[428524] = {
+						["id"] = 428524,
+						["name"] = "Demonic Art: Overlord",
+						["showMine"] = true,
+					},
+					[400745] = {
+						["id"] = 400745,
+						["name"] = "Afterimage",
 						["showMine"] = true,
 					},
 					[440289] = {
@@ -1944,9 +1944,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Rune Carved Plates",
 						["showMine"] = true,
 					},
-					[394651] = {
-						["id"] = 394651,
-						["name"] = "Seismic Accumulation",
+					[461958] = {
+						["id"] = 461958,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
 					[325202] = {
@@ -1954,9 +1954,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Dance of Chi-Ji",
 						["showMine"] = true,
 					},
-					[431698] = {
-						["id"] = 431698,
-						["name"] = "Temporal Burst",
+					[450521] = {
+						["id"] = 450521,
+						["name"] = "Aspect of Harmony",
 						["showMine"] = true,
 					},
 					[440290] = {
@@ -1974,13 +1974,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Rising Sunlight",
 						["showMine"] = true,
 					},
-					[399502] = {
-						["id"] = 399502,
-						["name"] = "Atomically Recalibrated",
+					[408067] = {
+						["id"] = 408067,
+						["name"] = "B.B.F. Fist",
+						["showMine"] = true,
 					},
-					[450521] = {
-						["id"] = 450521,
-						["name"] = "Aspect of Harmony",
+					[458705] = {
+						["id"] = 458705,
+						["name"] = "Vantus Rune: Nexus-Princess Ky'veza",
 						["showMine"] = true,
 					},
 					[443616] = {
@@ -1988,9 +1989,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Heart of the Jade Serpent",
 						["showMine"] = true,
 					},
-					[408067] = {
-						["id"] = 408067,
-						["name"] = "B.B.F. Fist",
+					[281215] = {
+						["id"] = 281215,
+						["name"] = "Glorious Pennant",
 						["showMine"] = true,
 					},
 					[394001] = {
@@ -2036,13 +2037,13 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Spark of Madness",
 						["showMine"] = true,
 					},
-					[441786] = {
-						["id"] = 441786,
-						["name"] = "Escalating Blade",
+					[93806] = {
+						["id"] = 93806,
+						["name"] = "Darnassus Champion",
 					},
-					[443574] = {
-						["id"] = 443574,
-						["name"] = "Ox Stance",
+					[451920] = {
+						["id"] = 451920,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
 					[355897] = {
@@ -2050,9 +2051,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Inner Light",
 						["showMine"] = true,
 					},
-					[208628] = {
-						["id"] = 208628,
-						["name"] = "Momentum",
+					[195321] = {
+						["id"] = 195321,
+						["name"] = "Transfer the Power",
 						["showMine"] = true,
 					},
 					[253595] = {
@@ -2060,14 +2061,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Inexorable Assault",
 						["showMine"] = true,
 					},
-					[431944] = {
-						["id"] = 431944,
-						["name"] = "Diabolic Ritual: Overlord",
-						["showMine"] = true,
-					},
-					[387283] = {
-						["id"] = 387283,
-						["name"] = "Power Overwhelming",
+					[8679] = {
+						["id"] = 8679,
+						["name"] = "Wound Poison",
 						["showMine"] = true,
 					},
 					[148538] = {
@@ -2075,18 +2071,22 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Blackflame Daggers",
 						["showMine"] = true,
 					},
+					[327510] = {
+						["id"] = 327510,
+						["name"] = "Shining Light",
+						["showMine"] = true,
+					},
 					[418813] = {
 						["id"] = 418813,
 						["name"] = "Self Sufficient",
 					},
-					[384267] = {
-						["id"] = 384267,
-						["name"] = "Siphon Storm",
-						["showMine"] = true,
+					[411060] = {
+						["id"] = 411060,
+						["name"] = "New Niffen No-Sniffin' Tonic",
 					},
-					[410762] = {
-						["id"] = 410762,
-						["name"] = "The Silent Star",
+					[114255] = {
+						["id"] = 114255,
+						["name"] = "Surge of Light",
 						["showMine"] = true,
 					},
 					[394006] = {
@@ -2098,14 +2098,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Visceral Strength",
 						["showMine"] = true,
 					},
-					[461959] = {
-						["id"] = 461959,
-						["name"] = "Well Fed",
+					[383395] = {
+						["id"] = 383395,
+						["name"] = "Feel the Burn",
 						["showMine"] = true,
 					},
-					[203975] = {
-						["id"] = 203975,
-						["name"] = "Earthwarden",
+					[455820] = {
+						["id"] = 455820,
+						["name"] = "Uncommon Treasure",
 						["showMine"] = true,
 					},
 					[212988] = {
@@ -2117,14 +2117,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Summon Fenryr",
 						["showMine"] = true,
 					},
-					[459224] = {
-						["id"] = 459224,
-						["name"] = "Building Momentum",
-						["showMine"] = true,
-					},
 					[457178] = {
 						["id"] = 457178,
 						["name"] = "Clear the Witnesses",
+						["showMine"] = true,
+					},
+					[459224] = {
+						["id"] = 459224,
+						["name"] = "Building Momentum",
 						["showMine"] = true,
 					},
 					[394008] = {
@@ -2132,9 +2132,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "A Looker's Charm",
 						["showMine"] = true,
 					},
-					[372015] = {
-						["id"] = 372015,
-						["name"] = "Vicious Cycle",
+					[292364] = {
+						["id"] = 292364,
+						["name"] = "Embrace of Krag'wa",
 						["showMine"] = true,
 					},
 					[372014] = {
@@ -2162,32 +2162,32 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Exhaustion",
 						["showMine"] = true,
 					},
-					[461940] = {
-						["id"] = 461940,
-						["name"] = "Well Fed",
-						["showMine"] = true,
-					},
-					[404464] = {
-						["id"] = 404464,
-						["name"] = "Flight Style: Skyriding",
+					[93805] = {
+						["id"] = 93805,
+						["name"] = "Ironforge Champion",
 					},
 					[57819] = {
 						["id"] = 57819,
 						["name"] = "Argent Champion",
 					},
-					[394011] = {
-						["id"] = 394011,
-						["name"] = "Dressed To Kill",
+					[450531] = {
+						["id"] = 450531,
+						["name"] = "Aspect of Harmony",
 						["showMine"] = true,
+					},
+					[418563] = {
+						["id"] = 418563,
+						["name"] = "WoW's 19th Anniversary",
 					},
 					[432629] = {
 						["id"] = 432629,
 						["name"] = "Undisputed Ruling",
 						["showMine"] = true,
 					},
-					[418563] = {
-						["id"] = 418563,
-						["name"] = "WoW's 19th Anniversary",
+					[394011] = {
+						["id"] = 394011,
+						["name"] = "Dressed To Kill",
+						["showMine"] = true,
 					},
 					[453601] = {
 						["id"] = 453601,
@@ -2199,9 +2199,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Greater Encapsulated Destiny",
 						["showMine"] = true,
 					},
-					[394005] = {
-						["id"] = 394005,
-						["name"] = "A Cultivator's Colors",
+					[191180] = {
+						["id"] = 191180,
+						["name"] = "Tournament Rules Active",
 					},
 					[405265] = {
 						["id"] = 405265,
@@ -2213,9 +2213,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Flawless Form",
 						["showMine"] = true,
 					},
-					[387109] = {
-						["id"] = 387109,
-						["name"] = "Conflagration of Chaos",
+					[374271] = {
+						["id"] = 374271,
+						["name"] = "Unholy Ground",
 						["showMine"] = true,
 					},
 					[361021] = {
@@ -2238,9 +2238,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Lashing Flames",
 						["showMine"] = true,
 					},
-					[8221] = {
-						["id"] = 8221,
-						["name"] = "Yaaarrrr",
+					[387109] = {
+						["id"] = 387109,
+						["name"] = "Conflagration of Chaos",
 						["showMine"] = true,
 					},
 					[454371] = {
@@ -2253,9 +2253,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Plaguebringer",
 						["showMine"] = true,
 					},
-					[394015] = {
-						["id"] = 394015,
-						["name"] = "An Eye For Shine",
+					[8221] = {
+						["id"] = 8221,
+						["name"] = "Yaaarrrr",
 						["showMine"] = true,
 					},
 					[447978] = {
@@ -2273,9 +2273,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Conflagration of Chaos",
 						["showMine"] = true,
 					},
-					[403296] = {
-						["id"] = 403296,
-						["name"] = "Bronze Attunement",
+					[449331] = {
+						["id"] = 449331,
+						["name"] = "Merely a Setback",
 						["showMine"] = true,
 					},
 					[359618] = {
@@ -2288,9 +2288,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Artist's Duds",
 						["showMine"] = true,
 					},
-					[390692] = {
-						["id"] = 390692,
-						["name"] = "Borrowed Time",
+					[381957] = {
+						["id"] = 381957,
+						["name"] = "Spoils of Neltharus",
 						["showMine"] = true,
 					},
 					[391459] = {
@@ -2303,9 +2303,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Burden of Power",
 						["showMine"] = true,
 					},
-					[382156] = {
-						["id"] = 382156,
-						["name"] = "Well Fed",
+					[202602] = {
+						["id"] = 202602,
+						["name"] = "Into the Fray",
 						["showMine"] = true,
 					},
 					[417488] = {
@@ -2332,9 +2332,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 44521,
 						["name"] = "Preparation",
 					},
-					[433584] = {
-						["id"] = 433584,
-						["name"] = "Rite of Adjuration",
+					[429474] = {
+						["id"] = 429474,
+						["name"] = "Blooming Infusion",
 						["showMine"] = true,
 					},
 					[393763] = {
@@ -2352,9 +2352,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ruby Resonance",
 						["showMine"] = true,
 					},
-					[455144] = {
-						["id"] = 455144,
-						["name"] = "Acrobatic Strikes",
+					[456323] = {
+						["id"] = 456323,
+						["name"] = "Abyssal Dominion",
 						["showMine"] = true,
 					},
 					[424454] = {
@@ -2362,9 +2362,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Blackout Reinforcement",
 						["showMine"] = true,
 					},
-					[385391] = {
-						["id"] = 385391,
-						["name"] = "Spell Reflection",
+					[372092] = {
+						["id"] = 372092,
+						["name"] = "Star Flinger",
 						["showMine"] = true,
 					},
 					[455656] = {
@@ -2372,14 +2372,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Dark Embrace",
 						["showMine"] = true,
 					},
-					[48018] = {
-						["id"] = 48018,
-						["name"] = "Demonic Circle",
+					[8220] = {
+						["id"] = 8220,
+						["name"] = "Flip Out",
 						["showMine"] = true,
 					},
-					[8212] = {
-						["id"] = 8212,
-						["name"] = "Giant Growth",
+					[440989] = {
+						["id"] = 440989,
+						["name"] = "Colossal Might",
 						["showMine"] = true,
 					},
 					[321388] = {
@@ -2392,9 +2392,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[459238] = {
-						["id"] = 459238,
-						["name"] = "Festering Scythe",
+					[377143] = {
+						["id"] = 377143,
+						["name"] = "Horizon Strider's Swiftness",
 						["showMine"] = true,
 					},
 					[5761] = {
@@ -2407,14 +2407,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Rune Mastery",
 						["showMine"] = true,
 					},
+					[203533] = {
+						["id"] = 203533,
+						["name"] = "Black Icey Bling",
+						["showMine"] = true,
+					},
 					[444661] = {
 						["id"] = 444661,
 						["name"] = "Art of the Glaive",
-						["showMine"] = true,
-					},
-					[377143] = {
-						["id"] = 377143,
-						["name"] = "Horizon Strider's Swiftness",
 						["showMine"] = true,
 					},
 					[391688] = {
@@ -2447,13 +2447,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Heartrend",
 						["showMine"] = true,
 					},
-					[388602] = {
-						["id"] = 388602,
-						["name"] = "Ride Along",
+					[182422] = {
+						["id"] = 182422,
+						["name"] = "Training Gear",
+						["showMine"] = true,
 					},
-					[428866] = {
-						["id"] = 428866,
-						["name"] = "Power of Nature",
+					[455464] = {
+						["id"] = 455464,
+						["name"] = "Kaheti Shadeweaver's Dark Ritual",
 						["showMine"] = true,
 					},
 					[447988] = {
@@ -2466,14 +2467,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Sparkbug Jar",
 						["showMine"] = true,
 					},
-					[389422] = {
-						["id"] = 389422,
-						["name"] = "Yu'lon's Blessing",
-						["showMine"] = true,
-					},
 					[386353] = {
 						["id"] = 386353,
 						["name"] = "Iridescence: Red",
+						["showMine"] = true,
+					},
+					[389422] = {
+						["id"] = 389422,
+						["name"] = "Yu'lon's Blessing",
 						["showMine"] = true,
 					},
 					[461288] = {
@@ -2481,23 +2482,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Bloodbath",
 						["showMine"] = true,
 					},
-					[393931] = {
-						["id"] = 393931,
-						["name"] = "Slaughtering Strikes",
+					[347600] = {
+						["id"] = 347600,
+						["name"] = "Infused Ruby Tracking",
 						["showMine"] = true,
 					},
 					[57821] = {
 						["id"] = 57821,
 						["name"] = "Champion of the Kirin Tor",
 					},
-					[259388] = {
-						["id"] = 259388,
-						["name"] = "Mongoose Fury",
+					[431250] = {
+						["id"] = 431250,
+						["name"] = "Lunar Amplification",
 						["showMine"] = true,
 					},
-					[381965] = {
-						["id"] = 381965,
-						["name"] = "Static Electricity",
+					[454015] = {
+						["id"] = 454015,
+						["name"] = "Tempest",
 						["showMine"] = true,
 					},
 					[462568] = {
@@ -2505,19 +2506,19 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Elemental Resistance",
 						["showMine"] = true,
 					},
-					[191877] = {
-						["id"] = 191877,
-						["name"] = "Power of the Maelstrom",
+					[211805] = {
+						["id"] = 211805,
+						["name"] = "Gathering Storm",
 						["showMine"] = true,
 					},
-					[194879] = {
-						["id"] = 194879,
-						["name"] = "Icy Talons",
+					[390192] = {
+						["id"] = 390192,
+						["name"] = "Ragefire",
 						["showMine"] = true,
 					},
-					[129914] = {
-						["id"] = 129914,
-						["name"] = "Combat Wisdom",
+					[461856] = {
+						["id"] = 461856,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
 					[433925] = {
@@ -2525,9 +2526,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Essence of the Blood Queen",
 						["showMine"] = true,
 					},
-					[390192] = {
-						["id"] = 390192,
-						["name"] = "Ragefire",
+					[391215] = {
+						["id"] = 391215,
+						["name"] = "Initiative",
 						["showMine"] = true,
 					},
 					[388658] = {
@@ -2548,27 +2549,27 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Starlord",
 						["showMine"] = true,
 					},
-					[148039] = {
-						["id"] = 148039,
-						["name"] = "Barrier of Faith",
-						["showMine"] = true,
+					[225787] = {
+						["id"] = 225787,
+						["name"] = "Sign of the Warrior",
 					},
 					[433671] = {
 						["id"] = 433671,
 						["name"] = "Sanctification",
 						["showMine"] = true,
 					},
-					[225787] = {
-						["id"] = 225787,
-						["name"] = "Sign of the Warrior",
+					[148039] = {
+						["id"] = 148039,
+						["name"] = "Barrier of Faith",
+						["showMine"] = true,
 					},
 					[241260] = {
 						["id"] = 241260,
 						["name"] = "Enlistment Bonus",
 					},
-					[166646] = {
-						["id"] = 166646,
-						["name"] = "Windwalking",
+					[373276] = {
+						["id"] = 373276,
+						["name"] = "Idol of Yogg-Saron",
 						["showMine"] = true,
 					},
 					[224125] = {
@@ -2591,18 +2592,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Blood-Soaked Ground",
 						["showMine"] = true,
 					},
-					[265898] = {
-						["id"] = 265898,
-						["name"] = "Terms of Engagement",
+					[435615] = {
+						["id"] = 435615,
+						["name"] = "Thunder Blast",
 						["showMine"] = true,
 					},
 					[225788] = {
 						["id"] = 225788,
 						["name"] = "Sign of the Emissary",
 					},
-					[377234] = {
-						["id"] = 377234,
-						["name"] = "Thrill of the Skies",
+					[186403] = {
+						["id"] = 186403,
+						["name"] = "Sign of Battle",
 					},
 					[51460] = {
 						["id"] = 51460,
@@ -2614,9 +2615,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Icy Edge",
 						["showMine"] = true,
 					},
-					[186403] = {
-						["id"] = 186403,
-						["name"] = "Sign of Battle",
+					[297871] = {
+						["id"] = 297871,
+						["name"] = "Anglers' Water Striders",
+						["showMine"] = true,
 					},
 					[394289] = {
 						["id"] = 394289,
@@ -2633,18 +2635,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Essence of Yu'lon",
 						["showMine"] = true,
 					},
-					[461854] = {
-						["id"] = 461854,
-						["name"] = "Well Fed",
+					[460831] = {
+						["id"] = 460831,
+						["name"] = "Delver's Bounty",
 						["showMine"] = true,
 					},
 					[57822] = {
 						["id"] = 57822,
 						["name"] = "Wyrmrest Champion",
 					},
-					[394080] = {
-						["id"] = 394080,
-						["name"] = "Scent of Blood",
+					[449322] = {
+						["id"] = 449322,
+						["name"] = "Mana Cascade",
 						["showMine"] = true,
 					},
 					[224127] = {
@@ -2671,9 +2673,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Fortitude of Niuzao",
 						["showMine"] = true,
 					},
-					[451214] = {
-						["id"] = 451214,
-						["name"] = "Whirling Steel",
+					[462185] = {
+						["id"] = 462185,
+						["name"] = "Hearty Well Fed",
 						["showMine"] = true,
 					},
 					[379017] = {
@@ -2681,9 +2683,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Faith's Armor",
 						["showMine"] = true,
 					},
-					[462183] = {
-						["id"] = 462183,
-						["name"] = "Hearty Well Fed",
+					[196741] = {
+						["id"] = 196741,
+						["name"] = "Hit Combo",
 						["showMine"] = true,
 					},
 					[440839] = {
@@ -2745,9 +2747,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Succulent Soul",
 						["showMine"] = true,
 					},
-					[454394] = {
-						["id"] = 454394,
-						["name"] = "Unlimited Power",
+					[402221] = {
+						["id"] = 402221,
+						["name"] = "Obsidian Resonance",
 						["showMine"] = true,
 					},
 					[455420] = {
@@ -2760,9 +2762,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ossified Vitriol",
 						["showMine"] = true,
 					},
-					[409896] = {
-						["id"] = 409896,
-						["name"] = "Essence Gathering",
+					[376907] = {
+						["id"] = 376907,
+						["name"] = "Unleashed Frenzy",
 						["showMine"] = true,
 					},
 					[451073] = {
@@ -2775,9 +2777,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Fevered Incantation",
 						["showMine"] = true,
 					},
-					[281036] = {
-						["id"] = 281036,
-						["name"] = "Dire Beast",
+					[196911] = {
+						["id"] = 196911,
+						["name"] = "Shadow Techniques",
 						["showMine"] = true,
 					},
 					[334196] = {
@@ -2785,9 +2787,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Hailstorm",
 						["showMine"] = true,
 					},
-					[385126] = {
-						["id"] = 385126,
-						["name"] = "Blessing of Dusk",
+					[459805] = {
+						["id"] = 459805,
+						["name"] = "Wailing Arrow",
 						["showMine"] = true,
 					},
 					[393019] = {
@@ -2795,9 +2797,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Inspiring Vanguard",
 						["showMine"] = true,
 					},
-					[376907] = {
-						["id"] = 376907,
-						["name"] = "Unleashed Frenzy",
+					[198300] = {
+						["id"] = 198300,
+						["name"] = "Converging Storms",
 						["showMine"] = true,
 					},
 					[387393] = {
@@ -2805,9 +2807,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Dread Calling",
 						["showMine"] = true,
 					},
-					[341770] = {
-						["id"] = 341770,
-						["name"] = "Accursed",
+					[391481] = {
+						["id"] = 391481,
+						["name"] = "Coagulopathy",
 						["showMine"] = true,
 					},
 					[184362] = {
@@ -2824,9 +2826,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Shaohao's Lesson - Anger",
 						["showMine"] = true,
 					},
-					[454976] = {
-						["id"] = 454976,
-						["name"] = "Vivacity of Nature",
+					[396092] = {
+						["id"] = 396092,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
 					[288675] = {
@@ -2834,9 +2836,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "High Tide",
 						["showMine"] = true,
 					},
-					[455456] = {
-						["id"] = 455456,
-						["name"] = "Unstable Power Suit Core",
+					[458525] = {
+						["id"] = 458525,
+						["name"] = "Ascension (Mastery)",
 						["showMine"] = true,
 					},
 					[405809] = {
@@ -2844,24 +2846,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Shaohao's Lesson - Fear",
 						["showMine"] = true,
 					},
-					[405810] = {
-						["id"] = 405810,
-						["name"] = "Shaohao's Lesson - Despair",
-						["showMine"] = true,
-					},
-					[408368] = {
-						["id"] = 408368,
-						["name"] = "Wrath of the Frostwyrm",
-						["showMine"] = true,
-					},
-					[388193] = {
-						["id"] = 388193,
-						["name"] = "Jadefire Stomp",
-						["showMine"] = true,
-					},
 					[392511] = {
 						["id"] = 392511,
 						["name"] = "Deathspeaker",
+						["showMine"] = true,
+					},
+					[455426] = {
+						["id"] = 455426,
+						["name"] = "Illusive Kobyss Lure",
+					},
+					[460826] = {
+						["id"] = 460826,
+						["name"] = "Delver's Bounty",
+						["showMine"] = true,
+					},
+					[405810] = {
+						["id"] = 405810,
+						["name"] = "Shaohao's Lesson - Despair",
 						["showMine"] = true,
 					},
 					[460285] = {
@@ -2869,24 +2870,24 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Delver's Bounty",
 						["showMine"] = true,
 					},
-					[396092] = {
-						["id"] = 396092,
-						["name"] = "Well Fed",
+					[408368] = {
+						["id"] = 408368,
+						["name"] = "Wrath of the Frostwyrm",
 						["showMine"] = true,
 					},
-					[455455] = {
-						["id"] = 455455,
-						["name"] = "Unstable Power Suit Core",
+					[453409] = {
+						["id"] = 453409,
+						["name"] = "Whirling Air",
 						["showMine"] = true,
 					},
-					[383783] = {
-						["id"] = 383783,
-						["name"] = "Nether Precision",
+					[388220] = {
+						["id"] = 388220,
+						["name"] = "Calming Coalescence",
 						["showMine"] = true,
 					},
-					[455966] = {
-						["id"] = 455966,
-						["name"] = "Shadowed Essence",
+					[377195] = {
+						["id"] = 377195,
+						["name"] = "Enduring Strength",
 						["showMine"] = true,
 					},
 					[454404] = {
@@ -2894,9 +2895,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Cursed Pickaxe",
 						["showMine"] = true,
 					},
-					[454405] = {
-						["id"] = 454405,
-						["name"] = "Cursed Pickaxe",
+					[390978] = {
+						["id"] = 390978,
+						["name"] = "Twist of Fate",
 						["showMine"] = true,
 					},
 					[290213] = {
@@ -2938,10 +2939,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Aether Attunement",
 						["showMine"] = true,
 					},
-					[443532] = {
-						["id"] = 443532,
-						["name"] = "Bind in Darkness",
-						["showMine"] = true,
+					[347462] = {
+						["id"] = 347462,
+						["name"] = "Unbound Chaos",
 					},
 					[48518] = {
 						["id"] = 48518,
@@ -2958,14 +2958,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Maelstrom Weapon",
 						["showMine"] = true,
 					},
-					[460824] = {
-						["id"] = 460824,
-						["name"] = "Delver's Bounty",
+					[280776] = {
+						["id"] = 280776,
+						["name"] = "Sudden Death",
 						["showMine"] = true,
 					},
-					[203814] = {
-						["id"] = 203814,
-						["name"] = "Honorable Pennant",
+					[453407] = {
+						["id"] = 453407,
+						["name"] = "Whirling Water",
+						["showMine"] = true,
 					},
 					[453385] = {
 						["id"] = 453385,
@@ -2977,19 +2978,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Flow of Chi",
 						["showMine"] = true,
 					},
-					[458524] = {
-						["id"] = 458524,
-						["name"] = "Ascendance (Vers)",
-						["showMine"] = true,
+					[425024] = {
+						["id"] = 425024,
+						["name"] = "Restored Dreamleaf",
 					},
 					[372313] = {
 						["id"] = 372313,
 						["name"] = "Resonant Words",
 						["showMine"] = true,
 					},
-					[264663] = {
-						["id"] = 264663,
-						["name"] = "Predator's Thirst",
+					[454941] = {
+						["id"] = 454941,
+						["name"] = "Contract: The Severed Threads",
 						["showMine"] = true,
 					},
 					[219788] = {
@@ -3021,9 +3021,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 161733,
 						["name"] = "Lootable",
 					},
-					[453406] = {
-						["id"] = 453406,
-						["name"] = "Whirling Earth",
+					[443176] = {
+						["id"] = 443176,
+						["name"] = "Lifespark",
 						["showMine"] = true,
 					},
 					[458503] = {
@@ -3031,23 +3031,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ascendance (Haste)",
 						["showMine"] = true,
 					},
-					[381761] = {
-						["id"] = 381761,
-						["name"] = "Primordial Bond",
+					[449314] = {
+						["id"] = 449314,
+						["name"] = "Mana Cascade",
 						["showMine"] = true,
 					},
-					[386399] = {
-						["id"] = 386399,
-						["name"] = "Iridescence: Blue",
+					[377192] = {
+						["id"] = 377192,
+						["name"] = "Enduring Strength",
 						["showMine"] = true,
 					},
 					[242551] = {
 						["id"] = 242551,
 						["name"] = "Fel Focus",
 					},
-					[460822] = {
-						["id"] = 460822,
-						["name"] = "Divine Guidance",
+					[311464] = {
+						["id"] = 311464,
+						["name"] = "Ace of Putrescence",
 						["showMine"] = true,
 					},
 					[296863] = {
@@ -3074,9 +3074,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Fatal Touch",
 						["showMine"] = true,
 					},
-					[403264] = {
-						["id"] = 403264,
-						["name"] = "Black Attunement",
+					[308637] = {
+						["id"] = 308637,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
 					[392778] = {
@@ -3094,14 +3094,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Stormweaver",
 						["showMine"] = true,
 					},
-					[308637] = {
-						["id"] = 308637,
-						["name"] = "Well Fed",
-						["showMine"] = true,
-					},
-					[264662] = {
-						["id"] = 264662,
-						["name"] = "Endurance Training",
+					[223499] = {
+						["id"] = 223499,
+						["name"] = "Bloodtotem War Harness",
 						["showMine"] = true,
 					},
 					[193065] = {
@@ -3109,13 +3104,19 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Protective Light",
 						["showMine"] = true,
 					},
-					[454938] = {
-						["id"] = 454938,
-						["name"] = "Contract: Hallowfall Arathi",
+					[390989] = {
+						["id"] = 390989,
+						["name"] = "Pontifex",
+						["showMine"] = true,
 					},
-					[303003] = {
-						["id"] = 303003,
-						["name"] = "Irradiated Undercoat",
+					[388443] = {
+						["id"] = 388443,
+						["name"] = "Iskaara Soup",
+						["showMine"] = true,
+					},
+					[458502] = {
+						["id"] = 458502,
+						["name"] = "Ascension (Crit)",
 						["showMine"] = true,
 					},
 					[431654] = {
@@ -3123,9 +3124,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Primacy",
 						["showMine"] = true,
 					},
-					[203812] = {
-						["id"] = 203812,
-						["name"] = "Honorable Pennant",
+					[385885] = {
+						["id"] = 385885,
+						["name"] = "Gyroscopic Kaleidoscope",
 						["showMine"] = true,
 					},
 					[7384] = {
@@ -3138,29 +3139,28 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Sense Undead",
 						["showMine"] = true,
 					},
-					[433187] = {
-						["id"] = 433187,
-						["name"] = "Potion Spillover",
+					[387154] = {
+						["id"] = 387154,
+						["name"] = "Burn to Ashes",
 						["showMine"] = true,
 					},
-					[440861] = {
-						["id"] = 440861,
-						["name"] = "A Feast of Souls",
-						["showMine"] = true,
-					},
-					[454936] = {
-						["id"] = 454936,
-						["name"] = "Contract: Assembly of the Deeps",
-						["showMine"] = true,
+					[93339] = {
+						["id"] = 93339,
+						["name"] = "Champion of the Earthen Ring",
 					},
 					[393038] = {
 						["id"] = 393038,
 						["name"] = "Strength in Adversity",
 						["showMine"] = true,
 					},
-					[432430] = {
-						["id"] = 432430,
-						["name"] = "Vicious Flask of Honor",
+					[54149] = {
+						["id"] = 54149,
+						["name"] = "Infusion of Light",
+						["showMine"] = true,
+					},
+					[216343] = {
+						["id"] = 216343,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
 					[455441] = {
@@ -3173,10 +3173,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Glacial Spike!",
 						["showMine"] = true,
 					},
-					[54149] = {
-						["id"] = 54149,
-						["name"] = "Infusion of Light",
-						["showMine"] = true,
+					[279997] = {
+						["id"] = 279997,
+						["name"] = "Heartsbane Curse",
 					},
 					[439841] = {
 						["id"] = 439841,
@@ -3217,8 +3216,8 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Smolderon's Delusions of Grandeur",
 						["showMine"] = true,
 					},
-					[454931] = {
-						["id"] = 454931,
+					[454932] = {
+						["id"] = 454932,
 						["name"] = "Contract: Council of Dornogal",
 						["showMine"] = true,
 					},
@@ -3274,8 +3273,8 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Contract: Assembly of the Deeps",
 						["showMine"] = true,
 					},
-					[454932] = {
-						["id"] = 454932,
+					[454931] = {
+						["id"] = 454931,
 						["name"] = "Contract: Council of Dornogal",
 						["showMine"] = true,
 					},
@@ -3289,27 +3288,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Premeditation",
 						["showMine"] = true,
 					},
-					[216343] = {
-						["id"] = 216343,
-						["name"] = "Well Fed",
+					[432430] = {
+						["id"] = 432430,
+						["name"] = "Vicious Flask of Honor",
 						["showMine"] = true,
-					},
-					[279997] = {
-						["id"] = 279997,
-						["name"] = "Heartsbane Curse",
 					},
 					[185394] = {
 						["id"] = 185394,
 						["name"] = "Inky Blackness",
 						["showMine"] = true,
 					},
-					[93339] = {
-						["id"] = 93339,
-						["name"] = "Champion of the Earthen Ring",
+					[454936] = {
+						["id"] = 454936,
+						["name"] = "Contract: Assembly of the Deeps",
+						["showMine"] = true,
 					},
-					[387154] = {
-						["id"] = 387154,
-						["name"] = "Burn to Ashes",
+					[440861] = {
+						["id"] = 440861,
+						["name"] = "A Feast of Souls",
+						["showMine"] = true,
+					},
+					[433187] = {
+						["id"] = 433187,
+						["name"] = "Potion Spillover",
 						["showMine"] = true,
 					},
 					[386652] = {
@@ -3317,29 +3318,28 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Bulwark of Righteous Fury",
 						["showMine"] = true,
 					},
-					[385885] = {
-						["id"] = 385885,
-						["name"] = "Gyroscopic Kaleidoscope",
+					[203812] = {
+						["id"] = 203812,
+						["name"] = "Honorable Pennant",
 						["showMine"] = true,
 					},
-					[458502] = {
-						["id"] = 458502,
-						["name"] = "Ascension (Crit)",
+					[303003] = {
+						["id"] = 303003,
+						["name"] = "Irradiated Undercoat",
 						["showMine"] = true,
 					},
-					[388443] = {
-						["id"] = 388443,
-						["name"] = "Iskaara Soup",
+					[454938] = {
+						["id"] = 454938,
+						["name"] = "Contract: Hallowfall Arathi",
+					},
+					[264662] = {
+						["id"] = 264662,
+						["name"] = "Endurance Training",
 						["showMine"] = true,
 					},
-					[390989] = {
-						["id"] = 390989,
-						["name"] = "Pontifex",
-						["showMine"] = true,
-					},
-					[223499] = {
-						["id"] = 223499,
-						["name"] = "Bloodtotem War Harness",
+					[403264] = {
+						["id"] = 403264,
+						["name"] = "Black Attunement",
 						["showMine"] = true,
 					},
 					[262359] = {
@@ -3362,24 +3362,24 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Whirling Fire",
 						["showMine"] = true,
 					},
-					[311464] = {
-						["id"] = 311464,
-						["name"] = "Ace of Putrescence",
+					[460822] = {
+						["id"] = 460822,
+						["name"] = "Divine Guidance",
 						["showMine"] = true,
 					},
-					[377192] = {
-						["id"] = 377192,
-						["name"] = "Enduring Strength",
+					[386399] = {
+						["id"] = 386399,
+						["name"] = "Iridescence: Blue",
 						["showMine"] = true,
 					},
-					[449314] = {
-						["id"] = 449314,
-						["name"] = "Mana Cascade",
+					[381761] = {
+						["id"] = 381761,
+						["name"] = "Primordial Bond",
 						["showMine"] = true,
 					},
-					[443176] = {
-						["id"] = 443176,
-						["name"] = "Lifespark",
+					[453406] = {
+						["id"] = 453406,
+						["name"] = "Whirling Earth",
 						["showMine"] = true,
 					},
 					[460823] = {
@@ -3387,23 +3387,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Delver's Bounty",
 						["showMine"] = true,
 					},
-					[454941] = {
-						["id"] = 454941,
-						["name"] = "Contract: The Severed Threads",
+					[264663] = {
+						["id"] = 264663,
+						["name"] = "Predator's Thirst",
 						["showMine"] = true,
 					},
-					[425024] = {
-						["id"] = 425024,
-						["name"] = "Restored Dreamleaf",
-					},
-					[453407] = {
-						["id"] = 453407,
-						["name"] = "Whirling Water",
+					[458524] = {
+						["id"] = 458524,
+						["name"] = "Ascendance (Vers)",
 						["showMine"] = true,
 					},
-					[280776] = {
-						["id"] = 280776,
-						["name"] = "Sudden Death",
+					[203814] = {
+						["id"] = 203814,
+						["name"] = "Honorable Pennant",
+					},
+					[460824] = {
+						["id"] = 460824,
+						["name"] = "Delver's Bounty",
 						["showMine"] = true,
 					},
 					[454942] = {
@@ -3411,38 +3411,39 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Contract: The Severed Threads",
 						["showMine"] = true,
 					},
-					[347462] = {
-						["id"] = 347462,
-						["name"] = "Unbound Chaos",
+					[443532] = {
+						["id"] = 443532,
+						["name"] = "Bind in Darkness",
+						["showMine"] = true,
 					},
 					[455454] = {
 						["id"] = 455454,
 						["name"] = "Unstable Power Suit Core",
 						["showMine"] = true,
 					},
-					[390978] = {
-						["id"] = 390978,
-						["name"] = "Twist of Fate",
+					[454405] = {
+						["id"] = 454405,
+						["name"] = "Cursed Pickaxe",
 						["showMine"] = true,
 					},
-					[377195] = {
-						["id"] = 377195,
-						["name"] = "Enduring Strength",
+					[455966] = {
+						["id"] = 455966,
+						["name"] = "Shadowed Essence",
 						["showMine"] = true,
 					},
-					[388220] = {
-						["id"] = 388220,
-						["name"] = "Calming Coalescence",
+					[383783] = {
+						["id"] = 383783,
+						["name"] = "Nether Precision",
 						["showMine"] = true,
 					},
-					[453409] = {
-						["id"] = 453409,
-						["name"] = "Whirling Air",
+					[455455] = {
+						["id"] = 455455,
+						["name"] = "Unstable Power Suit Core",
 						["showMine"] = true,
 					},
-					[460826] = {
-						["id"] = 460826,
-						["name"] = "Delver's Bounty",
+					[388193] = {
+						["id"] = 388193,
+						["name"] = "Jadefire Stomp",
 						["showMine"] = true,
 					},
 					[384357] = {
@@ -3455,14 +3456,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Totemic Rebound",
 						["showMine"] = true,
 					},
-					[458525] = {
-						["id"] = 458525,
-						["name"] = "Ascension (Mastery)",
+					[455456] = {
+						["id"] = 455456,
+						["name"] = "Unstable Power Suit Core",
 						["showMine"] = true,
 					},
-					[455426] = {
-						["id"] = 455426,
-						["name"] = "Illusive Kobyss Lure",
+					[454976] = {
+						["id"] = 454976,
+						["name"] = "Vivacity of Nature",
+						["showMine"] = true,
 					},
 					[393565] = {
 						["id"] = 393565,
@@ -3474,29 +3476,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "What's Cookin', Good Lookin'?",
 						["showMine"] = true,
 					},
-					[391481] = {
-						["id"] = 391481,
-						["name"] = "Coagulopathy",
+					[341770] = {
+						["id"] = 341770,
+						["name"] = "Accursed",
 						["showMine"] = true,
 					},
-					[459805] = {
-						["id"] = 459805,
-						["name"] = "Wailing Arrow",
+					[385126] = {
+						["id"] = 385126,
+						["name"] = "Blessing of Dusk",
 						["showMine"] = true,
 					},
-					[196911] = {
-						["id"] = 196911,
-						["name"] = "Shadow Techniques",
+					[281036] = {
+						["id"] = 281036,
+						["name"] = "Dire Beast",
 						["showMine"] = true,
 					},
-					[198300] = {
-						["id"] = 198300,
-						["name"] = "Converging Storms",
+					[409896] = {
+						["id"] = 409896,
+						["name"] = "Essence Gathering",
 						["showMine"] = true,
 					},
-					[402221] = {
-						["id"] = 402221,
-						["name"] = "Obsidian Resonance",
+					[454394] = {
+						["id"] = 454394,
+						["name"] = "Unlimited Power",
 						["showMine"] = true,
 					},
 					[2823] = {
@@ -3513,18 +3515,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 6673,
 						["name"] = "Battle Shout",
 					},
-					[196741] = {
-						["id"] = 196741,
-						["name"] = "Hit Combo",
+					[462183] = {
+						["id"] = 462183,
+						["name"] = "Hearty Well Fed",
 						["showMine"] = true,
 					},
 					[93341] = {
 						["id"] = 93341,
 						["name"] = "Champion of the Guardians of Hyjal",
 					},
-					[462185] = {
-						["id"] = 462185,
-						["name"] = "Hearty Well Fed",
+					[451214] = {
+						["id"] = 451214,
+						["name"] = "Whirling Steel",
 						["showMine"] = true,
 					},
 					[256374] = {
@@ -3532,24 +3534,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Entropic Embrace",
 						["showMine"] = true,
 					},
-					[449322] = {
-						["id"] = 449322,
-						["name"] = "Mana Cascade",
+					[394080] = {
+						["id"] = 394080,
+						["name"] = "Scent of Blood",
 						["showMine"] = true,
 					},
-					[460831] = {
-						["id"] = 460831,
-						["name"] = "Delver's Bounty",
+					[461854] = {
+						["id"] = 461854,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[297871] = {
-						["id"] = 297871,
-						["name"] = "Anglers' Water Striders",
-						["showMine"] = true,
+					[377234] = {
+						["id"] = 377234,
+						["name"] = "Thrill of the Skies",
 					},
-					[435615] = {
-						["id"] = 435615,
-						["name"] = "Thunder Blast",
+					[265898] = {
+						["id"] = 265898,
+						["name"] = "Terms of Engagement",
 						["showMine"] = true,
 					},
 					[450346] = {
@@ -3562,9 +3563,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[373276] = {
-						["id"] = 373276,
-						["name"] = "Idol of Yogg-Saron",
+					[166646] = {
+						["id"] = 166646,
+						["name"] = "Windwalking",
 						["showMine"] = true,
 					},
 					[444976] = {
@@ -3576,34 +3577,34 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 471521,
 						["name"] = "Sign of the Explorer",
 					},
-					[461856] = {
-						["id"] = 461856,
-						["name"] = "Well Fed",
+					[129914] = {
+						["id"] = 129914,
+						["name"] = "Combat Wisdom",
 						["showMine"] = true,
 					},
-					[391215] = {
-						["id"] = 391215,
-						["name"] = "Initiative",
+					[194879] = {
+						["id"] = 194879,
+						["name"] = "Icy Talons",
 						["showMine"] = true,
 					},
-					[211805] = {
-						["id"] = 211805,
-						["name"] = "Gathering Storm",
+					[191877] = {
+						["id"] = 191877,
+						["name"] = "Power of the Maelstrom",
 						["showMine"] = true,
 					},
-					[454015] = {
-						["id"] = 454015,
-						["name"] = "Tempest",
+					[381965] = {
+						["id"] = 381965,
+						["name"] = "Static Electricity",
 						["showMine"] = true,
 					},
-					[431250] = {
-						["id"] = 431250,
-						["name"] = "Lunar Amplification",
+					[259388] = {
+						["id"] = 259388,
+						["name"] = "Mongoose Fury",
 						["showMine"] = true,
 					},
-					[347600] = {
-						["id"] = 347600,
-						["name"] = "Infused Ruby Tracking",
+					[393931] = {
+						["id"] = 393931,
+						["name"] = "Slaughtering Strikes",
 						["showMine"] = true,
 					},
 					[22888] = {
@@ -3611,15 +3612,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Rallying Cry of the Dragonslayer",
 						["showMine"] = true,
 					},
-					[455464] = {
-						["id"] = 455464,
-						["name"] = "Kaheti Shadeweaver's Dark Ritual",
+					[428866] = {
+						["id"] = 428866,
+						["name"] = "Power of Nature",
 						["showMine"] = true,
 					},
-					[182422] = {
-						["id"] = 182422,
-						["name"] = "Training Gear",
-						["showMine"] = true,
+					[388602] = {
+						["id"] = 388602,
+						["name"] = "Ride Along",
 					},
 					[400734] = {
 						["id"] = 400734,
@@ -3639,9 +3639,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 264420,
 						["name"] = "Soldier of the Alliance",
 					},
-					[203533] = {
-						["id"] = 203533,
-						["name"] = "Black Icey Bling",
+					[459238] = {
+						["id"] = 459238,
+						["name"] = "Festering Scythe",
 						["showMine"] = true,
 					},
 					[385646] = {
@@ -3649,24 +3649,24 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Quick Load",
 						["showMine"] = true,
 					},
-					[440989] = {
-						["id"] = 440989,
-						["name"] = "Colossal Might",
+					[8212] = {
+						["id"] = 8212,
+						["name"] = "Giant Growth",
 						["showMine"] = true,
 					},
-					[8220] = {
-						["id"] = 8220,
-						["name"] = "Flip Out",
+					[48018] = {
+						["id"] = 48018,
+						["name"] = "Demonic Circle",
 						["showMine"] = true,
 					},
-					[372092] = {
-						["id"] = 372092,
-						["name"] = "Star Flinger",
+					[385391] = {
+						["id"] = 385391,
+						["name"] = "Spell Reflection",
 						["showMine"] = true,
 					},
-					[456323] = {
-						["id"] = 456323,
-						["name"] = "Abyssal Dominion",
+					[455144] = {
+						["id"] = 455144,
+						["name"] = "Acrobatic Strikes",
 						["showMine"] = true,
 					},
 					[395110] = {
@@ -3674,9 +3674,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Parting Skies",
 						["showMine"] = true,
 					},
-					[429474] = {
-						["id"] = 429474,
-						["name"] = "Blooming Infusion",
+					[433584] = {
+						["id"] = 433584,
+						["name"] = "Rite of Adjuration",
 						["showMine"] = true,
 					},
 					[57820] = {
@@ -3692,14 +3692,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Black Attunement",
 						["showMine"] = true,
 					},
-					[202602] = {
-						["id"] = 202602,
-						["name"] = "Into the Fray",
+					[382156] = {
+						["id"] = 382156,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[381957] = {
-						["id"] = 381957,
-						["name"] = "Spoils of Neltharus",
+					[390692] = {
+						["id"] = 390692,
+						["name"] = "Borrowed Time",
 						["showMine"] = true,
 					},
 					[281303] = {
@@ -3707,9 +3707,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Skeletal Monkey Mask",
 						["showMine"] = true,
 					},
-					[449331] = {
-						["id"] = 449331,
-						["name"] = "Merely a Setback",
+					[403296] = {
+						["id"] = 403296,
+						["name"] = "Bronze Attunement",
+						["showMine"] = true,
+					},
+					[394015] = {
+						["id"] = 394015,
+						["name"] = "An Eye For Shine",
 						["showMine"] = true,
 					},
 					[414219] = {
@@ -3722,14 +3727,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Domineering Arrogance",
 						["showMine"] = true,
 					},
-					[374271] = {
-						["id"] = 374271,
-						["name"] = "Unholy Ground",
-						["showMine"] = true,
-					},
-					[191180] = {
-						["id"] = 191180,
-						["name"] = "Tournament Rules Active",
+					[394005] = {
+						["id"] = 394005,
+						["name"] = "A Cultivator's Colors",
 					},
 					[311483] = {
 						["id"] = 311483,
@@ -3741,18 +3741,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Ragefire",
 						["showMine"] = true,
 					},
-					[450531] = {
-						["id"] = 450531,
-						["name"] = "Aspect of Harmony",
+					[404464] = {
+						["id"] = 404464,
+						["name"] = "Flight Style: Skyriding",
+					},
+					[461940] = {
+						["id"] = 461940,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[93805] = {
-						["id"] = 93805,
-						["name"] = "Ironforge Champion",
-					},
-					[292364] = {
-						["id"] = 292364,
-						["name"] = "Embrace of Krag'wa",
+					[372015] = {
+						["id"] = 372015,
+						["name"] = "Vicious Cycle",
 						["showMine"] = true,
 					},
 					[46736] = {
@@ -3760,33 +3760,34 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Personalized Weather",
 						["showMine"] = true,
 					},
-					[455820] = {
-						["id"] = 455820,
-						["name"] = "Uncommon Treasure",
+					[203975] = {
+						["id"] = 203975,
+						["name"] = "Earthwarden",
 						["showMine"] = true,
 					},
-					[383395] = {
-						["id"] = 383395,
-						["name"] = "Feel the Burn",
+					[461959] = {
+						["id"] = 461959,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[114255] = {
-						["id"] = 114255,
-						["name"] = "Surge of Light",
+					[410762] = {
+						["id"] = 410762,
+						["name"] = "The Silent Star",
 						["showMine"] = true,
 					},
-					[411060] = {
-						["id"] = 411060,
-						["name"] = "New Niffen No-Sniffin' Tonic",
-					},
-					[327510] = {
-						["id"] = 327510,
-						["name"] = "Shining Light",
+					[384267] = {
+						["id"] = 384267,
+						["name"] = "Siphon Storm",
 						["showMine"] = true,
 					},
-					[8679] = {
-						["id"] = 8679,
-						["name"] = "Wound Poison",
+					[387283] = {
+						["id"] = 387283,
+						["name"] = "Power Overwhelming",
+						["showMine"] = true,
+					},
+					[431944] = {
+						["id"] = 431944,
+						["name"] = "Diabolic Ritual: Overlord",
 						["showMine"] = true,
 					},
 					[431177] = {
@@ -3794,19 +3795,19 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Frostfire Empowerment",
 						["showMine"] = true,
 					},
-					[195321] = {
-						["id"] = 195321,
-						["name"] = "Transfer the Power",
+					[208628] = {
+						["id"] = 208628,
+						["name"] = "Momentum",
 						["showMine"] = true,
 					},
-					[451920] = {
-						["id"] = 451920,
-						["name"] = "Well Fed",
+					[443574] = {
+						["id"] = 443574,
+						["name"] = "Ox Stance",
 						["showMine"] = true,
 					},
-					[93806] = {
-						["id"] = 93806,
-						["name"] = "Darnassus Champion",
+					[441786] = {
+						["id"] = 441786,
+						["name"] = "Escalating Blade",
 					},
 					[281216] = {
 						["id"] = 281216,
@@ -3817,24 +3818,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Fatebound Coin Tails",
 						["showMine"] = true,
 					},
-					[281215] = {
-						["id"] = 281215,
-						["name"] = "Glorious Pennant",
+					[399502] = {
+						["id"] = 399502,
+						["name"] = "Atomically Recalibrated",
+					},
+					[431698] = {
+						["id"] = 431698,
+						["name"] = "Temporal Burst",
 						["showMine"] = true,
 					},
-					[458705] = {
-						["id"] = 458705,
-						["name"] = "Vantus Rune: Nexus-Princess Ky'veza",
+					[394651] = {
+						["id"] = 394651,
+						["name"] = "Seismic Accumulation",
 						["showMine"] = true,
 					},
-					[461958] = {
-						["id"] = 461958,
-						["name"] = "Well Fed",
-						["showMine"] = true,
-					},
-					[400745] = {
-						["id"] = 400745,
-						["name"] = "Afterimage",
+					[442688] = {
+						["id"] = 442688,
+						["name"] = "Thrill of the Fight",
 						["showMine"] = true,
 					},
 					[246152] = {
@@ -3842,24 +3842,24 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Barbed Shot",
 						["showMine"] = true,
 					},
-					[450962] = {
-						["id"] = 450962,
-						["name"] = "Void Pactstone",
+					[388599] = {
+						["id"] = 388599,
+						["name"] = "Ride Along",
 						["showMine"] = true,
 					},
-					[382889] = {
-						["id"] = 382889,
-						["name"] = "Flurry",
+					[72221] = {
+						["id"] = 72221,
+						["name"] = "Luck of the Draw",
 						["showMine"] = true,
 					},
-					[396752] = {
-						["id"] = 396752,
-						["name"] = "Crushing Blow",
+					[433618] = {
+						["id"] = 433618,
+						["name"] = "For Whom the Bell Tolls",
 						["showMine"] = true,
 					},
-					[461409] = {
-						["id"] = 461409,
-						["name"] = "Sic' Em",
+					[417492] = {
+						["id"] = 417492,
+						["name"] = "Cryopathy",
 						["showMine"] = true,
 					},
 					[370568] = {
@@ -3867,24 +3867,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Earpieces of Tranquil Focus",
 						["showMine"] = true,
 					},
-					[342076] = {
-						["id"] = 342076,
-						["name"] = "Streamline",
+					[382146] = {
+						["id"] = 382146,
+						["name"] = "Well Fed",
 						["showMine"] = true,
 					},
-					[451248] = {
-						["id"] = 451248,
-						["name"] = "Shadowy Accretion",
-						["showMine"] = true,
+					[311492] = {
+						["id"] = 311492,
+						["name"] = "Ace of the Indomitable",
 					},
 					[426578] = {
 						["id"] = 426578,
 						["name"] = "Molten Charge",
 						["showMine"] = true,
 					},
-					[257946] = {
-						["id"] = 257946,
-						["name"] = "Thrill of the Hunt",
+					[392360] = {
+						["id"] = 392360,
+						["name"] = "Reforestation",
 						["showMine"] = true,
 					},
 					[442435] = {
@@ -3892,24 +3891,24 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Glaive Flurry",
 						["showMine"] = true,
 					},
-					[264689] = {
-						["id"] = 264689,
-						["name"] = "Fatigued",
+					[440645] = {
+						["id"] = 440645,
+						["name"] = "Fire Flies",
 						["showMine"] = true,
 					},
-					[383696] = {
-						["id"] = 383696,
-						["name"] = "Hit Scheme",
+					[447954] = {
+						["id"] = 447954,
+						["name"] = "Exterminate",
 						["showMine"] = true,
 					},
-					[455369] = {
-						["id"] = 455369,
-						["name"] = "Well Fed",
+					[201671] = {
+						["id"] = 201671,
+						["name"] = "Gory Fur",
 						["showMine"] = true,
 					},
-					[315584] = {
-						["id"] = 315584,
-						["name"] = "Instant Poison",
+					[382079] = {
+						["id"] = 382079,
+						["name"] = "Incarnate's Mark of Frost",
 						["showMine"] = true,
 					},
 					[406887] = {
@@ -3917,9 +3916,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Roused Shadowflame",
 						["showMine"] = true,
 					},
-					[450380] = {
-						["id"] = 450380,
-						["name"] = "Chi Wave",
+					[208963] = {
+						["id"] = 208963,
+						["name"] = "Totem of Wrath",
 						["showMine"] = true,
 					},
 					[372617] = {
@@ -3927,9 +3926,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Empyreal Blaze",
 						["showMine"] = true,
 					},
-					[450884] = {
-						["id"] = 450884,
-						["name"] = "Lunar Storm",
+					[456120] = {
+						["id"] = 456120,
+						["name"] = "Opportunist",
 						["showMine"] = true,
 					},
 					[452923] = {
@@ -3942,9 +3941,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Phial of Elemental Chaos",
 						["showMine"] = true,
 					},
-					[432794] = {
-						["id"] = 432794,
-						["name"] = "Demonic Art: Mother of Chaos",
+					[459878] = {
+						["id"] = 459878,
+						["name"] = "Golden Opportunity",
 						["showMine"] = true,
 					},
 					[401518] = {
@@ -3957,18 +3956,19 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Awakening Storms",
 						["showMine"] = true,
 					},
-					[387263] = {
-						["id"] = 387263,
-						["name"] = "Flashpoint",
+					[454982] = {
+						["id"] = 454982,
+						["name"] = "Vivacity of the Faire",
 						["showMine"] = true,
 					},
-					[203850] = {
-						["id"] = 203850,
-						["name"] = "Elite Pennant",
+					[426341] = {
+						["id"] = 426341,
+						["name"] = "Tindral's Fowl Fantasia",
+						["showMine"] = true,
 					},
-					[441416] = {
-						["id"] = 441416,
-						["name"] = "Exterminate",
+					[459830] = {
+						["id"] = 459830,
+						["name"] = "Sulfur-Lined Pockets",
 						["showMine"] = true,
 					},
 					[442695] = {
@@ -3976,23 +3976,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Thrill of the Fight",
 						["showMine"] = true,
 					},
-					[274156] = {
-						["id"] = 274156,
-						["name"] = "Consumption",
+					[457273] = {
+						["id"] = 457273,
+						["name"] = "Lingering Darkness",
 						["showMine"] = true,
 					},
-					[452688] = {
-						["id"] = 452688,
-						["name"] = "Wisdom of the Wall",
+					[394670] = {
+						["id"] = 394670,
+						["name"] = "Elemental Mastery",
 						["showMine"] = true,
 					},
-					[93347] = {
-						["id"] = 93347,
-						["name"] = "Champion of Therazane",
+					[384129] = {
+						["id"] = 384129,
+						["name"] = "Neural Silencer Mk3",
 					},
-					[461924] = {
-						["id"] = 461924,
-						["name"] = "Well Fed",
+					[383169] = {
+						["id"] = 383169,
+						["name"] = "Lucky Horseshoe",
 						["showMine"] = true,
 					},
 					[156132] = {
@@ -4004,9 +4004,9 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 418656,
 						["name"] = "Dreamsurge Magpies",
 					},
-					[386176] = {
-						["id"] = 386176,
-						["name"] = "Annihilan Training",
+					[401521] = {
+						["id"] = 401521,
+						["name"] = "Emerald Resonance",
 						["showMine"] = true,
 					},
 					[425306] = {
@@ -4014,42 +4014,42 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["name"] = "Contract: Dream Wardens",
 						["showMine"] = true,
 					},
-					[246851] = {
-						["id"] = 246851,
-						["name"] = "Barbed Shot",
+					[307185] = {
+						["id"] = 307185,
+						["name"] = "Spectral Flask of Power",
 						["showMine"] = true,
 					},
-					[93795] = {
-						["id"] = 93795,
-						["name"] = "Stormwind Champion",
+					[452416] = {
+						["id"] = 452416,
+						["name"] = "Demonsurge",
 					},
-					[343312] = {
-						["id"] = 343312,
-						["name"] = "Furious Gaze",
-					},
-					[458043] = {
-						["id"] = 458043,
-						["name"] = "Malign Omen",
+					[381664] = {
+						["id"] = 381664,
+						["name"] = "Amplifying Poison",
 						["showMine"] = true,
 					},
-					[292363] = {
-						["id"] = 292363,
-						["name"] = "Embrace of Kimbul",
+					[85739] = {
+						["id"] = 85739,
+						["name"] = "Whirlwind",
 						["showMine"] = true,
+					},
+					[131493] = {
+						["id"] = 131493,
+						["name"] = "B.F.F.",
 					},
 					[407405] = {
 						["id"] = 407405,
 						["name"] = "In the Rhythm",
 						["showMine"] = true,
 					},
-					[431190] = {
-						["id"] = 431190,
-						["name"] = "Severe Temperatures",
+					[459834] = {
+						["id"] = 459834,
+						["name"] = "Sulfur-Lined Pockets",
 						["showMine"] = true,
 					},
-					[93821] = {
-						["id"] = 93821,
-						["name"] = "Gnomeregan Champion",
+					[455020] = {
+						["id"] = 455020,
+						["name"] = "WoW's Anniversary",
 					},
 				},
 				["moveNamePartyGrowDown"] = false,
@@ -4072,16 +4072,16 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				["moveNamePlayerMultiLine"] = false,
 				["pixelBorderToTHealthWidth"] = 65,
 				["targetAndFocusAuraScale"] = 1,
-				["iconTweakTargetHighLevelX"] = 0,
+				["midnightAuraFilterFixesMsg"] = true,
 				["pixelBorderPartyHealthHeight"] = 22,
-				["focusBuffFilterLessMinite"] = false,
+				["createAltManaBarDruidManaOnly"] = false,
 				["hiddenIconDirection"] = "BOTTOM",
-				["pixelBorderPetManaWidth"] = 65,
+				["showCooldownOnLoC"] = true,
 				["minimapClassicMail"] = false,
 				["focusdeBuffFilterWatchList"] = false,
 				["moveNamePlayerAlign"] = "Default",
 				["hidePlayerCornerIcon"] = true,
-				["targetBuffFilterWatchList"] = false,
+				["onlyPandemicAuraMine"] = true,
 				["powerColorSOUL_FRAGMENTS"] = {
 					[1] = 0.35,
 					[2] = 0.25,
@@ -4096,13 +4096,13 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				["playerCastBarIconScale"] = 1,
 				["targetToTXPos"] = -1,
 				["fontOutlineFix"] = true,
-				["lossOfControlShowSchool"] = true,
+				["playerCastBarTimerSize"] = 12,
 				["playerAuraDurationColor"] = false,
 				["actionBarRangeUseOverlay"] = false,
-				["useOneClassColor"] = false,
+				["healerIndicatorScale"] = 1,
 				["playerAuraSpacingY"] = 0,
 				["betterTargetHighlightDesaturate"] = true,
-				["focusCastbarIconXPos"] = 0,
+				["arenaNames"] = false,
 				["iconTweakPartyNotPresentScale"] = 1,
 				["castbarChannelColor"] = {
 					[1] = 0,
@@ -4111,47 +4111,42 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				},
 				["showPurgeTextureOnSelf"] = false,
 				["moveNameTargetScale"] = 1,
-				["bigDebuffsTextScale"] = 1,
-				["healPredictionColorRaidFrames"] = true,
+				["combatIndicatorAnchor"] = "RIGHT",
+				["playerAuraSpacingXXPos"] = 3,
 				["auraImportantGlowColor"] = {
 					[1] = 1,
 					[2] = 0.5,
 					[3] = 0,
 					[4] = 1,
 				},
-				["targetCastBarTimerYPos"] = 0,
+				["focusBuffFilterLessMinite"] = false,
 				["auraTimerFontEnabled"] = false,
 				["focusCastBarYPos"] = 132,
-				["customColorsRaidFrames"] = true,
+				["healPredictionColorRaidFrames"] = true,
 				["racialIndicatorRaceIcons"] = false,
 				["darkModeNameplateResource"] = true,
-				["targetBuffFilterImportant"] = false,
+				["playerCastBarTimer"] = false,
 				["colorTooltipsHidePlayerTag"] = true,
-				["auraTimerHighColor"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 1,
-					[4] = 1,
-				},
-				["targetEnlargeAura"] = true,
+				["damageMeterHideBorder"] = true,
+				["compactedAuraSize"] = 0.7,
 				["statusTextExtraMana"] = true,
-				["targetCastBarTimerAnchor"] = "LEFT",
-				["racialIndicatorNpcDragon"] = true,
+				["targetBuffEnable"] = true,
+				["maxBuffFrameBuffs"] = 32,
 				["bigDebuffsPlayer"] = true,
-				["focusdeBuffFilterOnlyMe"] = false,
-				["iconTweakTargetQuestX"] = 0,
+				["PlayerAuraFramedeBuffFilterLessMinite"] = false,
+				["bigDebuffsCustomDebuffs"] = {},
 				["focusAuraDefensiveGlow"] = true,
+				["focusBuffFilterWatchList"] = false,
+				["racialIndicatorMechagnome"] = false,
+				["hideFocusCombatGlow"] = false,
+				["showHiddenAurasIcon"] = true,
+				["iconTweakTargetRaidTargetY"] = 0,
 				["unitFrameBgTextureColor"] = {
 					[1] = 0,
 					[2] = 0,
 					[3] = 0,
 					[4] = 0.5,
 				},
-				["partyCastBarTimerXPos"] = 3,
-				["playerAbsorbYPos"] = 0,
-				["racialIndicatorBloodElf"] = false,
-				["iconTweakTargetRaidTargetY"] = 0,
-				["systemMessagesSpamNotice"] = true,
 				["actionBarCDTextHighThreshold"] = 30,
 				["unitFrameFontColorRGB"] = {
 					[1] = 1,
@@ -4160,40 +4155,45 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[4] = 1,
 				},
 				["hideRareDragonTexture"] = true,
-				["racialIndicator"] = true,
-				["customPowerColors"] = false,
+				["focusToTYPos"] = 17,
+				["showPurgeTextureOnFriendly"] = false,
 				["targetPrestigeBadgeAlpha"] = true,
 				["healerIndicatorAnchor"] = "CENTER",
-				["playerCastBarTimerSize"] = 12,
+				["iconTweakPartyNotPresentX"] = 0,
 				["targetBuffFilterOnlyMe"] = false,
 				["focusCastBarIconScaleScale"] = 1.579999923706055,
-				["hidePetHitIndicator"] = true,
-				["pixelBorderSize"] = 1,
+				["targetCastBarScaleScale"] = 1.299999952316284,
+				["auraHighlightScale"] = 1.3,
 				["displayDispelGlowAlways"] = false,
 				["racialIndicatorUndead"] = true,
-				["minimizeObjectiveTracker"] = true,
-				["bigDebuffsBlacklist"] = {},
-				["shamanMaelstromCombos"] = true,
-				["hideFocusCombatGlow"] = false,
+				["useOneClassColor"] = false,
+				["actionBarCDTextLowColor"] = {
+					[1] = 1,
+					[2] = 0.1,
+					[3] = 0.1,
+					[4] = 1,
+				},
+				["targetCastBarTimer"] = false,
+				["hidePetHitIndicator"] = true,
 				["raidFrameManabarTexture"] = "Minimalist",
-				["focusBuffFilterBlacklist"] = true,
+				["changePartyRaidFrameBackgroundColor"] = false,
 				["changeBuffDurationFont"] = false,
 				["moveNamePartyAlign"] = "Default",
-				["focusEnlargeAuraFriendly"] = true,
-				["petCastBarTimer"] = false,
+				["targetEnlargeAura"] = true,
+				["moveNamePartyScale"] = 1,
 				["removeRealmNames"] = true,
 				["questIndicatorXPos"] = 0,
-				["lossOfControlScaleScale"] = 1.049999952316284,
+				["playerDispelGlow"] = false,
 				["focusEnlargeAura"] = true,
-				["smoothHealthbars"] = true,
+				["customHealthbarColors"] = false,
 				["moveNameTargetToTX"] = 0,
-				["foreverMinimapHideTitle"] = false,
-				["iconTweakPartyRoleX"] = 0,
-				["createAltManaBarDruidManaOnly"] = false,
+				["castBarTargetTextOutsideAnchor"] = "BOTTOM",
+				["petCastbar"] = false,
+				["tintHiddenClassColors"] = false,
 				["kickPopupSoundName"] = "Lossa Countered",
 				["pixelBorderMainHealthWidth"] = 130,
 				["customImportantAuraSorting"] = true,
-				["playerAuraSpacingXXPos"] = 3,
+				["queueTimerWarning"] = false,
 				["interruptIconRangeBorder"] = false,
 				["hidePvpIcon"] = true,
 				["actionBarRangeIconColor"] = {
@@ -4203,66 +4203,75 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[4] = 1,
 				},
 				["hideUnitFrameShadow"] = true,
-				["racialIndicatorGnome"] = false,
-				["playerAuraSpacingX"] = 5,
-				["unitFrameNameBgAlpha"] = 1,
-				["levelTweakPlayerTextScale"] = 1,
-				["moveNamePartyScale"] = 1,
-				["iconTweakTargetLeaderY"] = 0,
-				["colorTooltips"] = false,
-				["pixelBorderMainManaHeight"] = 8,
-				["targetdeBuffPandemicGlow"] = false,
-				["iconTweakPlayerCombatScale"] = 1,
-				["focusCastBarWidth"] = 150,
-				["cdManagerBlacklist"] = {},
+				["shamanMaelstromCombos"] = true,
+				["auraPandemicGlowColor"] = {
+					[1] = 1,
+					[2] = 0,
+					[3] = 0,
+					[4] = 1,
+				},
 				["healPredictionColor"] = {
 					[1] = 0,
 					[2] = 1,
 					[3] = 0,
 					[4] = 1,
 				},
-				["changeUnitFrameCastbarTexture"] = true,
-				["classColorEVOKER"] = {
-					[1] = 0.2,
-					[2] = 0.58,
-					[3] = 0.5,
+				["levelTweakPlayerTextScale"] = 1,
+				["foreverMinimapHideTitle"] = false,
+				["powerColorSTAGGER"] = {
+					[1] = 0.52,
+					[2] = 1,
+					[3] = 0.52,
 					[4] = 1,
 				},
-				["arenaNames"] = false,
-				["iconTweakPartyNotPresentX"] = 0,
-				["lossOfControlTimerMilliseconds"] = true,
+				["colorTooltips"] = false,
+				["pixelBorderMainManaHeight"] = 8,
+				["targetdeBuffPandemicGlow"] = false,
+				["iconTweakPlayerCombatScale"] = 1,
+				["focusCastBarWidth"] = 150,
+				["cdManagerBlacklist"] = {},
+				["classicFramesClicked"] = true,
+				["changeUnitFrameCastbarTexture"] = true,
+				["darkModeVigor"] = true,
+				["hideThreatOnFrame"] = true,
+				["playerCastbarIconYPos"] = 0,
+				["fadeBagsBarSplit"] = true,
 				["moveNameFocusAlign"] = "Default",
-				["pixelBorderPartyManaHeight"] = 8,
+				["classicCastbarsPlayer"] = false,
 				["unitFrameCastbarBgTexture"] = "Solid",
-				["auraStackSize"] = 1,
+				["focusDetachCastbar"] = true,
 				["targetAbsorbAmount"] = true,
 				["targetAuraDefensiveGlow"] = true,
 				["instantComboPoints"] = true,
-				["racialIndicatorMechagnome"] = false,
+				["castbarCastColor"] = {
+					[1] = 1,
+					[2] = 0.7,
+					[3] = 0,
+				},
 				["castBarDelayedInterruptColor"] = {
 					[1] = 1,
 					[2] = 0.4784314036369324,
 					[3] = 0.9568628072738647,
 				},
-				["hideThreatOnFrame"] = true,
-				["pixelBorderToTSeparateWidth"] = false,
-				["playerFrameOCD"] = true,
-				["actionBarCDTextBaseColor"] = {
+				["playerAuraDurationColorRGB"] = {
 					[1] = 1,
 					[2] = 1,
-					[3] = 0.1,
+					[3] = 1,
 					[4] = 1,
 				},
+				["foreverMinimapYPos"] = 12,
+				["bigDebuffsPet"] = true,
+				["noPortraitAuraTargetXPos"] = 0,
 				["absorbIndicatorUpdated"] = true,
 				["targetAuraCCGlow"] = true,
 				["bigHealthbarTarget"] = true,
 				["iconTweakPartyPvpScale"] = 1,
 				["focusAbsorbAmount"] = true,
-				["darkModeMinimap"] = true,
-				["targetToTXPosXPos"] = 31,
+				["petCastBarTimer"] = false,
+				["targetdeBuffFilterDispellableAny"] = false,
 				["interruptIconRangeUseOverlay"] = false,
-				["lossOfControlCountdownScale"] = 1,
-				["levelTweakTargetTextScale"] = 1,
+				["focusImportantAuraGlow"] = false,
+				["hideTargetLeaderIcon"] = true,
 				["classColorMAGE"] = {
 					[1] = 0.25,
 					[2] = 0.78,
@@ -4272,34 +4281,34 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				["mirroredNames"] = false,
 				["focusAuraCCGlow"] = true,
 				["hidePetName"] = true,
-				["racialIndicatorNightborne"] = false,
+				["focusCastBarHeightScale"] = 16,
 				["targetAuraGlows"] = true,
-				["noPortraitAuraTargetXPos"] = 0,
+				["playerAbsorbYPos"] = 0,
 				["castbarPixelBorderIcons"] = false,
-				["overrideClassColors"] = false,
+				["exportVersion"] = "BBF: v1.9.2 WoW: 12.0.1",
 				["lossOfControlSecondIconScale"] = 0.75,
-				["druidAlwaysShowCombos"] = true,
-				["auraWidthSpaceFocus"] = 150,
-				["lossOfControlRemoveRedTint"] = true,
-				["racialIndicatorNpcBeast"] = true,
+				["altManaBarTexture"] = "Blizzard DF",
+				["lossOfControlTimerMilliseconds"] = true,
+				["auraTimerLowThreshold"] = 6,
+				["focusBuffFilterBlacklist"] = true,
 				["racialIndicatorNpcElemental"] = true,
-				["iconTweakPartyRoleScale"] = 1,
+				["castBarInterruptIconYPos"] = 3,
 				["prdAuraLimit"] = 6,
-				["fadeBagsBarSplit"] = true,
-				["focusRacialIndicator"] = false,
+				["playerAbsorbXPos"] = 0,
+				["lossOfControlTextScale"] = 1,
 				["classColorDEATHKNIGHT"] = {
 					[1] = 0.77,
 					[2] = 0.12,
 					[3] = 0.23,
 					[4] = 1,
 				},
-				["noPortraitFocus"] = true,
+				["focusCastBarHeight"] = 16,
 				["castBarRecolorInterruptArenaFrames"] = false,
 				["pixelBorderPetManaHeight"] = 7,
-				["auraTimerLowThreshold"] = 6,
+				["iconTweakPartyRoleX"] = 0,
 				["partyCastBarTimerYPos"] = 0,
-				["playerCastBarTimerCenter"] = false,
-				["pixelBorderMainSeparateWidth"] = false,
+				["iconTweakPlayerPvpScale"] = 1,
+				["hideCombatGlow"] = true,
 				["classColorWARLOCK"] = {
 					[1] = 0.53,
 					[2] = 0.53,
@@ -4313,8 +4322,8 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[4] = 1,
 				},
 				["centerNamesMoveNamesMigrated"] = true,
-				["levelTweakPartyHideRing"] = false,
-				["targetCastbarIconXPosXPos"] = 0,
+				["partyFrameScale"] = 1,
+				["lossOfControlTimerHighThreshold"] = 10,
 				["auraEnlargedGlowColor"] = {
 					[1] = 1,
 					[2] = 0.5,
@@ -4323,43 +4332,38 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				},
 				["bigHealthbarPlayer"] = true,
 				["playerCastBarHeight"] = 12.5,
-				["playerAuraDurationColorRGB"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 1,
-					[4] = 1,
-				},
-				["bigHealthbarFocus"] = true,
-				["targetCastBarTimer"] = false,
-				["legacyBlueComboPoints"] = true,
-				["playerCastBarTimer"] = false,
-				["levelTweakPartyTextX"] = 0,
+				["iconTweakTargetHighLevelX"] = 0,
+				["iconTweakPartyPvpX"] = 0,
+				["classicOriginalTexturesNotice"] = true,
+				["racialIndicatorNightborne"] = false,
+				["customColorsRaidFrames"] = true,
+				["castBarInterruptIconEnabled"] = true,
 				["castBarTargetTextOutsideYPos"] = 0,
 				["levelTweakPartyX"] = 0,
-				["racialIndicatorNpcs"] = true,
+				["bigHealthbarPet"] = true,
 				["focusBuffFilterAll"] = true,
 				["playerAbsorbIcon"] = true,
 				["racialIndicatorKulTiran"] = false,
 				["moveNameFocusWidth"] = 0,
-				["iconTweakTargetThreatScale"] = 1,
-				["targetBuffFilterPurgeable"] = false,
+				["castBarRecolorInterrupt"] = true,
+				["lossOfControlRemoveRedTint"] = true,
 				["darkModeActionBars"] = true,
 				["iconTweakPlayerPvpY"] = 0,
-				["racialIndicatorPandaren"] = false,
-				["minimapClassicMailScale"] = 1,
+				["skipCustomColorNames"] = false,
+				["unitFrameHealthbarTexture"] = "Blizzard DF",
 				["hideGroupIndicator"] = true,
 				["pixelBorderPetManaX"] = 0,
-				["levelTweakPlayerX"] = 0,
-				["targetdeBuffFilterDispellableAny"] = false,
+				["targetEnlargeAuraFriendly"] = true,
+				["classicCastbarsPlayerBorder"] = false,
 				["questIndicatorScale"] = 1,
 				["foreverMinimapXPos"] = 0,
 				["foreverMinimapScale"] = 1,
-				["focusPrestigeBadgeAlpha"] = true,
-				["legacyComboScale"] = 0.85,
-				["focusBuffFilterPurgeable"] = false,
+				["systemMessagesSpamNotice"] = true,
+				["hidePvpTimerText"] = true,
+				["auraSortMethod"] = "blizzard",
 				["moveNameFocusToTWidth"] = 0,
-				["classicFramesClicked"] = true,
-				["playerDispelGlow"] = false,
+				["racialIndicator"] = true,
+				["noPortraitPlayer"] = true,
 				["frameAuraScale"] = 0,
 				["actionBarSlotArt"] = false,
 				["hidePlayerPower"] = false,
@@ -4379,56 +4383,67 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				["levelTweakPlayerTextY"] = 0,
 				["bigDebuffsSpellGroups"] = {},
 				["lossOfControlEditModeScale"] = 1,
-				["targetAbsorbXPos"] = 0,
-				["maxAurasOnFrame"] = 0,
+				["interruptIconRangeOverlayColor"] = {
+					[1] = 1,
+					[2] = 0,
+					[3] = 0,
+					[4] = 0.35,
+				},
+				["focusEnlargeAuraFriendly"] = true,
 				["partyFrameFontColorRGB"] = {
 					[1] = 1,
 					[2] = 1,
 					[3] = 1,
 					[4] = 1,
 				},
-				["iconTweakTargetLeaderScale"] = 1,
-				["rpNames"] = true,
+				["powerColorRUNIC_POWER"] = {
+					[1] = 0,
+					[2] = 0.82,
+					[3] = 1,
+					[4] = 1,
+				},
+				["partyCastBarTimerXPos"] = 3,
 				["rpNamesFirst"] = true,
-				["customCode"] = "-- Enter custom code below here. Feel free to contact me @bodify",
-				["actionBarArtScale"] = 1,
+				["colorTooltipsShowToT"] = true,
+				["targetCastBarTimerSize"] = 12,
 				["castBarTargetTextPlayerOutsideAnchor"] = "BOTTOM",
 				["targetCastBarIconScaleScale"] = 1.579999923706055,
 				["racialIndicatorHarronir"] = false,
-				["fixActionBarCDs"] = true,
-				["guiFontEnabled"] = false,
+				["editModeSelectionAlpha"] = 0.8500000000000001,
+				["lossOfControlSecondIconInterruptsOnly"] = true,
 				["castBarTargetTextPlayerOutsideXPos"] = 0,
-				["castbarCastColor"] = {
-					[1] = 1,
-					[2] = 0.7,
-					[3] = 0,
-				},
-				["customColorsUnitFramesNames"] = false,
+				["opBarriersOn"] = true,
+				["targetCastBarYPos"] = -49,
 				["focusdeBuffPandemicGlow"] = false,
-				["focusEnlargeAuraEnemy"] = true,
-				["focusdeBuffFilterCrowdControl"] = false,
+				["targetAndFocusVerticalGap"] = 4,
+				["targetAbsorbXPos"] = 0,
 				["targetCompactAura"] = true,
 				["gladWinTracker"] = true,
-				["PlayerAuraFrameBuffFilterWatchList"] = false,
+				["guiFontEnabled"] = false,
 				["bigDebuffsCustomBuffs"] = {},
-				["targetCastBarXPos"] = 0,
-				["enableLoCFrame"] = true,
+				["racialIndicatorNelf"] = true,
+				["changeRaidFrameHealthbarTexture"] = true,
 				["iconTweakPartyNotPresentY"] = 0,
-				["lossOfControlShowSecondIcon"] = true,
+				["maxTargetBuffs"] = 32,
 				["targetToTYPos"] = 17,
-				["targetdeBuffFilterBlizzard"] = true,
+				["focusCastbarIconXPos"] = 0,
 				["petCastBarScale"] = 1,
 				["playerCastBarTimerRelativeAnchor"] = "RIGHT",
 				["focusCastBarTimerYPos"] = 0,
-				["PlayerAuraFramedeBuffFilterLessMinite"] = false,
+				["smoothHealthbars"] = true,
 				["playerAbsorbAnchor"] = "TOP",
-				["noPortraitTarget"] = true,
-				["classColorTargetNames"] = true,
-				["statusTextExtraHealth"] = true,
-				["partyCastBarTimerAnchor"] = "LEFT",
+				["actionBarCDTextBaseColor"] = {
+					[1] = 1,
+					[2] = 1,
+					[3] = 0.1,
+					[4] = 1,
+				},
+				["midnight121AuraUpdateMsg"] = true,
+				["lossOfControlScaleScale"] = 1.049999952316284,
+				["darkModeMinimap"] = true,
 				["prdAuraXPos"] = 0,
 				["swapStatusBarTexts"] = false,
-				["moveNamePetMultiLine"] = false,
+				["filterNpcArenaSpam"] = true,
 				["targetCastBarXPosXPos"] = 0,
 				["hideTooltipCombat"] = true,
 				["iconTweakPartyPvpY"] = 0,
@@ -4442,13 +4457,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				["bigDebuffsInterrupts"] = true,
 				["updates"] = "v2.2.5",
 				["focusCastBarIconScale"] = 1.579999923706055,
-				["moveNameTargetMultiLine"] = false,
+				["iconTweakTargetLeaderScale"] = 1,
 				["moveNamePartyWidth"] = 0,
-				["pixelBorderPartyHealthWidth"] = 100,
+				["moveNamePetY"] = 0,
 				["pixelBorderToTManaX"] = 0,
 				["moveNameFocusGrowDown"] = false,
-				["iconTweakPartyReadyCheckScale"] = 1,
-				["colorTooltipsShowToT"] = true,
+				["racialIndicatorVoidElf"] = false,
+				["classColorEVOKER"] = {
+					[1] = 0.2,
+					[2] = 0.58,
+					[3] = 0.5,
+					[4] = 1,
+				},
 				["printAuraSpellIds"] = false,
 				["classColorHUNTER"] = {
 					[1] = 0.67,
@@ -4464,7 +4484,7 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[4] = 1,
 				},
 				["pixelBorderToTManaHeight"] = 7,
-				["updatePopup220"] = true,
+				["hidePurgeTexture"] = false,
 				["auraCCGlowColor"] = {
 					[1] = 1,
 					[2] = 0.874,
@@ -4472,24 +4492,19 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[4] = 1,
 				},
 				["enablePlayerBuffFiltering"] = true,
-				["moveNamePetGrowDown"] = false,
-				["pixelBorderPetHealthWidth"] = 65,
+				["pixelBorderPetManaWidth"] = 65,
+				["playerFrameOCD"] = true,
 				["focusdeBuffEnable"] = true,
-				["PlayerAuraFramedeBuffEnable"] = true,
-				["powerColorFOCUS"] = {
-					[1] = 1,
-					[2] = 0.5,
-					[3] = 0.25,
-					[4] = 1,
-				},
-				["fontSizeNumFix"] = true,
+				["targetAndFocusHorizontalGap"] = 3,
+				["partyFrameRangeAlphaScale"] = 0.7999999523162842,
+				["surrenderArena"] = true,
 				["combatIndicatorShowSap"] = true,
 				["playerAuraDurationOnIcon"] = false,
 				["changeRaidFrameManabarTexture"] = true,
 				["castBarInterruptIconTarget"] = true,
 				["colorTooltipsClassInLevel"] = true,
-				["iconTweakTargetQuestY"] = 0,
-				["moveNamePetY"] = 0,
+				["prdAuraYPos"] = 0,
+				["darkModeObjectiveFrame"] = true,
 				["classColorWARRIOR"] = {
 					[1] = 0.78,
 					[2] = 0.61,
@@ -4498,130 +4513,129 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				},
 				["iconTweakPartyReadyCheckX"] = 0,
 				["pixelBorderPartyManaY"] = 3.5,
-				["focusToTXPos"] = -1,
+				["moveNameFocusToTMultiLine"] = false,
 				["actionBarRangeOverlayColor"] = {
 					[1] = 1,
 					[2] = 0,
 					[3] = 0,
 					[4] = 0.35,
 				},
-				["racialIndicatorRacesReset"] = true,
-				["classColorFrameTexture"] = false,
+				["PlayerAuraFramedeBuffEnable"] = true,
+				["minimapClassicMailScale"] = 1,
 				["hideTargetToTName"] = false,
 				["iconTweakPlayerPvpX"] = 0,
-				["guiFontSize"] = 12,
+				["targetAndFocusAuraOffsetX"] = 0,
 				["auraCdTextSize"] = 0.55,
-				["targetAbsorbAnchor"] = "TOP",
-				["focusToTNameUnder"] = false,
+				["targetToTXPosXPos"] = 31,
+				["changePartyFrameRangeAlpha"] = true,
 				["reopenOptions"] = false,
 				["hasSaved"] = true,
-				["moveNameTargetToTGrowDown"] = false,
+				["levelTweakTargetTextScale"] = 1,
 				["powerColorEBON_MIGHT"] = {
 					[1] = 0.9,
 					[2] = 0.55,
 					[3] = 0.3,
 					[4] = 1,
 				},
-				["targetCastbarEdgeHighlight"] = true,
-				["hasCheckedUi"] = true,
-				["pixelBorderPetManaY"] = 2,
-				["darkModeGameTooltip"] = true,
-				["moveNamePartyMultiLine"] = false,
-				["bigDebuffsMilliseconds"] = true,
-				["playerCastBarTimerAnchor"] = "LEFT",
-				["prdAuraScale"] = 1,
-				["petCastBarHeight"] = 10,
-				["actionBarCDTextLowColor"] = {
-					[1] = 1,
-					[2] = 0.1,
-					[3] = 0.1,
-					[4] = 1,
-				},
-				["darkModeColorElite"] = 0.1,
-				["targetAndFocusHorizontalGap"] = 3,
-				["auraHighlightScale"] = 1.3,
-				["raidFrameHealthbarTexture"] = "Minimalist",
 				["powerColorINSANITY"] = {
 					[1] = 0.4,
 					[2] = 0,
 					[3] = 0.8,
 					[4] = 1,
 				},
+				["hasCheckedUi"] = true,
+				["bigHealthbarFocus"] = true,
+				["darkModeGameTooltip"] = true,
 				["moveNamePartyY"] = 0,
+				["bigDebuffsMilliseconds"] = true,
+				["focusRacialIndicator"] = false,
+				["prdAuraScale"] = 1,
+				["healPredictionColorUnitFrames"] = true,
+				["petCastBarHeight"] = 10,
+				["darkModeColorElite"] = 0.1,
+				["rpNames"] = true,
+				["focusToTNameUnder"] = false,
+				["raidFrameHealthbarTexture"] = "Minimalist",
+				["iconTweakTargetHighLevelY"] = 0,
+				["moveNamePartyMultiLine"] = false,
 				["moveNameFocusScale"] = 1,
 				["hideCastFinishSparkles"] = true,
-				["customHealthbarColors"] = false,
+				["iconTweakPartyReadyCheckScale"] = 1,
 				["hidePlayerRestGlow"] = true,
 				["hidePlayerName"] = true,
-				["hideLossOfControlFrameLines"] = false,
-				["changePartyFrameRangeAlpha"] = true,
+				["recolorTempHpLoss"] = true,
+				["maxAurasOnFrame"] = 0,
 				["bigHealthbarExtraLargePlayer"] = false,
-				["racialIndicatorEarthenDwarf"] = false,
+				["targetdeBuffFilterOnlyMe"] = true,
 				["iconTweakPlayerLeaderY"] = 0,
 				["queueTimerAudio"] = true,
 				["hideCombatIcon"] = false,
 				["maxDebuffFrameDebuffs"] = 16,
 				["hideMinimapAuto"] = true,
 				["targetToTNameUnder"] = false,
-				["maxBuffFrameBuffs"] = 32,
-				["PlayerAuraFrameBuffFilterDefensives"] = false,
+				["bigDebuffsBaseColor"] = {
+					[1] = 1,
+					[2] = 0.82,
+					[3] = 0,
+					[4] = 1,
+				},
+				["partyFrameRangeAlphaSolidBackground"] = true,
 				["lossOfControlScale"] = 1.049999952316284,
 				["classicCastbars"] = false,
 				["kickPopupFontOutline"] = "OUTLINE",
 				["actionBarRangeColor"] = false,
 				["partyCastBarIconScale"] = 1,
 				["iconTweakTargetPetBattleY"] = 0,
-				["iconTweakPartyLeaderScale"] = 1,
+				["targetToTCastbarAdjustment"] = true,
 				["frameAuraRowAmount"] = 0,
-				["hideFocusName"] = true,
+				["focusEnlargeAuraEnemy"] = true,
 				["moveNameFocusToTGrowDown"] = false,
-				["classColorPRIEST"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 1,
-					[4] = 1,
-				},
+				["racialIndicatorLightforgedDraenei"] = false,
 				["castBarInterruptIconXPosXPos"] = -100,
-				["queueTimerWarning"] = false,
-				["tintHiddenClassColors"] = false,
-				["racialIndicatorVoidElf"] = false,
-				["hideCombatGlow"] = true,
-				["unitFrameHealthbarTexture"] = "Blizzard DF",
+				["focusdeBuffFilterCrowdControl"] = false,
+				["enableLoCFrame"] = true,
+				["targetdeBuffFilterBlizzard"] = true,
+				["moveNameTargetMultiLine"] = false,
+				["statusTextExtraHealth"] = true,
 				["overShieldsUnitFrames"] = true,
-				["partyCastBarWidth"] = 100,
+				["pixelBorderPetHealthWidth"] = 65,
 				["enlargedAuraSize"] = 1.4,
-				["partyFrameScale"] = 1,
+				["focusToTXPos"] = -1,
 				["focusCastBarScale"] = 1.100000023841858,
 				["levelTweakTargetTextX"] = 0,
-				["iconTweakPartyPvpX"] = 0,
-				["auraDefensiveGlowColor"] = {
-					[1] = 1,
-					[2] = 0.662,
-					[3] = 0.945,
-					[4] = 1,
+				["targetAbsorbAnchor"] = "TOP",
+				["castbarUninterruptableColor"] = {
+					[1] = 0.7,
+					[2] = 0.7,
+					[3] = 0.7,
 				},
 				["partyCastBarHeight"] = 12,
 				["focusBuffPurgeGlow"] = true,
-				["focusdeBuffFilterBlacklist"] = true,
-				["focusToTYPos"] = 17,
+				["targetdeBuffFilterDispellable"] = false,
+				["moveNamePetGrowDown"] = false,
 				["racialIndicatorNpcHumanoid"] = true,
-				["partyCastBarYPos"] = 0,
+				["increaseAuraStrata"] = true,
 				["optimizedAuraLists"] = true,
 				["colorTooltipsNpc"] = true,
 				["levelTweakTargetY"] = 0,
-				["absorbIndicatorScale"] = 1,
+				["classColorFrameTexture"] = false,
 				["colorTooltipsHideClass"] = false,
 				["prdBuffFilterBlacklist"] = true,
-				["iconTweakPlayerPvpScale"] = 1,
-				["iconTweakTargetHighLevelY"] = 0,
-				["enablePlayerDebuffFiltering"] = false,
+				["pixelBorderPetManaY"] = 2,
+				["druidOverstacks"] = true,
+				["powerColorMANA"] = {
+					[1] = 0,
+					[2] = 0,
+					[3] = 1,
+					[4] = 1,
+				},
 				["focusCastBarTimerSize"] = 12,
 				["moveNamePetWidth"] = 0,
-				["targetDetachCastbar"] = true,
+				["targetStaticCastbar"] = false,
 				["moveNamePlayerX"] = 0,
 				["midnightAuraListsCleaned"] = true,
 				["iconTweakTargetPetBattleX"] = 0,
-				["pixelBorderPartySeparateWidth"] = false,
+				["healerIndicatorXPos"] = 0,
 				["bigHealthbarExtraLargePet"] = false,
 				["colorTooltipsFaction"] = true,
 				["hideTalkingHeads"] = true,
@@ -4630,34 +4644,44 @@ ns.Data.addons["BetterBlizzFrames"] = {
 				["hideArenaFrames"] = true,
 				["levelTweakPartyRingScale"] = 1,
 				["darkModeColorScale"] = 0.2599999904632568,
-				["unitFrameCastbarTexture"] = "sArena Default",
+				["moveNamePetAlign"] = "Default",
 				["focusCastbarEdgeHighlight"] = true,
 				["hideTooltipArena"] = true,
 				["iconTweakTargetBossScale"] = 1,
-				["centerNames"] = true,
-				["noPortraitParty"] = true,
-				["powerColorRAGE"] = {
-					[1] = 1,
-					[2] = 0,
-					[3] = 0,
+				["partyCastBarYPos"] = 0,
+				["iconTweakPartyRoleY"] = 0,
+				["questXpBarColor"] = {
+					[1] = 0.847,
+					[2] = 0.51,
+					[3] = 0.125,
 					[4] = 1,
 				},
 				["focusCastBarTimerRelativeAnchor"] = "RIGHT",
-				["statusTextExtra"] = false,
+				["targetCastbarIconXPos"] = 0,
 				["targetBuffFilterLessMinite"] = false,
-				["iconTweakPlayerRoleY"] = 0,
-				["targetAndFocusArenaNamePartyOverride"] = true,
+				["classColorPALADIN"] = {
+					[1] = 0.96,
+					[2] = 0.55,
+					[3] = 0.73,
+					[4] = 1,
+				},
+				["hideHealPrediction"] = false,
 				["targetCastBarTimerRelativeAnchor"] = "RIGHT",
 				["auraGlowColorsMatchPlates"] = true,
 				["lossOfControlSecondaryPosition"] = "LEFT",
 				["hideActionBarHotKey"] = false,
 				["prdBuffFilterWatchList"] = true,
+				["castBarInterruptHighlighter"] = true,
+				["iconTweakPlayerCombatY"] = 0,
+				["partyRaidFrameBackgroundHealthColor"] = {
+					[1] = 0,
+					[2] = 0,
+					[3] = 0,
+					[4] = 0.5,
+				},
 				["auraLegacyBorder"] = false,
-				["flipPortraits"] = false,
-				["iconTweakTargetThreatX"] = 0,
-				["targetCastBarHeight"] = 16,
 				["classicFrames"] = false,
-				["importantAurasFirst"] = true,
+				["targetCastBarIconScale"] = 1.579999923706055,
 				["playerReputationClassColor"] = true,
 				["classColorTargetReputationTexture"] = true,
 				["targetdeBuffFilterWatchList"] = false,
@@ -4668,211 +4692,24 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[3] = 0,
 					[4] = 1,
 				},
-				["pixelBorderToTHealthHeight"] = 15,
-				["targetRacialIndicator"] = false,
-				["racialIndicatorDracthyr"] = false,
+				["targetCombatIndicator"] = true,
+				["iconTweakTargetThreatX"] = 0,
+				["combatIndicatorShowSwords"] = true,
 				["levelTweakPartyY"] = 0,
 				["racialIndicatorNpcMechanical"] = true,
-				["racialIndicatorYPos"] = 0,
-				["targetToTScale"] = 0.97,
-				["hideRaidFrameManager"] = false,
+				["targetCastBarHeight"] = 16,
+				["pixelBorderToTHealthHeight"] = 15,
+				["changeActionBarCDFont"] = false,
 				["actionBarCDTextMilliseconds"] = true,
 				["petCastBarXPos"] = 0,
-				["racialIndicatorNpcUndead"] = true,
+				["targetEnlargeAuraEnemy"] = true,
 				["racialIndicatorHuman"] = true,
-				["focusdeBuffFilterDispellable"] = false,
-				["PlayerAuraFramedeBuffFilterCrowdControl"] = false,
-				["pixelBorderToTManaWidth"] = 65,
-				["castBarInterruptIconXPos"] = -100,
-				["petCastBarYPos"] = 0,
-				["castBarInterruptHighlighterStartTime"] = 0.8,
-				["darkModeCastbars"] = true,
-				["bigDebuffsHighThreshold"] = 30,
-				["racialIndicatorDraenei"] = false,
-				["legacyComboYPos"] = -25,
-				["targetdeBuffFilterDispellable"] = false,
-				["iconTweakTargetPvpScale"] = 1,
-				["combatIndicatorShowSwords"] = true,
-				["auraTooltipSpellID"] = false,
-				["partyCastbarIconYPos"] = 0,
-				["addCooldownFramePlayerAuras"] = false,
-				["focusToTXPosXPos"] = 31,
-				["classColorDRUID"] = {
-					[1] = 1,
-					[2] = 0.49,
-					[3] = 0.04,
-					[4] = 1,
-				},
-				["changeUnitFrameManabarTexture"] = false,
-				["focusCastBarXPosXPos"] = 6,
-				["moveNameTargetToTAlign"] = "Default",
-				["moveNameTargetToTWidth"] = 0,
-				["legacyComboXPos"] = -28,
-				["classPortraitsUseSpecIcons"] = false,
-				["castBarInterruptIconDisplayCD"] = true,
-				["classicOriginalTexturesNotice"] = true,
-				["combatIndicator"] = false,
-				["hideCastbarTextBorder"] = false,
-				["combatIndicatorAnchor"] = "RIGHT",
-				["hideDragonFlying"] = true,
-				["normalCastbarForEmpoweredCasts"] = true,
-				["zoomActionBarIcons"] = true,
-				["iconTweakTargetRaidTargetScale"] = 1,
-				["castBarTargetTextPlayerOutsideYPos"] = 0,
-				["playerCastBarTimerYPos"] = 0,
-				["petCastBarIconScale"] = 1,
-				["focusCastbarIconYPosYPos"] = 1,
-				["targetAndFocusAuraOffsetY"] = 0,
-				["targetToTAnchor"] = "BOTTOMRIGHT",
-				["racialIndicatorTauren"] = false,
-				["alwaysHideStatusBarTexts"] = false,
-				["iconTweakTargetBossY"] = 0,
-				["racialIndicatorWorgen"] = false,
-				["maxTargetDebuffs"] = 16,
-				["actionBarCDTextHighColor"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 1,
-					[4] = 1,
-				},
-				["hidePlayerLeaderIcon"] = true,
-				["actionBarRangeDesaturate"] = false,
-				["bigHealthbarExtraLargeParty"] = false,
-				["moveNamePartyX"] = 0,
-				["targetdeBuffFilterCrowdControl"] = false,
-				["darkModeUi"] = true,
-				["targetdeBuffFilterBlacklist"] = true,
-				["iconTweakTargetThreatY"] = 0,
-				["partyCastBarScale"] = 1,
-				["pixelBorderPetSeparateWidth"] = false,
-				["darkModeEliteTexture"] = true,
-				["levelTweakTargetHideRing"] = false,
-				["racialIndicatorDwarf"] = true,
-				["partyCastBarTimerSize"] = 12,
-				["levelTweakTargetRingScale"] = 1,
-				["racialIndicatorVulpera"] = false,
-				["castBarInterruptIconScale"] = 1,
-				["prdResourceYPos"] = 0,
-				["focusCompactAura"] = true,
-				["powerColorFURY"] = {
-					[1] = 0.788,
-					[2] = 0.259,
-					[3] = 0.992,
-					[4] = 1,
-				},
-				["racialIndicatorGoblin"] = false,
-				["hunterTipOfSpearCombos"] = false,
-				["unitFrameManabarTexture"] = "Blizzard DF",
-				["bigHealthbarToT"] = true,
-				["levelTweakPartyTextY"] = 0,
-				["singlePowerColor"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 1,
-					[4] = 1,
-				},
-				["kickPopupFontShadow"] = true,
-				["powerColorCHI"] = {
-					[1] = 0.71,
-					[2] = 1,
-					[3] = 0.92,
-					[4] = 1,
-				},
-				["pixelBorderPetHealthHeight"] = 15,
-				["actionBarCDTextLowThreshold"] = 6,
-				["focusCastBarTimerXPos"] = 3,
-				["prdAurasEnabled"] = false,
-				["moveNameTargetGrowDown"] = false,
-				["bigDebuffsHighColor"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 1,
-					[4] = 1,
-				},
-				["hideTooltip"] = false,
-				["combatIndicatorScale"] = 1,
-				["focusdeBuffFilterLessMinite"] = false,
-				["uiWidgetPowerBarScale"] = 1,
-				["hideFocusReputationColor"] = true,
-				["bigDebuffsParty"] = true,
-				["purgeableAurasFirst"] = false,
-				["interruptIconRangeColor"] = false,
-				["classColorROGUE"] = {
-					[1] = 1,
-					[2] = 0.96,
-					[3] = 0.41,
-					[4] = 1,
-				},
-				["castBarInterruptHighlighterDontInterruptRGB"] = {
-					[1] = 1,
+				["unitFrameBgTextureManaColor"] = {
+					[1] = 0,
 					[2] = 0,
 					[3] = 0,
+					[4] = 0.5,
 				},
-				["neutralHealthColor"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 0,
-					[4] = 1,
-				},
-				["recolorCastbars"] = false,
-				["moveNamePetScale"] = 1,
-				["levelTweakPlayerRingScale"] = 1,
-				["showPartyLevel"] = false,
-				["cdManagerPriorityList"] = {},
-				["pixelBorderPartyManaX"] = 0,
-				["healerIndicator"] = true,
-				["focusCastBarXPos"] = 6,
-				["foreverMinimapTitleScale"] = 1,
-				["targetCastbarIconYPos"] = 2,
-				["moveNamePlayerGrowDown"] = false,
-				["combatIndicatorYPos"] = 0,
-				["noPortraitAuraTargetYPos"] = 0,
-				["moveNameTargetWidth"] = 0,
-				["focusToTAnchor"] = "BOTTOMRIGHT",
-				["moveNameTargetToTMultiLine"] = false,
-				["iconTweakTargetHighLevelScale"] = 1,
-				["bigHealthbars"] = false,
-				["moveNameTargetX"] = 0,
-				["iconTweakPlayerLeaderScale"] = 1,
-				["lossOfControlTimerBaseColor"] = {
-					[1] = 1,
-					[2] = 1,
-					[3] = 1,
-					[4] = 1,
-				},
-				["actionBarCDTextColor"] = false,
-				["targetAbsorbIcon"] = true,
-				["hidePrestigeBadge"] = true,
-				["prdBuffFilterDefensives"] = true,
-				["frameAuraWidthGap"] = 0,
-				["focusCastBarYPosYPos"] = 132,
-				["moveNameFocusToTAlign"] = "Default",
-				["lossOfControlTimerLowColor"] = {
-					[1] = 1,
-					[2] = 0.1,
-					[3] = 0.1,
-					[4] = 1,
-				},
-				["unitFrameIconTweaks"] = false,
-				["focusBuffEnable"] = true,
-				["classColorSHAMAN"] = {
-					[1] = 0,
-					[2] = 0.44,
-					[3] = 0.87,
-					[4] = 1,
-				},
-				["hideLevelText"] = true,
-				["playerAuraFiltering"] = true,
-				["castBarTargetTextPlayerOutsideSize"] = 10,
-				["showPetCastBarTimer"] = false,
-				["iconTweakPlayerCombatX"] = 0,
-				["moveNameFocusToTScale"] = 1,
-				["iconTweakPartyRoleY"] = 0,
-				["castBarInterruptIconShowActiveOnly"] = false,
-				["raiseTargetCastbarStrata"] = true,
-				["colorTooltipsHideFaction"] = false,
-				["darkModeUiAura"] = true,
-				["bigDebuffsTarget"] = true,
 				["auraWhitelist"] = {
 					[408558] = {
 						["name"] = "Phase Shift",
@@ -5257,17 +5094,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[122783] = {
-						["name"] = "Diffuse Magic",
+					[104773] = {
+						["name"] = "Unending Resolve",
 						["enlarged"] = true,
-						["id"] = 122783,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 104773,
 					},
 					[391109] = {
 						["name"] = "Dark Ascension",
@@ -5388,22 +5225,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[185422] = {
-						["name"] = "Shadow Dance",
+					[370889] = {
+						["name"] = "Twin Guardian",
 						["enlarged"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
-							[4] = 1,
-						},
-						["important"] = true,
-						["id"] = 185422,
-					},
-					[48792] = {
-						["name"] = "Icebound Fortitude",
-						["enlarged"] = true,
-						["id"] = 48792,
+						["id"] = 370889,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -5412,17 +5237,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[317929] = {
-						["name"] = "Aura Mastery",
+					[190319] = {
+						["name"] = "Combustion",
 						["enlarged"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.501960813999176,
+							[3] = 0,
+							[4] = 1,
+						},
+						["important"] = true,
+						["id"] = 190319,
+					},
+					[209584] = {
+						["name"] = "Zen Focus Tea",
+						["enlarged"] = true,
+						["id"] = 209584,
+						["important"] = true,
 						["color"] = {
 							[1] = 0,
 							[2] = 1,
 							[3] = 0,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 317929,
 					},
 					[205025] = {
 						["name"] = "Presence of Mind",
@@ -5448,17 +5285,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[395296] = {
-						["name"] = "Ebon Might",
+					[442726] = {
+						["name"] = "Malevolence",
 						["enlarged"] = true,
-						["id"] = 395296,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.501960813999176,
 							[3] = 0,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 442726,
 					},
 					[454863] = {
 						["name"] = "Lesser Anti-Magic Shell",
@@ -5496,10 +5333,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[375087] = {
-						["name"] = "Dragonrage",
+					[2825] = {
+						["name"] = "Bloodlust",
 						["enlarged"] = true,
-						["id"] = 375087,
+						["id"] = 2825,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -5508,17 +5345,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[209584] = {
-						["name"] = "Zen Focus Tea",
+					[317929] = {
+						["name"] = "Aura Mastery",
 						["enlarged"] = true,
-						["id"] = 209584,
-						["important"] = true,
 						["color"] = {
 							[1] = 0,
 							[2] = 1,
 							[3] = 0,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 317929,
 					},
 					[374348] = {
 						["name"] = "Renewing Blaze",
@@ -5544,14 +5381,14 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[212295] = {
-						["name"] = "Nether Ward",
+					[12472] = {
+						["name"] = "Icy Veins",
 						["enlarged"] = true,
-						["id"] = 212295,
+						["id"] = 12472,
 						["important"] = true,
 						["color"] = {
-							[1] = 0,
-							[2] = 1,
+							[1] = 1,
+							[2] = 0.501960813999176,
 							[3] = 0,
 							[4] = 1,
 						},
@@ -5568,15 +5405,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 121177,
 					},
-					[12472] = {
-						["name"] = "Icy Veins",
+					[374349] = {
+						["name"] = "Renewing Blaze",
 						["enlarged"] = true,
-						["id"] = 12472,
+						["id"] = 374349,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
 					},
@@ -5733,17 +5570,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[199545] = {
-						["name"] = "Steed of Glory",
+					[120954] = {
+						["name"] = "Fortifying Brew",
 						["enlarged"] = true,
+						["id"] = 120954,
+						["important"] = true,
 						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 1,
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 199545,
 					},
 					[23920] = {
 						["name"] = "Spell Reflection",
@@ -5769,39 +5606,36 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 359053,
 					},
-					[121176] = {
-						["name"] = "Orb of Power",
-						["enlarged"] = true,
-						["id"] = 121176,
-						["important"] = true,
+					[389714] = {
+						["id"] = 389714,
+						["name"] = "Displacement Beacon",
 						["color"] = {
-							[1] = 0.5333333611488342,
+							[1] = 0,
 							[2] = 1,
-							[3] = 0.1607843190431595,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
-					[8178] = {
-						["name"] = "Grounding Totem",
-						["enlarged"] = true,
-						["id"] = 8178,
-						["important"] = true,
+					[188501] = {
 						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[1] = 0,
+							[2] = 1,
+							[3] = 0,
 							[4] = 1,
 						},
-					},
-					[145629] = {
-						["name"] = "Anti-Magic Zone",
+						["id"] = 188501,
+						["name"] = "Spectral Sight",
 						["enlarged"] = true,
-						["id"] = 145629,
+					},
+					[378464] = {
+						["name"] = "Nullifying Shroud",
+						["enlarged"] = true,
+						["id"] = 378464,
 						["important"] = true,
 						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[1] = 0,
+							[2] = 1,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
@@ -5817,10 +5651,11 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 198144,
 					},
-					[974] = {
-						["id"] = 974,
+					[212800] = {
+						["name"] = "Blur",
+						["enlarged"] = true,
+						["id"] = 212800,
 						["important"] = true,
-						["name"] = "Earth Shield",
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
@@ -5864,29 +5699,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[384100] = {
-						["name"] = "Berserker Shout",
+					[421453] = {
+						["name"] = "Ultimate Penitence",
 						["enlarged"] = true,
+						["id"] = 421453,
+						["important"] = true,
 						["color"] = {
-							[1] = 0.9372549653053284,
-							[2] = 1,
-							[3] = 0.2000000178813934,
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 384100,
 					},
-					[288613] = {
-						["name"] = "Trueshot",
+					[375986] = {
+						["name"] = "Primordial Wave",
 						["enlarged"] = true,
+						["id"] = 375986,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.501960813999176,
 							[3] = 0,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 288613,
 					},
 					[132578] = {
 						["name"] = "Invoke Niuzao, the Black Ox",
@@ -5900,17 +5735,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 132578,
 					},
-					[47585] = {
-						["name"] = "Dispersion",
+					[204361] = {
+						["name"] = "Bloodlust",
 						["enlarged"] = true,
-						["id"] = 47585,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[2] = 0.501960813999176,
+							[3] = 0,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 204361,
 					},
 					[184662] = {
 						["name"] = "Shield of Vengeance",
@@ -5936,58 +5771,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[204361] = {
-						["name"] = "Bloodlust",
+					[47585] = {
+						["name"] = "Dispersion",
 						["enlarged"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
-							[4] = 1,
-						},
-						["important"] = true,
-						["id"] = 204361,
-					},
-					[409293] = {
-						["name"] = "Burrow",
-						["enlarged"] = true,
-						["id"] = 409293,
-						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
-					},
-					[15286] = {
-						["name"] = "Vampiric Embrace",
-						["enlarged"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
-						["important"] = true,
-						["id"] = 15286,
-					},
-					[202162] = {
-						["name"] = "Avert Harm",
-						["enlarged"] = true,
-						["id"] = 202162,
-						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
-					},
-					[117679] = {
-						["name"] = "Incarnation",
-						["enlarged"] = true,
-						["id"] = 117679,
+						["id"] = 47585,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -6008,27 +5795,63 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[207289] = {
-						["name"] = "Unholy Assault",
+					[202748] = {
+						["name"] = "Survival Tactics",
 						["enlarged"] = true,
+						["id"] = 202748,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 207289,
 					},
-					[357210] = {
-						["name"] = "Deep Breath",
+					[202162] = {
+						["name"] = "Avert Harm",
 						["enlarged"] = true,
-						["id"] = 357210,
+						["id"] = 202162,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
+							[4] = 1,
+						},
+					},
+					[363608] = {
+						["name"] = "Divine Steed",
+						["enlarged"] = true,
+						["id"] = 363608,
+						["important"] = true,
+						["color"] = {
+							[1] = 0,
+							[2] = 1,
+							[3] = 1,
+							[4] = 1,
+						},
+					},
+					[409293] = {
+						["name"] = "Burrow",
+						["enlarged"] = true,
+						["id"] = 409293,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
+							[4] = 1,
+						},
+					},
+					[122278] = {
+						["name"] = "Dampen Harm",
+						["enlarged"] = true,
+						["id"] = 122278,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
 					},
@@ -6042,6 +5865,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["id"] = 432180,
 						["name"] = "Dance of the Wind",
 						["enlarged"] = true,
+					},
+					[357210] = {
+						["name"] = "Deep Breath",
+						["enlarged"] = true,
+						["id"] = 357210,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.501960813999176,
+							[3] = 0,
+							[4] = 1,
+						},
 					},
 					[186289] = {
 						["name"] = "Aspect of the Eagle",
@@ -6091,17 +5926,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[231895] = {
-						["name"] = "Crusade",
+					[378441] = {
+						["name"] = "Time Stop",
 						["enlarged"] = true,
+						["id"] = 378441,
+						["important"] = true,
 						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
+							[1] = 0,
+							[2] = 1,
 							[3] = 0,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 231895,
 					},
 					[5277] = {
 						["name"] = "Evasion",
@@ -6127,22 +5962,21 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[378078] = {
-						["name"] = "Spiritwalker's Aegis",
-						["enlarged"] = true,
-						["id"] = 378078,
+					[18499] = {
+						["id"] = 18499,
 						["important"] = true,
+						["name"] = "Berserker Rage",
 						["color"] = {
-							[1] = 0,
+							[1] = 0.9372549653053284,
 							[2] = 1,
-							[3] = 0,
+							[3] = 0.2000000178813934,
 							[4] = 1,
 						},
 					},
-					[378441] = {
-						["name"] = "Time Stop",
+					[444741] = {
+						["name"] = "Anti-Magic Shell",
 						["enlarged"] = true,
-						["id"] = 378441,
+						["id"] = 444741,
 						["important"] = true,
 						["color"] = {
 							[1] = 0,
@@ -6187,13 +6021,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[458503] = {
-						["id"] = 458503,
-						["name"] = "Ascendance (Haste)",
+					[210256] = {
+						["name"] = "Blessing of Sanctuary",
+						["enlarged"] = true,
+						["id"] = 210256,
+						["important"] = true,
 						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 0,
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
 					},
@@ -6209,29 +6045,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[446035] = {
-						["name"] = "Bladestorm",
+					[212182] = {
+						["name"] = "Smoke Bomb",
 						["enlarged"] = true,
-						["id"] = 446035,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[2] = 1,
+							[3] = 1,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 212182,
 					},
-					[184364] = {
-						["name"] = "Enraged Regeneration",
+					[47536] = {
+						["name"] = "Rapture",
 						["enlarged"] = true,
+						["id"] = 47536,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 184364,
 					},
 					[31224] = {
 						["name"] = "Cloak of Shadows",
@@ -6245,15 +6081,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 31224,
 					},
-					[54216] = {
-						["name"] = "Master's Call",
+					[345231] = {
+						["name"] = "Gladiator's Emblem",
 						["enlarged"] = true,
-						["id"] = 54216,
+						["id"] = 345231,
 						["important"] = true,
 						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 1,
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
 					},
@@ -6281,63 +6117,50 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[213871] = {
-						["name"] = "Bodyguard",
+					[107574] = {
+						["name"] = "Avatar",
 						["enlarged"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
-						["important"] = true,
-						["id"] = 213871,
-					},
-					[248519] = {
-						["name"] = "Interlope",
-						["enlarged"] = true,
-						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 0,
-							[4] = 1,
-						},
-						["important"] = true,
-						["id"] = 248519,
-					},
-					[289655] = {
-						["name"] = "Sanctified Ground",
-						["enlarged"] = true,
-						["id"] = 289655,
-						["important"] = true,
-						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 0,
-							[4] = 1,
-						},
-					},
-					[345231] = {
-						["name"] = "Gladiator's Emblem",
-						["enlarged"] = true,
-						["id"] = 345231,
-						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
-					},
-					[433874] = {
-						["name"] = "Deep Breath",
-						["enlarged"] = true,
-						["id"] = 433874,
+						["id"] = 107574,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.501960813999176,
 							[3] = 0,
+							[4] = 1,
+						},
+					},
+					[359844] = {
+						["name"] = "Call of the Wild",
+						["enlarged"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.501960813999176,
+							[3] = 0,
+							[4] = 1,
+						},
+						["important"] = true,
+						["id"] = 359844,
+					},
+					[115192] = {
+						["id"] = 115192,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.501960813999176,
+							[3] = 0,
+							[4] = 1,
+						},
+						["name"] = "Subterfuge",
+						["enlarged"] = true,
+					},
+					[54216] = {
+						["name"] = "Master's Call",
+						["enlarged"] = true,
+						["id"] = 54216,
+						["important"] = true,
+						["color"] = {
+							[1] = 0,
+							[2] = 1,
+							[3] = 1,
 							[4] = 1,
 						},
 					},
@@ -6353,10 +6176,23 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[385391] = {
-						["id"] = 385391,
+					[210294] = {
+						["name"] = "Divine Favor",
+						["enlarged"] = true,
+						["id"] = 210294,
 						["important"] = true,
-						["name"] = "Spell Reflection",
+						["color"] = {
+							[1] = 0,
+							[2] = 1,
+							[3] = 0,
+							[4] = 1,
+						},
+					},
+					[424655] = {
+						["name"] = "Safeguard",
+						["enlarged"] = true,
+						["id"] = 424655,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
@@ -6412,29 +6248,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 389794,
 					},
-					[370960] = {
-						["name"] = "Emerald Communion",
+					[48707] = {
+						["name"] = "Anti-Magic Shell",
 						["enlarged"] = true,
-						["id"] = 370960,
-						["important"] = true,
 						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
-					},
-					[252071] = {
-						["name"] = "Incarnation: Avatar of Ashamane",
-						["enlarged"] = true,
-						["id"] = 252071,
-						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
+							[1] = 0,
+							[2] = 1,
 							[3] = 0,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 48707,
 					},
 					[384631] = {
 						["name"] = "Flagellation",
@@ -6448,15 +6272,27 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[414658] = {
-						["name"] = "Ice Cold",
+					[213610] = {
+						["name"] = "Holy Ward",
 						["enlarged"] = true,
-						["id"] = 414658,
+						["id"] = 213610,
+						["important"] = true,
+						["color"] = {
+							[1] = 0,
+							[2] = 1,
+							[3] = 0,
+							[4] = 1,
+						},
+					},
+					[19574] = {
+						["name"] = "Bestial Wrath",
+						["enlarged"] = true,
+						["id"] = 19574,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[2] = 0.501960813999176,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
@@ -6472,15 +6308,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[19574] = {
-						["name"] = "Bestial Wrath",
+					[414658] = {
+						["name"] = "Ice Cold",
 						["enlarged"] = true,
-						["id"] = 19574,
+						["id"] = 414658,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
 					},
@@ -6508,10 +6344,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[232708] = {
-						["name"] = "Ray of Hope",
+					[48743] = {
+						["name"] = "Death Pact",
 						["enlarged"] = true,
-						["id"] = 232708,
+						["id"] = 48743,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -6520,27 +6356,27 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[642] = {
-						["name"] = "Divine Shield",
+					[116849] = {
+						["name"] = "Life Cocoon",
 						["enlarged"] = true,
+						["id"] = 116849,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 642,
 					},
-					[162264] = {
-						["name"] = "Metamorphosis",
+					[443609] = {
+						["name"] = "Death Pact",
 						["enlarged"] = true,
-						["id"] = 162264,
+						["id"] = 443609,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
 					},
@@ -6556,15 +6392,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[228050] = {
-						["name"] = "Divine Shield",
+					[395152] = {
+						["name"] = "Ebon Might",
 						["enlarged"] = true,
-						["id"] = 228050,
+						["id"] = 395152,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[2] = 0.501960813999176,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
@@ -6604,15 +6440,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[102560] = {
-						["name"] = "Incarnation: Chosen of Elune",
+					[254473] = {
+						["name"] = "Divine Steed",
 						["enlarged"] = true,
-						["id"] = 102560,
+						["id"] = 254473,
 						["important"] = true,
 						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[1] = 0,
+							[2] = 1,
+							[3] = 1,
 							[4] = 1,
 						},
 					},
@@ -6628,15 +6464,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[81782] = {
-						["name"] = "Power Word: Barrier",
+					[227847] = {
+						["name"] = "Bladestorm",
 						["enlarged"] = true,
-						["id"] = 81782,
+						["id"] = 227847,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[2] = 0.501960813999176,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
@@ -6676,15 +6512,15 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[363534] = {
-						["name"] = "Rewind",
+					[50334] = {
+						["name"] = "Berserk",
 						["enlarged"] = true,
-						["id"] = 363534,
+						["id"] = 50334,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[2] = 0.501960813999176,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
@@ -6700,15 +6536,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[458525] = {
+					[187827] = {
+						["name"] = "Metamorphosis",
+						["enlarged"] = true,
+						["id"] = 187827,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.988235354423523,
+							[2] = 0.501960813999176,
 							[3] = 0,
 							[4] = 1,
 						},
-						["name"] = "Ascension (Mastery)",
-						["id"] = 458525,
 					},
 					[387633] = {
 						["name"] = "Soulburn: Demonic Circle",
@@ -6746,10 +6584,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[33206] = {
-						["name"] = "Pain Suppression",
+					[232707] = {
+						["name"] = "Ray of Hope",
 						["enlarged"] = true,
-						["id"] = 33206,
+						["id"] = 232707,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -6780,10 +6618,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 156621,
 					},
-					[232707] = {
-						["name"] = "Ray of Hope",
+					[33206] = {
+						["name"] = "Pain Suppression",
 						["enlarged"] = true,
-						["id"] = 232707,
+						["id"] = 33206,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -6804,51 +6642,49 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[187827] = {
-						["name"] = "Metamorphosis",
+					[458525] = {
+						["color"] = {
+							[1] = 1,
+							[2] = 0.988235354423523,
+							[3] = 0,
+							[4] = 1,
+						},
+						["name"] = "Ascension (Mastery)",
+						["id"] = 458525,
+					},
+					[363534] = {
+						["name"] = "Rewind",
 						["enlarged"] = true,
-						["id"] = 187827,
+						["id"] = 363534,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
+							[4] = 1,
+						},
+					},
+					[81782] = {
+						["name"] = "Power Word: Barrier",
+						["enlarged"] = true,
+						["id"] = 81782,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
+							[4] = 1,
+						},
+					},
+					[102560] = {
+						["name"] = "Incarnation: Chosen of Elune",
+						["enlarged"] = true,
+						["id"] = 102560,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.501960813999176,
 							[3] = 0,
-							[4] = 1,
-						},
-					},
-					[50334] = {
-						["name"] = "Berserk",
-						["enlarged"] = true,
-						["id"] = 50334,
-						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
-							[4] = 1,
-						},
-					},
-					[227847] = {
-						["name"] = "Bladestorm",
-						["enlarged"] = true,
-						["id"] = 227847,
-						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
-							[4] = 1,
-						},
-					},
-					[254473] = {
-						["name"] = "Divine Steed",
-						["enlarged"] = true,
-						["id"] = 254473,
-						["important"] = true,
-						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 1,
 							[4] = 1,
 						},
 					},
@@ -6864,10 +6700,22 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 342246,
 					},
-					[395152] = {
-						["name"] = "Ebon Might",
+					[228050] = {
+						["name"] = "Divine Shield",
 						["enlarged"] = true,
-						["id"] = 395152,
+						["id"] = 228050,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
+							[4] = 1,
+						},
+					},
+					[162264] = {
+						["name"] = "Metamorphosis",
+						["enlarged"] = true,
+						["id"] = 162264,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -6876,34 +6724,22 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[443609] = {
-						["name"] = "Death Pact",
+					[642] = {
+						["name"] = "Divine Shield",
 						["enlarged"] = true,
-						["id"] = 443609,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-					},
-					[116849] = {
-						["name"] = "Life Cocoon",
-						["enlarged"] = true,
-						["id"] = 116849,
 						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
+						["id"] = 642,
 					},
-					[48743] = {
-						["name"] = "Death Pact",
+					[232708] = {
+						["name"] = "Ray of Hope",
 						["enlarged"] = true,
-						["id"] = 48743,
+						["id"] = 232708,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -6924,29 +6760,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 						["important"] = true,
 						["id"] = 121471,
 					},
-					[213610] = {
-						["name"] = "Holy Ward",
+					[252071] = {
+						["name"] = "Incarnation: Avatar of Ashamane",
 						["enlarged"] = true,
-						["id"] = 213610,
+						["id"] = 252071,
 						["important"] = true,
 						["color"] = {
-							[1] = 0,
-							[2] = 1,
+							[1] = 1,
+							[2] = 0.501960813999176,
 							[3] = 0,
 							[4] = 1,
 						},
 					},
-					[48707] = {
-						["name"] = "Anti-Magic Shell",
+					[370960] = {
+						["name"] = "Emerald Communion",
 						["enlarged"] = true,
+						["id"] = 370960,
+						["important"] = true,
 						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 0,
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 48707,
 					},
 					[48265] = {
 						["name"] = "Death's Advance",
@@ -6960,11 +6796,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[424655] = {
-						["name"] = "Safeguard",
-						["enlarged"] = true,
-						["id"] = 424655,
+					[385391] = {
+						["id"] = 385391,
 						["important"] = true,
+						["name"] = "Spell Reflection",
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
@@ -6972,10 +6807,22 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[210294] = {
-						["name"] = "Divine Favor",
+					[433874] = {
+						["name"] = "Deep Breath",
 						["enlarged"] = true,
-						["id"] = 210294,
+						["id"] = 433874,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.501960813999176,
+							[3] = 0,
+							[4] = 1,
+						},
+					},
+					[289655] = {
+						["name"] = "Sanctified Ground",
+						["enlarged"] = true,
+						["id"] = 289655,
 						["important"] = true,
 						["color"] = {
 							[1] = 0,
@@ -6984,40 +6831,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[115192] = {
-						["id"] = 115192,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
-							[4] = 1,
-						},
-						["name"] = "Subterfuge",
-						["enlarged"] = true,
-					},
-					[359844] = {
-						["name"] = "Call of the Wild",
+					[248519] = {
+						["name"] = "Interlope",
 						["enlarged"] = true,
 						["color"] = {
-							[1] = 1,
-							[2] = 0.501960813999176,
+							[1] = 0,
+							[2] = 1,
 							[3] = 0,
 							[4] = 1,
 						},
 						["important"] = true,
-						["id"] = 359844,
+						["id"] = 248519,
 					},
-					[107574] = {
-						["name"] = "Avatar",
+					[213871] = {
+						["name"] = "Bodyguard",
 						["enlarged"] = true,
-						["id"] = 107574,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.501960813999176,
-							[3] = 0,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 213871,
 					},
 					[498] = {
 						["name"] = "Divine Protection",
@@ -7031,57 +6867,44 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[47536] = {
-						["name"] = "Rapture",
+					[184364] = {
+						["name"] = "Enraged Regeneration",
 						["enlarged"] = true,
-						["id"] = 47536,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-					},
-					[212182] = {
-						["name"] = "Smoke Bomb",
-						["enlarged"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 1,
-							[3] = 1,
-							[4] = 1,
-						},
 						["important"] = true,
-						["id"] = 212182,
+						["id"] = 184364,
 					},
-					[210256] = {
-						["name"] = "Blessing of Sanctuary",
+					[446035] = {
+						["name"] = "Bladestorm",
 						["enlarged"] = true,
-						["id"] = 210256,
+						["id"] = 446035,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[2] = 0.501960813999176,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
-					[18499] = {
-						["id"] = 18499,
-						["important"] = true,
-						["name"] = "Berserker Rage",
+					[458503] = {
+						["id"] = 458503,
+						["name"] = "Ascendance (Haste)",
 						["color"] = {
-							[1] = 0.9372549653053284,
+							[1] = 0,
 							[2] = 1,
-							[3] = 0.2000000178813934,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
-					[444741] = {
-						["name"] = "Anti-Magic Shell",
+					[378078] = {
+						["name"] = "Spiritwalker's Aegis",
 						["enlarged"] = true,
-						["id"] = 444741,
+						["id"] = 378078,
 						["important"] = true,
 						["color"] = {
 							[1] = 0,
@@ -7089,6 +6912,18 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[3] = 0,
 							[4] = 1,
 						},
+					},
+					[231895] = {
+						["name"] = "Crusade",
+						["enlarged"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.501960813999176,
+							[3] = 0,
+							[4] = 1,
+						},
+						["important"] = true,
+						["id"] = 231895,
 					},
 					[22842] = {
 						["name"] = "Frenzied Regeneration",
@@ -7113,10 +6948,22 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[122278] = {
-						["name"] = "Dampen Harm",
+					[207289] = {
+						["name"] = "Unholy Assault",
 						["enlarged"] = true,
-						["id"] = 122278,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.501960813999176,
+							[3] = 0,
+							[4] = 1,
+						},
+						["important"] = true,
+						["id"] = 207289,
+					},
+					[117679] = {
+						["name"] = "Incarnation",
+						["enlarged"] = true,
+						["id"] = 117679,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -7125,29 +6972,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[363608] = {
-						["name"] = "Divine Steed",
+					[15286] = {
+						["name"] = "Vampiric Embrace",
 						["enlarged"] = true,
-						["id"] = 363608,
-						["important"] = true,
-						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 1,
-							[4] = 1,
-						},
-					},
-					[202748] = {
-						["name"] = "Survival Tactics",
-						["enlarged"] = true,
-						["id"] = 202748,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 15286,
 					},
 					[79206] = {
 						["name"] = "Spiritwalker's Grace",
@@ -7173,29 +7008,29 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[375986] = {
-						["name"] = "Primordial Wave",
+					[288613] = {
+						["name"] = "Trueshot",
 						["enlarged"] = true,
-						["id"] = 375986,
-						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.501960813999176,
 							[3] = 0,
 							[4] = 1,
 						},
-					},
-					[421453] = {
-						["name"] = "Ultimate Penitence",
-						["enlarged"] = true,
-						["id"] = 421453,
 						["important"] = true,
+						["id"] = 288613,
+					},
+					[384100] = {
+						["name"] = "Berserker Shout",
+						["enlarged"] = true,
 						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[1] = 0.9372549653053284,
+							[2] = 1,
+							[3] = 0.2000000178813934,
 							[4] = 1,
 						},
+						["important"] = true,
+						["id"] = 384100,
 					},
 					[201633] = {
 						["name"] = "Earthen Wall",
@@ -7221,10 +7056,21 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[212800] = {
-						["name"] = "Blur",
+					[974] = {
+						["id"] = 974,
+						["important"] = true,
+						["name"] = "Earth Shield",
+						["color"] = {
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
+							[4] = 1,
+						},
+					},
+					[145629] = {
+						["name"] = "Anti-Magic Zone",
 						["enlarged"] = true,
-						["id"] = 212800,
+						["id"] = 145629,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -7233,43 +7079,10 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[378464] = {
-						["name"] = "Nullifying Shroud",
+					[8178] = {
+						["name"] = "Grounding Totem",
 						["enlarged"] = true,
-						["id"] = 378464,
-						["important"] = true,
-						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 0,
-							[4] = 1,
-						},
-					},
-					[188501] = {
-						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 0,
-							[4] = 1,
-						},
-						["id"] = 188501,
-						["name"] = "Spectral Sight",
-						["enlarged"] = true,
-					},
-					[389714] = {
-						["id"] = 389714,
-						["name"] = "Displacement Beacon",
-						["color"] = {
-							[1] = 0,
-							[2] = 1,
-							[3] = 0,
-							[4] = 1,
-						},
-					},
-					[120954] = {
-						["name"] = "Fortifying Brew",
-						["enlarged"] = true,
-						["id"] = 120954,
+						["id"] = 8178,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -7277,6 +7090,30 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
+					},
+					[121176] = {
+						["name"] = "Orb of Power",
+						["enlarged"] = true,
+						["id"] = 121176,
+						["important"] = true,
+						["color"] = {
+							[1] = 0.5333333611488342,
+							[2] = 1,
+							[3] = 0.1607843190431595,
+							[4] = 1,
+						},
+					},
+					[199545] = {
+						["name"] = "Steed of Glory",
+						["enlarged"] = true,
+						["color"] = {
+							[1] = 0,
+							[2] = 1,
+							[3] = 1,
+							[4] = 1,
+						},
+						["important"] = true,
+						["id"] = 199545,
 					},
 					[264735] = {
 						["name"] = "Survival of the Fittest",
@@ -7302,22 +7139,22 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[374349] = {
-						["name"] = "Renewing Blaze",
+					[212295] = {
+						["name"] = "Nether Ward",
 						["enlarged"] = true,
-						["id"] = 374349,
+						["id"] = 212295,
 						["important"] = true,
 						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
+							[1] = 0,
+							[2] = 1,
+							[3] = 0,
 							[4] = 1,
 						},
 					},
-					[2825] = {
-						["name"] = "Bloodlust",
+					[375087] = {
+						["name"] = "Dragonrage",
 						["enlarged"] = true,
-						["id"] = 2825,
+						["id"] = 375087,
 						["important"] = true,
 						["color"] = {
 							[1] = 1,
@@ -7326,17 +7163,17 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[442726] = {
-						["name"] = "Malevolence",
+					[395296] = {
+						["name"] = "Ebon Might",
 						["enlarged"] = true,
+						["id"] = 395296,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.501960813999176,
 							[3] = 0,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 442726,
 					},
 					[49039] = {
 						["id"] = 49039,
@@ -7349,8 +7186,20 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[190319] = {
-						["name"] = "Combustion",
+					[48792] = {
+						["name"] = "Icebound Fortitude",
+						["enlarged"] = true,
+						["id"] = 48792,
+						["important"] = true,
+						["color"] = {
+							[1] = 1,
+							[2] = 0.6627451181411743,
+							[3] = 0.9450981020927429,
+							[4] = 1,
+						},
+					},
+					[185422] = {
+						["name"] = "Shadow Dance",
 						["enlarged"] = true,
 						["color"] = {
 							[1] = 1,
@@ -7359,19 +7208,7 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 						["important"] = true,
-						["id"] = 190319,
-					},
-					[370889] = {
-						["name"] = "Twin Guardian",
-						["enlarged"] = true,
-						["id"] = 370889,
-						["important"] = true,
-						["color"] = {
-							[1] = 1,
-							[2] = 0.6627451181411743,
-							[3] = 0.9450981020927429,
-							[4] = 1,
-						},
+						["id"] = 185422,
 					},
 					[47788] = {
 						["name"] = "Guardian Spirit",
@@ -7395,64 +7232,241 @@ ns.Data.addons["BetterBlizzFrames"] = {
 							[4] = 1,
 						},
 					},
-					[104773] = {
-						["name"] = "Unending Resolve",
+					[122783] = {
+						["name"] = "Diffuse Magic",
 						["enlarged"] = true,
+						["id"] = 122783,
+						["important"] = true,
 						["color"] = {
 							[1] = 1,
 							[2] = 0.6627451181411743,
 							[3] = 0.9450981020927429,
 							[4] = 1,
 						},
-						["important"] = true,
-						["id"] = 104773,
 					},
 				},
-				["unitFrameBgTextureManaColor"] = {
-					[1] = 0,
+				["targetToTScale"] = 0.97,
+				["bigDebuffsTextScale"] = 1,
+				["petCastBarYPos"] = 0,
+				["moveNameFocusToTScale"] = 1,
+				["darkModeCastbars"] = true,
+				["bigDebuffsHighThreshold"] = 30,
+				["racialIndicatorDraenei"] = false,
+				["legacyComboYPos"] = -25,
+				["focusdeBuffFilterDispellable"] = false,
+				["iconTweakTargetPvpScale"] = 1,
+				["focusCastBarXPosXPos"] = 6,
+				["addCooldownFramePlayerAuras"] = false,
+				["partyCastbarIconYPos"] = 0,
+				["PlayerAuraFramedeBuffFilterCrowdControl"] = false,
+				["focusToTXPosXPos"] = 31,
+				["classColorDRUID"] = {
+					[1] = 1,
+					[2] = 0.49,
+					[3] = 0.04,
+					[4] = 1,
+				},
+				["changeUnitFrameManabarTexture"] = false,
+				["hideLevelText"] = true,
+				["focusBuffEnable"] = true,
+				["moveNameTargetToTWidth"] = 0,
+				["legacyComboXPos"] = -28,
+				["hideDragonFlying"] = true,
+				["castBarInterruptIconDisplayCD"] = true,
+				["colorTooltipsHideFaction"] = false,
+				["pixelBorderToTManaWidth"] = 65,
+				["hideCastbarTextBorder"] = false,
+				["raiseTargetCastbarStrata"] = true,
+				["auraTooltipSpellID"] = false,
+				["lossOfControlTimerLowColor"] = {
+					[1] = 1,
+					[2] = 0.1,
+					[3] = 0.1,
+					[4] = 1,
+				},
+				["zoomActionBarIcons"] = true,
+				["iconTweakTargetRaidTargetScale"] = 1,
+				["moveNameFocusToTAlign"] = "Default",
+				["petCastBarIconScale"] = 1,
+				["playerCastBarTimerYPos"] = 0,
+				["focusCastbarIconYPosYPos"] = 1,
+				["targetAndFocusAuraOffsetY"] = 0,
+				["hidePrestigeBadge"] = true,
+				["racialIndicatorTauren"] = false,
+				["alwaysHideStatusBarTexts"] = false,
+				["lossOfControlTimerBaseColor"] = {
+					[1] = 1,
+					[2] = 1,
+					[3] = 1,
+					[4] = 1,
+				},
+				["racialIndicatorWorgen"] = false,
+				["maxTargetDebuffs"] = 16,
+				["actionBarCDTextHighColor"] = {
+					[1] = 1,
+					[2] = 1,
+					[3] = 1,
+					[4] = 1,
+				},
+				["hidePlayerLeaderIcon"] = true,
+				["actionBarRangeDesaturate"] = false,
+				["bigHealthbarExtraLargeParty"] = false,
+				["bigHealthbars"] = false,
+				["targetdeBuffFilterCrowdControl"] = false,
+				["darkModeUi"] = true,
+				["iconTweakTargetHighLevelScale"] = 1,
+				["iconTweakTargetThreatY"] = 0,
+				["moveNameTargetToTMultiLine"] = false,
+				["pixelBorderPetSeparateWidth"] = false,
+				["focusToTAnchor"] = "BOTTOMRIGHT",
+				["levelTweakTargetHideRing"] = false,
+				["moveNameTargetWidth"] = 0,
+				["partyCastBarTimerSize"] = 12,
+				["noPortraitAuraTargetYPos"] = 0,
+				["racialIndicatorVulpera"] = false,
+				["combatIndicatorYPos"] = 0,
+				["moveNamePlayerGrowDown"] = false,
+				["focusCompactAura"] = true,
+				["powerColorFURY"] = {
+					[1] = 0.788,
+					[2] = 0.259,
+					[3] = 0.992,
+					[4] = 1,
+				},
+				["bigHealthbarToT"] = true,
+				["powerColorCHI"] = {
+					[1] = 0.71,
+					[2] = 1,
+					[3] = 0.92,
+					[4] = 1,
+				},
+				["unitFrameManabarTexture"] = "Blizzard DF",
+				["foreverMinimapTitleScale"] = 1,
+				["levelTweakPartyTextY"] = 0,
+				["singlePowerColor"] = {
+					[1] = 1,
+					[2] = 1,
+					[3] = 1,
+					[4] = 1,
+				},
+				["kickPopupFontShadow"] = true,
+				["focusCastBarXPos"] = 6,
+				["healerIndicator"] = true,
+				["pixelBorderPartyManaX"] = 0,
+				["focusCastBarTimerXPos"] = 3,
+				["moveNameTargetGrowDown"] = false,
+				["prdAurasEnabled"] = false,
+				["bigDebuffsHighColor"] = {
+					[1] = 1,
+					[2] = 1,
+					[3] = 1,
+					[4] = 1,
+				},
+				["showPartyLevel"] = false,
+				["uiWidgetPowerBarScale"] = 1,
+				["focusdeBuffFilterLessMinite"] = false,
+				["combatIndicatorScale"] = 1,
+				["moveNamePetScale"] = 1,
+				["bigDebuffsParty"] = true,
+				["recolorCastbars"] = false,
+				["neutralHealthColor"] = {
+					[1] = 1,
+					[2] = 1,
+					[3] = 0,
+					[4] = 1,
+				},
+				["classColorROGUE"] = {
+					[1] = 1,
+					[2] = 0.96,
+					[3] = 0.41,
+					[4] = 1,
+				},
+				["castBarInterruptHighlighterDontInterruptRGB"] = {
+					[1] = 1,
 					[2] = 0,
 					[3] = 0,
-					[4] = 0.5,
 				},
-				["changeActionBarCDFont"] = false,
-				["targetEnlargeAuraEnemy"] = true,
-				["darkModeColor"] = 0.2599999904632568,
-				["onlyPandemicAuraMine"] = true,
+				["interruptIconRangeColor"] = false,
+				["purgeableAurasFirst"] = false,
+				["hideFocusReputationColor"] = true,
+				["levelTweakPlayerRingScale"] = 1,
+				["hideTooltip"] = false,
+				["cdManagerPriorityList"] = {},
+				["actionBarCDTextLowThreshold"] = 6,
+				["pixelBorderPetHealthHeight"] = 15,
+				["hunterTipOfSpearCombos"] = false,
+				["racialIndicatorGoblin"] = false,
+				["targetCastbarIconYPos"] = 2,
+				["prdResourceYPos"] = 0,
+				["castBarInterruptIconScale"] = 1,
+				["levelTweakTargetRingScale"] = 1,
+				["racialIndicatorDwarf"] = true,
+				["darkModeEliteTexture"] = true,
+				["partyCastBarScale"] = 1,
+				["targetdeBuffFilterBlacklist"] = true,
+				["moveNamePartyX"] = 0,
+				["moveNameTargetX"] = 0,
+				["iconTweakPlayerLeaderScale"] = 1,
+				["iconTweakTargetBossY"] = 0,
+				["actionBarCDTextColor"] = false,
+				["targetAbsorbIcon"] = true,
+				["targetToTAnchor"] = "BOTTOMRIGHT",
+				["prdBuffFilterDefensives"] = true,
+				["frameAuraWidthGap"] = 0,
+				["focusCastBarYPosYPos"] = 132,
+				["castBarTargetTextPlayerOutsideYPos"] = 0,
+				["normalCastbarForEmpoweredCasts"] = true,
+				["unitFrameIconTweaks"] = false,
+				["playerAuraFiltering"] = true,
+				["classColorSHAMAN"] = {
+					[1] = 0,
+					[2] = 0.44,
+					[3] = 0.87,
+					[4] = 1,
+				},
+				["classPortraitsUseSpecIcons"] = false,
+				["moveNameTargetToTAlign"] = "Default",
+				["castBarTargetTextPlayerOutsideSize"] = 10,
+				["showPetCastBarTimer"] = false,
+				["iconTweakPlayerCombatX"] = 0,
+				["combatIndicator"] = false,
+				["racialIndicatorNpcUndead"] = true,
+				["castBarInterruptIconShowActiveOnly"] = false,
+				["bigDebuffsTarget"] = true,
+				["castBarInterruptIconXPos"] = -100,
+				["darkModeUiAura"] = true,
+				["racialIndicatorYPos"] = 0,
+				["targetRacialIndicator"] = false,
+				["racialIndicatorDracthyr"] = false,
+				["hideRaidFrameManager"] = false,
 				["focusToTScale"] = 0.97,
+				["darkModeColor"] = 0.2599999904632568,
+				["targetBuffFilterWatchList"] = false,
+				["flipPortraits"] = false,
 				["cleanedAuraBlacklist"] = true,
-				["targetCastBarIconScale"] = 1.579999923706055,
+				["importantAurasFirst"] = true,
 				["levelTweakTargetTextY"] = 0,
-				["targetCombatIndicator"] = true,
-				["partyRaidFrameBackgroundHealthColor"] = {
-					[1] = 0,
+				["targetAndFocusArenaNamePartyOverride"] = true,
+				["powerColorRAGE"] = {
+					[1] = 1,
 					[2] = 0,
 					[3] = 0,
-					[4] = 0.5,
-				},
-				["iconTweakPlayerCombatY"] = 0,
-				["castBarInterruptHighlighter"] = true,
-				["classColorPALADIN"] = {
-					[1] = 0.96,
-					[2] = 0.55,
-					[3] = 0.73,
 					[4] = 1,
 				},
-				["targetCastbarIconXPos"] = 0,
-				["hideHealPrediction"] = false,
-				["questXpBarColor"] = {
-					[1] = 0.847,
-					[2] = 0.51,
-					[3] = 0.125,
-					[4] = 1,
-				},
+				["centerNames"] = true,
+				["targetDetachCastbar"] = true,
+				["iconTweakPlayerRoleY"] = 0,
+				["statusTextExtra"] = false,
+				["enablePlayerDebuffFiltering"] = false,
+				["noPortraitParty"] = true,
 				["iconTweakTargetPvpX"] = 0,
-				["moveNamePetAlign"] = "Default",
-				["healerIndicatorXPos"] = 0,
-				["targetStaticCastbar"] = false,
+				["unitFrameCastbarTexture"] = "sArena Default",
+				["pixelBorderPartySeparateWidth"] = false,
+				["hideFocusName"] = true,
 				["focusBuffFilterOnlyMe"] = false,
-				["playerAuraSpacingXFixed"] = true,
-				["showCooldownOnLoC"] = true,
-				["focusCastBarHeightScale"] = 16,
+				["focusdeBuffFilterBlacklist"] = true,
+				["playerCastBarTimerAnchor"] = "LEFT",
+				["moveNameTargetToTGrowDown"] = false,
 				["auraTimerHighThreshold"] = 30,
 				["unitFrameValueFontColorRGB"] = {
 					[1] = 1,
@@ -7460,10 +7474,11 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[3] = 1,
 					[4] = 1,
 				},
-				["castbarUninterruptableColor"] = {
-					[1] = 0.7,
-					[2] = 0.7,
-					[3] = 0.7,
+				["auraDefensiveGlowColor"] = {
+					[1] = 1,
+					[2] = 0.662,
+					[3] = 0.945,
+					[4] = 1,
 				},
 				["interruptIconRangeIconColor"] = {
 					[1] = 0.59,
@@ -7471,95 +7486,85 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[3] = 0.22,
 					[4] = 1,
 				},
-				["playerCastbarIconYPos"] = 0,
+				["absorbIndicatorScale"] = 1,
 				["hideTargetToTDebuffs"] = true,
-				["healerIndicatorScale"] = 1,
+				["moveNamePetMultiLine"] = false,
 				["auraImportantDispelIcon"] = true,
 				["playerAuraCCGlow"] = true,
 				["auraToggleIconTexture"] = 134430,
-				["racialIndicatorLightforgedDraenei"] = false,
-				["changePartyRaidFrameBackgroundColor"] = false,
-				["targetToTCastbarAdjustment"] = true,
-				["partyFrameRangeAlphaSolidBackground"] = true,
-				["prdBuffFilterOnlyMe"] = false,
-				["targetdeBuffFilterOnlyMe"] = true,
-				["powerColorMANA"] = {
-					[1] = 0,
-					[2] = 0,
+				["classColorPRIEST"] = {
+					[1] = 1,
+					[2] = 1,
 					[3] = 1,
 					[4] = 1,
 				},
-				["recolorTempHpLoss"] = true,
-				["damageMeterHideBorder"] = true,
-				["midnight121AuraUpdateMsg"] = true,
-				["lossOfControlSecondIconInterruptsOnly"] = true,
-				["interruptIconRangeOverlayColor"] = {
-					[1] = 1,
-					[2] = 0,
-					[3] = 0,
-					[4] = 0.35,
-				},
-				["healPredictionColorUnitFrames"] = true,
+				["PlayerAuraFrameBuffFilterWatchList"] = false,
+				["iconTweakPartyLeaderScale"] = 1,
+				["PlayerAuraFrameBuffFilterDefensives"] = false,
+				["prdBuffFilterOnlyMe"] = false,
+				["racialIndicatorEarthenDwarf"] = false,
+				["classColorTargetNames"] = true,
+				["hideLossOfControlFrameLines"] = false,
+				["focusPrestigeBadgeAlpha"] = true,
+				["racialIndicatorHighmountainTauren"] = false,
+				["customCode"] = "-- Enter custom code below here. Feel free to contact me @bodify",
+				["targetCastbarEdgeHighlight"] = true,
+				["legacyBlueComboPoints"] = true,
 				["unitFrameCastbarNonInterruptibleTexture"] = "sArena Default",
-				["targetCastBarScaleScale"] = 1.299999952316284,
-				["druidOverstacks"] = true,
-				["increaseAuraStrata"] = true,
+				["iconTweakPlayerRoleScale"] = 1,
+				["druidAlwaysShowCombos"] = true,
+				["levelTweakPartyHideRing"] = false,
 				["focusAbsorbIcon"] = true,
-				["targetAndFocusAuraOffsetX"] = 0,
+				["guiFontSize"] = 12,
 				["castBarTargetTextOutsideSize"] = 10,
-				["powerColorSTAGGER"] = {
-					[1] = 0.52,
-					[2] = 1,
-					[3] = 0.52,
+				["noPortraitFocus"] = true,
+				["castBarInterruptIconFocus"] = true,
+				["moveNameFocusToTX"] = 0,
+				["iconTweakTargetQuestY"] = 0,
+				["fontSizeNumFix"] = true,
+				["powerColorFOCUS"] = {
+					[1] = 1,
+					[2] = 0.5,
+					[3] = 0.25,
 					[4] = 1,
 				},
-				["castBarInterruptIconFocus"] = true,
-				["moveNameFocusToTMultiLine"] = false,
-				["prdAuraYPos"] = 0,
-				["surrenderArena"] = true,
-				["partyFrameRangeAlphaScale"] = 0.7999999523162842,
 				["levelTweakPlayerTextX"] = 0,
-				["hidePurgeTexture"] = false,
+				["updatePopup220"] = true,
 				["targetBuffFilterDefensives"] = false,
 				["targetBuffPurgeGlow"] = true,
-				["focusDetachCastbar"] = true,
+				["pixelBorderMainSeparateWidth"] = false,
 				["PlayerAuraFrameBuffEnable"] = true,
 				["hideUiErrorFrame"] = true,
 				["pixelBorderMainManaY"] = 0,
 				["PlayerAuraFramedeBuffFilterWatchList"] = false,
 				["iconTweakTargetPetBattleScale"] = 1,
-				["maxTargetBuffs"] = 32,
+				["lossOfControlShowSecondIcon"] = true,
 				["smoothManabars"] = true,
-				["racialIndicatorNelf"] = true,
-				["classicCastbarsPlayerBorder"] = false,
+				["targetCastBarXPos"] = 0,
+				["racialIndicatorPandaren"] = false,
 				["auraCdTextOnlyMine"] = true,
 				["playerCastBarTimerXPos"] = 3,
 				["targetCastBarTimerXPos"] = 3,
-				["bigDebuffsPet"] = true,
-				["bigDebuffsBaseColor"] = {
-					[1] = 1,
-					[2] = 0.82,
-					[3] = 0,
+				["auraStackSize"] = 1,
+				["iconTweakTargetLeaderY"] = 0,
+				["fixActionBarCDs"] = true,
+				["actionBarArtScale"] = 1,
+				["powerColorLUNAR_POWER"] = {
+					[1] = 0.3,
+					[2] = 0.52,
+					[3] = 0.9,
 					[4] = 1,
 				},
-				["editModeSelectionAlpha"] = 0.8500000000000001,
-				["targetCastBarTimerSize"] = 12,
-				["petCastbar"] = false,
-				["powerColorRUNIC_POWER"] = {
-					[1] = 0,
-					[2] = 0.82,
-					[3] = 1,
-					[4] = 1,
-				},
+				["castBarInterruptHighlighterStartTime"] = 0.8,
 				["createAltManaBarDruid"] = true,
-				["racialIndicatorHighmountainTauren"] = false,
+				["minimizeObjectiveTracker"] = true,
 				["bigHealthbarExtraLargeToT"] = false,
-				["auraSortMethod"] = "blizzard",
-				["hidePvpTimerText"] = true,
+				["focusBuffFilterPurgeable"] = false,
+				["legacyComboScale"] = 0.85,
 				["healerIndicatorPortrait"] = true,
-				["skipCustomColorNames"] = false,
+				["customPowerColors"] = false,
 				["prdBuffFilterLessMinite"] = false,
-				["bigDebuffsCustomDebuffs"] = {},
+				["targetBuffFilterImportant"] = false,
 				["powerColorMAELSTROM"] = {
 					[1] = 0,
 					[2] = 0.5,
@@ -7567,78 +7572,73 @@ ns.Data.addons["BetterBlizzFrames"] = {
 					[4] = 1,
 				},
 				["noPortraitPet"] = true,
-				["bigHealthbarPet"] = true,
-				["castBarInterruptIconEnabled"] = true,
-				["altManaBarTexture"] = "Blizzard DF",
-				["showPurgeTextureOnFriendly"] = false,
-				["partyCastBarXPos"] = 0,
-				["moveNameFocusToTX"] = 0,
-				["lossOfControlTimerHighThreshold"] = 10,
-				["hideTargetLeaderIcon"] = true,
-				["lossOfControlTextScale"] = 1,
-				["focusCastBarHeight"] = 16,
-				["auraPandemicGlowColor"] = {
+				["racialIndicatorNpcs"] = true,
+				["levelTweakPartyTextX"] = 0,
+				["auraTimerHighColor"] = {
 					[1] = 1,
-					[2] = 0,
-					[3] = 0,
+					[2] = 1,
+					[3] = 1,
 					[4] = 1,
 				},
-				["iconTweakPlayerRoleScale"] = 1,
-				["castBarInterruptIconYPos"] = 3,
-				["focusImportantAuraGlow"] = false,
+				["iconTweakTargetQuestX"] = 0,
+				["partyCastBarXPos"] = 0,
+				["racialIndicatorNpcDragon"] = true,
+				["targetCastbarIconXPosXPos"] = 0,
+				["racialIndicatorRacesReset"] = true,
+				["focusdeBuffFilterOnlyMe"] = false,
+				["partyCastBarTimerAnchor"] = "LEFT",
+				["targetCastBarTimerYPos"] = 0,
+				["pixelBorderPartyHealthWidth"] = 100,
+				["iconTweakPartyRoleScale"] = 1,
+				["iconTweakTargetThreatScale"] = 1,
 				["showTradeSkillCasts"] = true,
 				["showAuraCdText"] = true,
-				["exportVersion"] = "BBF: v1.9.2 WoW: 12.0.1",
-				["focusBuffFilterWatchList"] = false,
-				["darkModeObjectiveFrame"] = true,
+				["overrideClassColors"] = false,
+				["playerAuraSpacingXFixed"] = true,
+				["partyCastBarWidth"] = 100,
 				["playerAuraDefensiveGlow"] = true,
 				["version"] = "1.00",
-				["noPortraitAuraFocusYPos"] = 0,
-				["darkModeVigor"] = true,
+				["noPortraitTarget"] = true,
+				["customColorsUnitFramesNames"] = false,
 				["focusBuffFilterImportant"] = false,
-				["foreverMinimapYPos"] = 12,
-				["changeRaidFrameHealthbarTexture"] = true,
+				["pixelBorderToTSeparateWidth"] = false,
+				["levelTweakPartyTextScale"] = 1,
 				["iconTweakPartyLeaderX"] = 0,
-				["classicCastbarsPlayer"] = false,
+				["pixelBorderPartyManaHeight"] = 8,
 				["moveNamePetX"] = 0,
-				["compactedAuraSize"] = 0.7,
+				["playerAuraSpacingX"] = 5,
 				["classColorDEMONHUNTER"] = {
 					[1] = 0.64,
 					[2] = 0.19,
 					[3] = 0.79,
 					[4] = 1,
 				},
-				["bigDebuffsToT"] = false,
 				["iconTweakTargetPvpY"] = 0,
+				["pixelBorderSize"] = 1,
 				["midnightEditModeScaleRemovedMsg"] = true,
-				["playerAbsorbXPos"] = 0,
-				["targetAndFocusVerticalGap"] = 4,
-				["targetCastBarYPos"] = -49,
-				["castBarTargetTextOutsideAnchor"] = "BOTTOM",
-				["filterNpcArenaSpam"] = true,
-				["midnightAuraFilterFixesMsg"] = true,
+				["unitFrameNameBgAlpha"] = 1,
+				["playerCastBarTimerCenter"] = false,
+				["bigDebuffsToT"] = false,
+				["auraWidthSpaceFocus"] = 150,
+				["lossOfControlCountdownScale"] = 1,
+				["bigDebuffsBlacklist"] = {},
 				["iconTweakPartyReadyCheckY"] = 0,
 				["moveNameTargetToTScale"] = 1,
 				["overShieldsCompactUnitFrames"] = true,
-				["playerCastBarScale"] = 1.299999952316284,
-				["noPortraitPlayer"] = true,
+				["noPortraitAuraFocusYPos"] = 0,
+				["levelTweakPlayerX"] = 0,
 				["customLargeSmallAuraSorting"] = true,
-				["levelTweakPartyTextScale"] = 1,
-				["showHiddenAurasIcon"] = true,
-				["targetEnlargeAuraFriendly"] = true,
-				["opBarriersOn"] = true,
+				["targetBuffFilterPurgeable"] = false,
+				["racialIndicatorBloodElf"] = false,
+				["playerCastBarScale"] = 1.299999952316284,
+				["lossOfControlShowSchool"] = true,
 				["lossOfControlTimerLowThreshold"] = 3,
 				["targetdeBuffFilterAll"] = false,
-				["targetBuffEnable"] = true,
+				["targetCastBarTimerAnchor"] = "LEFT",
 				["targetCastBarScale"] = 1.299999952316284,
 				["biggerHealthbarsNameInside"] = false,
-				["castBarRecolorInterrupt"] = true,
-				["powerColorLUNAR_POWER"] = {
-					[1] = 0.3,
-					[2] = 0.52,
-					[3] = 0.9,
-					[4] = 1,
-				},
+				["racialIndicatorNpcBeast"] = true,
+				["racialIndicatorGnome"] = false,
 			},
 			["preserve"] = {
 				[1] = "wasOnLoadingScreen",

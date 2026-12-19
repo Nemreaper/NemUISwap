@@ -6,6 +6,20 @@ ns.Data.addons["sArena_Reloaded"] = {
 			["data"] = {
 				["profileName"] = "NemUI",
 				["profile"] = {
+					["drResetTimeFixMidnight"] = true,
+					["classColorFrameTexture"] = false,
+					["colorNameColor"] = {
+						["b"] = 1,
+						["g"] = 1,
+						["r"] = 1,
+					},
+					["dbClean2"] = true,
+					["darkModeValue"] = 0,
+					["showArenaNumber"] = true,
+					["darkMode"] = false,
+					["healerManabarMigrated"] = true,
+					["dbClean1"] = true,
+					["classColorNames"] = false,
 					["layoutSettings"] = {
 						["Pixelated"] = {
 							["keepHealerManabar"] = false,
@@ -16,6 +30,9 @@ ns.Data.addons["sArena_Reloaded"] = {
 						["BlizzRetail"] = {
 							["keepHealerManabar"] = false,
 						},
+						["BlizzTarget"] = {
+							["keepHealerManabar"] = false,
+						},
 						["Xaryu"] = {
 							["dr"] = {
 								["blackDRBorder"] = false,
@@ -24,8 +41,8 @@ ns.Data.addons["sArena_Reloaded"] = {
 								["drCategorySizeOffsets"] = {},
 								["brightDRBorder"] = true,
 								["drBorderGlowOff"] = false,
-								["thickPixelBorder"] = false,
 								["posX"] = -60,
+								["thickPixelBorder"] = false,
 								["spacing"] = 3,
 								["disableDRBorder"] = false,
 								["thinPixelBorder"] = false,
@@ -43,43 +60,29 @@ ns.Data.addons["sArena_Reloaded"] = {
 								["posX"] = 0,
 							},
 							["changeFont"] = true,
-							["replaceClassIcon"] = true,
-							["hideSpecIcon"] = true,
-							["cropIcons"] = false,
-							["hideManabars"] = false,
-							["textures"] = {
-								["bgTexture"] = "Minimalist",
-								["healStatusBarTexture"] = "Minimalist",
-								["generalStatusBarTexture"] = "Minimalist",
-							},
-							["posY"] = 160.4,
-							["petFrames"] = {
-								["petFrameRangeCheck"] = {},
-							},
-							["textSettings"] = {
-								["nameOffsetY"] = -12,
-								["nameSize"] = 1.1,
-								["nameOffsetX"] = -38.5,
-								["nameAnchor"] = "CENTER",
-								["forceCastbarTextWidth"] = false,
-							},
-							["trinket"] = {
-								["scale"] = 0.79,
-								["posY"] = -22,
-								["posX"] = 165,
-							},
-							["posX"] = 457.5,
 							["widgets"] = {
 								["focusIndicator"] = {
 									["enabled"] = false,
 								},
 							},
+							["posX"] = 457.5,
+							["cropIcons"] = false,
+							["hideManabars"] = false,
+							["textures"] = {
+								["bgTexture"] = "Minimalist",
+								["generalStatusBarTexture"] = "Minimalist",
+								["healStatusBarTexture"] = "Minimalist",
+							},
+							["posY"] = 160.4,
+							["petFrames"] = {
+								["petFrameRangeCheck"] = {},
+							},
 							["spacing"] = -3,
-							["keepHealerManabar"] = false,
-							["classIconFontSize"] = 18,
-							["height"] = 76,
-							["width"] = 220,
-							["showSpecManaText"] = true,
+							["trinket"] = {
+								["scale"] = 0.79,
+								["posY"] = -22,
+								["posX"] = 165,
+							},
 							["castBar"] = {
 								["posY"] = -29,
 								["interruptStatusColorOn"] = false,
@@ -88,16 +91,24 @@ ns.Data.addons["sArena_Reloaded"] = {
 								["useModernCastbars"] = false,
 								["iconPosX"] = 5,
 								["hideCastbars"] = true,
-								["iconPosY"] = 0,
-								["posX"] = 8,
 								["hideBorderShield"] = true,
+								["posX"] = 8,
+								["iconPosY"] = 0,
 							},
-						},
-						["BlizzTarget"] = {
+							["width"] = 220,
+							["textSettings"] = {
+								["nameOffsetY"] = -12,
+								["nameSize"] = 1.1,
+								["nameOffsetX"] = -38.5,
+								["nameAnchor"] = "CENTER",
+								["forceCastbarTextWidth"] = false,
+							},
 							["keepHealerManabar"] = false,
-						},
-						["Gladiuish"] = {
-							["keepHealerManabar"] = false,
+							["classIconFontSize"] = 18,
+							["height"] = 76,
+							["replaceClassIcon"] = true,
+							["showSpecManaText"] = true,
+							["hideSpecIcon"] = true,
 						},
 						["BlizzRaid"] = {
 							["castBar"] = {
@@ -118,21 +129,10 @@ ns.Data.addons["sArena_Reloaded"] = {
 						["BlizzCompact"] = {
 							["keepHealerManabar"] = false,
 						},
+						["Gladiuish"] = {
+							["keepHealerManabar"] = false,
+						},
 					},
-					["classColorFrameTexture"] = false,
-					["colorNameColor"] = {
-						["r"] = 1,
-						["g"] = 1,
-						["b"] = 1,
-					},
-					["dbClean2"] = true,
-					["darkModeValue"] = 0,
-					["showArenaNumber"] = true,
-					["darkMode"] = false,
-					["healerManabarMigrated"] = true,
-					["dbClean1"] = true,
-					["classColorNames"] = false,
-					["drResetTimeFixMidnight"] = true,
 					["currentLayout"] = "Xaryu",
 					["statusText"] = {
 						["alwaysShow"] = false,
@@ -148,8 +148,8 @@ ns.Data.addons["sArena_Reloaded"] = {
 					["hideClassIcon"] = true,
 					["disableAurasOnClassIcon"] = true,
 					["replaceHealerIcon"] = false,
-					["colorNameEnabled"] = true,
 					["drResetTimeFixMidnightPointOne"] = true,
+					["colorNameEnabled"] = true,
 				},
 			},
 		},

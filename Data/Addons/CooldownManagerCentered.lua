@@ -36,18 +36,18 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							},
 							["flowLimit"] = 10,
 							["strata"] = "MEDIUM",
-							["cooldownFontEnabled"] = false,
+							["y"] = 200,
 							["keybindOffsetY"] = -3,
 							["cooldownTextOffsetX"] = 0,
 							["alpha"] = 1,
-							["iconPadding"] = 2,
-							["keybindFontName"] = "Roboto Condensed Bold",
-							["cooldownTextOffsetY"] = 0,
-							["iconZoom"] = 0.3,
-							["keybindFontSize"] = 10,
-							["orientation"] = "Horizontal Right",
 							["cooldownFontName"] = "Roboto Condensed Bold",
-							["y"] = 200,
+							["orientation"] = "Horizontal Right",
+							["keybindFontSize"] = 10,
+							["iconZoom"] = 0.3,
+							["cooldownTextOffsetY"] = 0,
+							["keybindFontName"] = "Roboto Condensed Bold",
+							["iconPadding"] = 2,
+							["cooldownFontEnabled"] = false,
 							["stackOffsetY"] = 1,
 						},
 						["nativeBuffIcons"] = {
@@ -110,18 +110,18 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							},
 							["flowLimit"] = 10,
 							["strata"] = "MEDIUM",
-							["cooldownFontEnabled"] = false,
+							["y"] = 200,
 							["keybindOffsetY"] = -3,
 							["cooldownTextOffsetX"] = 0,
 							["alpha"] = 1,
-							["iconPadding"] = 2,
-							["keybindFontName"] = "Roboto Condensed Bold",
-							["cooldownTextOffsetY"] = 0,
-							["iconZoom"] = 0.3,
-							["keybindFontSize"] = 10,
-							["orientation"] = "Horizontal Right",
 							["cooldownFontName"] = "Roboto Condensed Bold",
-							["y"] = 200,
+							["orientation"] = "Horizontal Right",
+							["keybindFontSize"] = 10,
+							["iconZoom"] = 0.3,
+							["cooldownTextOffsetY"] = 0,
+							["keybindFontName"] = "Roboto Condensed Bold",
+							["iconPadding"] = 2,
+							["cooldownFontEnabled"] = false,
 							["stackOffsetY"] = 1,
 						},
 						["nativeUtility"] = {
@@ -142,9 +142,18 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							["y"] = 200,
 							["x"] = 0,
 							["iconSize"] = 50,
-							["flowLimit"] = 10,
-							["orientation"] = "Horizontal Right",
 							["alpha"] = 1,
+							["orientation"] = "Horizontal Right",
+							["flowLimit"] = 10,
+						},
+						["nativeBuffBar"] = {
+							["anchor"] = {
+								["y"] = -10,
+								["x"] = 0,
+								["to"] = "EQOLUFPlayerFrame",
+								["relativePoint"] = "TOP",
+								["point"] = "BOTTOM",
+							},
 						},
 						["buffContainer2"] = {
 							["strata"] = "MEDIUM",
@@ -155,17 +164,8 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							["y"] = -150,
 							["x"] = 0,
 							["orientation"] = "Horizontal",
-							["iconPadding"] = 2,
 							["iconSize"] = 1,
-						},
-						["nativeBuffBar"] = {
-							["anchor"] = {
-								["y"] = -10,
-								["x"] = 0,
-								["to"] = "EQOLUFPlayerFrame",
-								["relativePoint"] = "TOP",
-								["point"] = "BOTTOM",
-							},
+							["iconPadding"] = 2,
 						},
 					},
 					["_tracker_filled_with_defaults"] = true,
@@ -184,6 +184,8 @@ ns.Data.addons["CooldownManagerCentered"] = {
 						["assignments"] = {},
 						["customAuras"] = {},
 						["buffEntrySettings"] = {},
+						["enabled"] = true,
+						["orders"] = {},
 						["bySpec"] = {
 							[255] = {
 								["assignments"] = {},
@@ -202,15 +204,15 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							},
 							[62] = {
 								["assignments"] = {},
-								["count"] = 1,
-								["orders"] = {},
 								["blizzardKeyVersion"] = 4,
+								["orders"] = {},
+								["count"] = 1,
 							},
 							[64] = {
 								["assignments"] = {},
-								["blizzardKeyVersion"] = 1,
 								["count"] = 1,
 								["orders"] = {},
+								["blizzardKeyVersion"] = 1,
 							},
 							[252] = {
 								["assignments"] = {},
@@ -222,29 +224,71 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[105] = {
+							[103] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
-								["blizzardKeyVersion"] = 3,
 							},
-							[70] = {
+							[105] = {
+								["assignments"] = {},
+								["blizzardKeyVersion"] = 3,
+								["count"] = 1,
+								["orders"] = {},
+							},
+							[1480] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
 							[253] = {
 								["assignments"] = {},
-								["blizzardKeyVersion"] = 4,
 								["orders"] = {},
 								["count"] = 1,
+								["blizzardKeyVersion"] = 4,
 							},
-							[577] = {
+							[66] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[1468] = {
+							[65] = {
+								["assignments"] = {},
+								["blizzardKeyVersion"] = 4,
+								["count"] = 1,
+								["orders"] = {},
+							},
+							[254] = {
+								["assignments"] = {},
+								["blizzardKeyVersion"] = 4,
+								["count"] = 1,
+								["orders"] = {},
+							},
+							[268] = {
+								["assignments"] = {},
+								["orders"] = {},
+								["count"] = 1,
+							},
+							[259] = {
+								["assignments"] = {},
+								["blizzardKeyVersion"] = 4,
+								["orders"] = {
+									["c:91850"] = 2,
+									["c:105314"] = 3,
+									["c:90220"] = 6,
+									["c:31334"] = 5,
+									["c:31054"] = 1,
+									["c:91852"] = 4,
+									["c:105492"] = 5,
+									["c:31044"] = 7,
+								},
+								["count"] = 1,
+							},
+							[267] = {
+								["assignments"] = {},
+								["orders"] = {},
+								["count"] = 1,
+							},
+							[250] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
@@ -254,50 +298,13 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[73] = {
-								["assignments"] = {},
-								["orders"] = {},
-								["count"] = 1,
-							},
-							[259] = {
-								["assignments"] = {},
-								["count"] = 1,
-								["orders"] = {
-									["c:91850"] = 2,
-									["c:105314"] = 3,
-									["c:90220"] = 6,
-									["c:105492"] = 5,
-									["c:31054"] = 1,
-									["c:91852"] = 4,
-									["c:31334"] = 5,
-									["c:31044"] = 7,
-								},
-								["blizzardKeyVersion"] = 4,
-							},
-							[267] = {
-								["assignments"] = {},
-								["orders"] = {},
-								["count"] = 1,
-							},
-							[65] = {
-								["assignments"] = {},
-								["orders"] = {},
-								["count"] = 1,
-								["blizzardKeyVersion"] = 4,
-							},
-							[254] = {
-								["assignments"] = {},
-								["orders"] = {},
-								["count"] = 1,
-								["blizzardKeyVersion"] = 4,
-							},
 							[260] = {
 								["assignments"] = {},
-								["orders"] = {},
-								["count"] = 1,
 								["blizzardKeyVersion"] = 4,
+								["count"] = 1,
+								["orders"] = {},
 							},
-							[268] = {
+							[71] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
@@ -307,62 +314,60 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[71] = {
+							[73] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
 							[261] = {
 								["assignments"] = {},
-								["count"] = 1,
+								["blizzardKeyVersion"] = 4,
 								["orders"] = {
 									["c:31518"] = 2,
-									["c:37083"] = 1,
-									["c:197811"] = 5,
-									["c:44087"] = 7,
-									["c:36440"] = 6,
-									["c:136690"] = 3,
 									["c:193713"] = 4,
+									["c:37083"] = 1,
+									["c:136690"] = 3,
+									["c:36440"] = 6,
+									["c:44087"] = 7,
+									["c:197811"] = 5,
 								},
-								["blizzardKeyVersion"] = 4,
+								["count"] = 1,
 							},
-							[250] = {
+							[1468] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[66] = {
+							[577] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[1480] = {
+							[70] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
 						},
-						["orders"] = {},
-						["enabled"] = true,
 					},
 					["cooldownManager_buffBarHigherBars"] = true,
 					["cooldownManager_squareIcons_BuffBar"] = true,
 					["_bug_warning_displayed"] = 20260305,
 					["cooldownManager_stackFontName"] = "Roboto Condensed Bold",
 					["tracker"] = {
-						["showUnusable"] = false,
+						["showAllLearnedRanks"] = false,
 						["wildcardSlotSettings"] = {
-							["trinket1"] = {
+							["combatPotion"] = {
 								["state"] = "hidden",
-								["order"] = 1,
+								["order"] = 3,
 							},
 							["healthPotion"] = {
 								["state"] = "hidden",
 								["order"] = 4,
 							},
-							["combatPotion"] = {
+							["trinket1"] = {
 								["state"] = "hidden",
-								["order"] = 3,
+								["order"] = 1,
 							},
 							["trinket2"] = {
 								["state"] = "hidden",
@@ -394,6 +399,9 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "hidden",
 								["order"] = 18,
 							},
+							[33891] = {
+								["state"] = "hidden",
+							},
 							[25046] = {
 								["state"] = "tracker1",
 								["order"] = 1,
@@ -404,7 +412,22 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[195645] = {
 								["state"] = "hidden",
 							},
+							[50769] = {
+								["state"] = "hidden",
+							},
+							[132469] = {
+								["state"] = "hidden",
+							},
+							[20484] = {
+								["state"] = "hidden",
+							},
+							[210053] = {
+								["state"] = "hidden",
+							},
 							[53351] = {
+								["state"] = "hidden",
+							},
+							[29166] = {
 								["state"] = "hidden",
 							},
 							[30449] = {
@@ -426,29 +449,66 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[272651] = {
 								["state"] = "hidden",
 							},
+							[61336] = {
+								["state"] = "hidden",
+							},
 							[474421] = {
+								["state"] = "hidden",
+							},
+							[33763] = {
+								["state"] = "hidden",
+							},
+							[213691] = {
+								["state"] = "hidden",
+							},
+							[96231] = {
 								["state"] = "hidden",
 							},
 							[83242] = {
 								["state"] = "hidden",
 							},
+							[59544] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
 							[5938] = {
 								["state"] = "hidden",
 								["order"] = 19,
+							},
+							[1822] = {
+								["state"] = "hidden",
 							},
 							[20572] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
+							[5176] = {
+								["state"] = "hidden",
+							},
 							[6197] = {
+								["state"] = "hidden",
+							},
+							[317920] = {
+								["state"] = "hidden",
+							},
+							[1044] = {
 								["state"] = "hidden",
 							},
 							[781] = {
 								["state"] = "hidden",
 							},
+							[83244] = {
+								["state"] = "hidden",
+							},
 							[114018] = {
 								["state"] = "hidden",
 								["order"] = 20,
+							},
+							[474750] = {
+								["state"] = "hidden",
+							},
+							[257044] = {
+								["state"] = "hidden",
 							},
 							[2983] = {
 								["state"] = "hidden",
@@ -461,7 +521,7 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[83243] = {
 								["state"] = "hidden",
 							},
-							[213691] = {
+							[197626] = {
 								["state"] = "hidden",
 							},
 							[408] = {
@@ -471,13 +531,16 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[1943] = {
 								["state"] = "hidden",
 							},
-							[1752] = {
+							[36554] = {
 								["state"] = "hidden",
-								["order"] = 25,
+								["order"] = 41,
 							},
 							[2094] = {
 								["state"] = "hidden",
 								["order"] = 23,
+							},
+							[1543] = {
+								["state"] = "hidden",
 							},
 							[7744] = {
 								["state"] = "tracker1",
@@ -486,14 +549,36 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[187650] = {
 								["state"] = "hidden",
 							},
-							[59544] = {
-								["state"] = "tracker1",
-								["order"] = 1,
+							[127757] = {
+								["state"] = "hidden",
+							},
+							[164862] = {
+								["state"] = "hidden",
 							},
 							[31884] = {
 								["state"] = "hidden",
 							},
-							[83244] = {
+							[33702] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[59542] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[883] = {
+								["state"] = "hidden",
+							},
+							[783] = {
+								["state"] = "hidden",
+							},
+							[53480] = {
+								["state"] = "hidden",
+							},
+							[197628] = {
+								["state"] = "hidden",
+							},
+							[102401] = {
 								["state"] = "hidden",
 							},
 							[6991] = {
@@ -502,25 +587,36 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[127933] = {
 								["state"] = "hidden",
 							},
+							[8921] = {
+								["state"] = "hidden",
+							},
 							[256948] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
+							[26573] = {
+								["state"] = "hidden",
+							},
 							[147362] = {
 								["state"] = "hidden",
 							},
-							[257044] = {
+							[33917] = {
 								["state"] = "hidden",
 							},
 							[433568] = {
 								["state"] = "hidden",
 							},
+							[132158] = {
+								["state"] = "hidden",
+							},
+							[5215] = {
+								["state"] = "hidden",
+							},
 							[209997] = {
 								["state"] = "hidden",
 							},
-							[33702] = {
-								["state"] = "tracker1",
-								["order"] = 1,
+							[5217] = {
+								["state"] = "hidden",
 							},
 							[53600] = {
 								["state"] = "hidden",
@@ -529,11 +625,30 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "essential",
 								["order"] = 2.5,
 							},
+							[99] = {
+								["state"] = "hidden",
+							},
+							[5221] = {
+								["state"] = "hidden",
+							},
 							[59752] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
 							[53385] = {
+								["state"] = "hidden",
+							},
+							[440013] = {
+								["state"] = "hidden",
+							},
+							[22812] = {
+								["state"] = "hidden",
+							},
+							[6770] = {
+								["state"] = "hidden",
+								["order"] = 26,
+							},
+							[210256] = {
 								["state"] = "hidden",
 							},
 							[59545] = {
@@ -550,6 +665,9 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[85222] = {
 								["state"] = "hidden",
 							},
+							[5487] = {
+								["state"] = "hidden",
+							},
 							[20549] = {
 								["state"] = "tracker1",
 								["order"] = 1,
@@ -557,12 +675,24 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[125050] = {
 								["state"] = "hidden",
 							},
+							[1766] = {
+								["state"] = "hidden",
+								["order"] = 28,
+							},
+							[982] = {
+								["state"] = "hidden",
+							},
+							[1126] = {
+								["state"] = "hidden",
+							},
 							[109304] = {
 								["state"] = "hidden",
 							},
-							[6770] = {
+							[274837] = {
 								["state"] = "hidden",
-								["order"] = 26,
+							},
+							[212040] = {
+								["state"] = "hidden",
 							},
 							[475] = {
 								["state"] = "essential",
@@ -575,22 +705,37 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[853] = {
+							[740] = {
 								["state"] = "hidden",
 							},
-							[1766] = {
+							[1515] = {
 								["state"] = "hidden",
-								["order"] = 28,
 							},
-							[210256] = {
+							[440015] = {
+								["state"] = "hidden",
+							},
+							[5502] = {
+								["state"] = "hidden",
+							},
+							[8679] = {
+								["state"] = "hidden",
+							},
+							[8936] = {
 								["state"] = "hidden",
 							},
 							[1247227] = {
 								["state"] = "hidden",
 							},
+							[339] = {
+								["state"] = "hidden",
+							},
 							[260364] = {
 								["state"] = "tracker1",
 								["order"] = 1,
+							},
+							[1856] = {
+								["state"] = "hidden",
+								["order"] = 34,
 							},
 							[232633] = {
 								["state"] = "tracker1",
@@ -604,6 +749,9 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
+							[33786] = {
+								["state"] = "hidden",
+							},
 							[381623] = {
 								["state"] = "hidden",
 							},
@@ -615,7 +763,16 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "hidden",
 								["order"] = 24,
 							},
+							[19434] = {
+								["state"] = "hidden",
+							},
+							[213764] = {
+								["state"] = "hidden",
+							},
 							[288613] = {
+								["state"] = "hidden",
+							},
+							[255937] = {
 								["state"] = "hidden",
 							},
 							[85256] = {
@@ -624,44 +781,70 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[2641] = {
 								["state"] = "hidden",
 							},
+							[1261867] = {
+								["state"] = "hidden",
+							},
+							[115750] = {
+								["state"] = "hidden",
+							},
+							[391528] = {
+								["state"] = "hidden",
+							},
 							[3408] = {
 								["state"] = "hidden",
 							},
 							[186257] = {
 								["state"] = "hidden",
 							},
-							[19434] = {
+							[312924] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[86659] = {
+								["state"] = "hidden",
+							},
+							[48438] = {
 								["state"] = "hidden",
 							},
 							[403876] = {
 								["state"] = "hidden",
 							},
+							[466904] = {
+								["state"] = "hidden",
+							},
 							[190784] = {
 								["state"] = "hidden",
+							},
+							[360194] = {
+								["state"] = "hidden",
+							},
+							[20577] = {
+								["state"] = "tracker1",
+								["order"] = 1,
 							},
 							[921] = {
 								["state"] = "hidden",
 								["order"] = 42,
 							},
-							[255937] = {
+							[102342] = {
 								["state"] = "hidden",
 							},
-							[1966] = {
-								["state"] = "hidden",
-								["order"] = 43,
-							},
-							[883] = {
+							[34477] = {
 								["state"] = "hidden",
 							},
-							[982] = {
+							[199483] = {
 								["state"] = "hidden",
 							},
-							[59542] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[31821] = {
+							[356719] = {
 								["state"] = "hidden",
+							},
+							[31224] = {
+								["state"] = "hidden",
+								["order"] = 27,
+							},
+							[121471] = {
+								["state"] = "hidden",
+								["order"] = 35,
 							},
 							[357214] = {
 								["state"] = "tracker1",
@@ -670,10 +853,10 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[7328] = {
 								["state"] = "hidden",
 							},
-							[1515] = {
+							[853] = {
 								["state"] = "hidden",
 							},
-							[6940] = {
+							[2908] = {
 								["state"] = "hidden",
 							},
 							[20271] = {
@@ -683,29 +866,31 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[315584] = {
+							[642] = {
 								["state"] = "hidden",
 							},
-							[8679] = {
+							[633] = {
 								["state"] = "hidden",
 							},
 							[375576] = {
 								["state"] = "hidden",
 							},
-							[86659] = {
+							[102359] = {
 								["state"] = "hidden",
 							},
-							[385627] = {
-								["state"] = "hidden",
+							[33697] = {
+								["state"] = "tracker1",
+								["order"] = 1,
 							},
 							[1232995] = {
 								["state"] = "hidden",
 							},
-							[360194] = {
+							[1079] = {
 								["state"] = "hidden",
 							},
-							[56641] = {
+							[1725] = {
 								["state"] = "hidden",
+								["order"] = 37,
 							},
 							[19801] = {
 								["state"] = "hidden",
@@ -714,9 +899,9 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[416250] = {
-								["state"] = "tracker1",
-								["order"] = 1,
+							[280719] = {
+								["state"] = "hidden",
+								["order"] = 31,
 							},
 							[260243] = {
 								["state"] = "hidden",
@@ -727,9 +912,8 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[1462] = {
 								["state"] = "hidden",
 							},
-							[280719] = {
+							[85673] = {
 								["state"] = "hidden",
-								["order"] = 31,
 							},
 							[212431] = {
 								["state"] = "hidden",
@@ -737,7 +921,7 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[53563] = {
 								["state"] = "hidden",
 							},
-							[440013] = {
+							[18562] = {
 								["state"] = "hidden",
 							},
 							[129597] = {
@@ -748,23 +932,23 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[36554] = {
-								["state"] = "hidden",
-								["order"] = 41,
+							[315496] = {
+								["state"] = "essential",
+								["order"] = 0.8,
 							},
-							[381637] = {
-								["state"] = "hidden",
-							},
-							[5502] = {
+							[193753] = {
 								["state"] = "hidden",
 							},
-							[62124] = {
+							[703] = {
+								["state"] = "hidden",
+							},
+							[106839] = {
 								["state"] = "hidden",
 							},
 							[31850] = {
 								["state"] = "hidden",
 							},
-							[69070] = {
+							[59548] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
@@ -772,7 +956,7 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "hidden",
 								["order"] = 30,
 							},
-							[703] = {
+							[121183] = {
 								["state"] = "hidden",
 							},
 							[215652] = {
@@ -784,36 +968,35 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[1022] = {
 								["state"] = "hidden",
 							},
-							[59548] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
 							[204018] = {
 								["state"] = "hidden",
 							},
-							[96231] = {
+							[184575] = {
+								["state"] = "hidden",
+							},
+							[114282] = {
 								["state"] = "hidden",
 							},
 							[291944] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[69179] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1044] = {
+							[1850] = {
 								["state"] = "hidden",
 							},
 							[197835] = {
 								["state"] = "hidden",
 								["order"] = 32,
 							},
-							[317920] = {
+							[106951] = {
 								["state"] = "hidden",
 							},
-							[121183] = {
+							[768] = {
 								["state"] = "hidden",
+							},
+							[69179] = {
+								["state"] = "tracker1",
+								["order"] = 1,
 							},
 							[35395] = {
 								["state"] = "hidden",
@@ -827,68 +1010,67 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[465] = {
 								["state"] = "hidden",
 							},
-							[196819] = {
-								["state"] = "essential",
-								["order"] = 3.75,
-							},
-							[1725] = {
+							[381637] = {
 								["state"] = "hidden",
-								["order"] = 37,
 							},
-							[31224] = {
+							[107079] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[185313] = {
 								["state"] = "hidden",
-								["order"] = 27,
+								["order"] = 39,
 							},
 							[312411] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[32223] = {
-								["state"] = "hidden",
+							[20594] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[416250] = {
+								["state"] = "tracker1",
+								["order"] = 1,
 							},
 							[1237885] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[642] = {
+							[109248] = {
 								["state"] = "hidden",
 							},
-							[33697] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[121471] = {
+							[185565] = {
 								["state"] = "hidden",
-								["order"] = 35,
 							},
-							[356719] = {
+							[22570] = {
 								["state"] = "hidden",
 							},
 							[257284] = {
 								["state"] = "hidden",
 							},
-							[19750] = {
+							[1776] = {
 								["state"] = "hidden",
 							},
-							[274738] = {
-								["state"] = "tracker1",
-								["order"] = 1,
+							[5277] = {
+								["state"] = "hidden",
+								["order"] = 29,
 							},
 							[156910] = {
 								["state"] = "hidden",
 							},
-							[498] = {
+							[315584] = {
 								["state"] = "hidden",
 							},
-							[1856] = {
-								["state"] = "hidden",
-								["order"] = 34,
+							[436344] = {
+								["state"] = "tracker1",
+								["order"] = 1,
 							},
 							[185311] = {
 								["state"] = "hidden",
 								["order"] = 36,
 							},
-							[115750] = {
+							[498] = {
 								["state"] = "hidden",
 							},
 							[426591] = {
@@ -899,36 +1081,34 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "essential",
 								["order"] = 5.5,
 							},
-							[436344] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[312924] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[185565] = {
+							[102793] = {
 								["state"] = "hidden",
 							},
-							[20594] = {
+							[19750] = {
+								["state"] = "hidden",
+							},
+							[274738] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[5277] = {
-								["state"] = "hidden",
-								["order"] = 29,
-							},
-							[109248] = {
+							[22842] = {
 								["state"] = "hidden",
 							},
-							[107079] = {
-								["state"] = "tracker1",
-								["order"] = 1,
+							[6795] = {
+								["state"] = "hidden",
+							},
+							[196819] = {
+								["state"] = "essential",
+								["order"] = 3.75,
+							},
+							[1966] = {
+								["state"] = "hidden",
+								["order"] = 43,
 							},
 							[343527] = {
 								["state"] = "hidden",
 							},
-							[184575] = {
+							[31821] = {
 								["state"] = "hidden",
 							},
 							[319175] = {
@@ -941,18 +1121,17 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[212056] = {
 								["state"] = "hidden",
 							},
-							[185313] = {
-								["state"] = "hidden",
-								["order"] = 39,
+							[69070] = {
+								["state"] = "tracker1",
+								["order"] = 1,
 							},
-							[315496] = {
-								["state"] = "essential",
-								["order"] = 0.8,
-							},
-							[85673] = {
+							[83245] = {
 								["state"] = "hidden",
 							},
-							[633] = {
+							[22568] = {
+								["state"] = "hidden",
+							},
+							[32223] = {
 								["state"] = "hidden",
 							},
 							[114014] = {
@@ -963,33 +1142,33 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "essential",
 								["order"] = 0.9,
 							},
-							[1543] = {
+							[56641] = {
 								["state"] = "hidden",
 							},
 							[264735] = {
 								["state"] = "hidden",
 							},
-							[199483] = {
+							[385627] = {
 								["state"] = "hidden",
 							},
-							[20577] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[34477] = {
+							[106898] = {
 								["state"] = "hidden",
 							},
-							[466904] = {
+							[774] = {
 								["state"] = "hidden",
+							},
+							[1752] = {
+								["state"] = "hidden",
+								["order"] = 25,
 							},
 							[28880] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[26573] = {
+							[77758] = {
 								["state"] = "hidden",
 							},
-							[1776] = {
+							[62124] = {
 								["state"] = "hidden",
 							},
 							[5384] = {
@@ -999,11 +1178,18 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "tracker1",
 								["order"] = 1,
 							},
-							[83245] = {
+							[6940] = {
 								["state"] = "hidden",
 							},
 						},
+						["indexedDefaultsChecked"] = true,
 						["itemSettings"] = {
+							[249811] = {
+								["state"] = "hidden",
+							},
+							[138727] = {
+								["state"] = "hidden",
+							},
 							[270602] = {
 								["state"] = "hidden",
 							},
@@ -1025,6 +1211,9 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["order"] = 7,
 							},
 							[138728] = {
+								["state"] = "hidden",
+							},
+							[250246] = {
 								["state"] = "hidden",
 							},
 							[270605] = {
@@ -1077,7 +1266,10 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[259361] = {
 								["state"] = "hidden",
 							},
-							[258534] = {
+							[275726] = {
+								["state"] = "hidden",
+							},
+							[138479] = {
 								["state"] = "hidden",
 							},
 							[138488] = {
@@ -1089,40 +1281,6 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[132204] = {
 								["state"] = "hidden",
 							},
-							[269586] = {
-								["state"] = "hidden",
-								["order"] = 9,
-							},
-							[269245] = {
-								["state"] = "hidden",
-							},
-							[248486] = {
-								["state"] = "hidden",
-							},
-							[241289] = {
-								["state"] = "hidden",
-								["order"] = 13,
-							},
-							[271991] = {
-								["state"] = "hidden",
-							},
-							[109076] = {
-								["state"] = "hidden",
-								["order"] = 11,
-							},
-							[132232] = {
-								["state"] = "hidden",
-							},
-							[274374] = {
-								["state"] = "hidden",
-								["order"] = 16,
-							},
-							[275726] = {
-								["state"] = "hidden",
-							},
-							[264882] = {
-								["state"] = "hidden",
-							},
 							[281215] = {
 								["state"] = "hidden",
 								["order"] = 12,
@@ -1131,17 +1289,50 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["state"] = "hidden",
 								["order"] = 15,
 							},
+							[248486] = {
+								["state"] = "hidden",
+							},
+							[241289] = {
+								["state"] = "hidden",
+								["order"] = 13,
+							},
+							[260260] = {
+								["state"] = "hidden",
+							},
+							[274374] = {
+								["state"] = "hidden",
+								["order"] = 16,
+							},
+							[132232] = {
+								["state"] = "hidden",
+							},
+							[109076] = {
+								["state"] = "hidden",
+								["order"] = 11,
+							},
+							[271991] = {
+								["state"] = "hidden",
+							},
+							[264882] = {
+								["state"] = "hidden",
+							},
+							[269245] = {
+								["state"] = "hidden",
+							},
+							[269586] = {
+								["state"] = "hidden",
+								["order"] = 9,
+							},
 							[242747] = {
 								["state"] = "hidden",
 								["order"] = 17,
 							},
-							[138479] = {
+							[258534] = {
 								["state"] = "hidden",
 							},
 						},
-						["showAllLearnedRanks"] = false,
 						["retailRacialsUpdated"] = true,
-						["indexedDefaultsChecked"] = true,
+						["showUnusable"] = false,
 					},
 					["cooldownManager_squareIconsBorder_Essential"] = 2,
 					["cooldownStyleSettings"] = {
@@ -1179,10 +1370,10 @@ ns.Data.addons["CooldownManagerCentered"] = {
 									[3] = 0.6823529601097107,
 								},
 							},
-							[185313] = {
+							[385627] = {
 								["barColor"] = {
 									[1] = 0,
-									[2] = 0.729411780834198,
+									[2] = 0.9294118285179138,
 									[3] = 1,
 								},
 							},
@@ -1201,19 +1392,23 @@ ns.Data.addons["CooldownManagerCentered"] = {
 									[3] = 1,
 								},
 							},
-							[1268932] = {
-								["trackedGlowColor"] = {
-									[1] = 0.1058823615312576,
-									[2] = 0.9215686917304993,
-									[3] = 1,
+							[1943] = {
+								["barColor"] = {
+									[1] = 1,
+									[2] = 0.3254902064800263,
+									[3] = 0,
 								},
 							},
-							[268877] = {
-								["alwaysGlow"] = true,
+							[381632] = {
+								["barColor"] = {
+									[1] = 1,
+									[2] = 0,
+									[3] = 0.1725490242242813,
+								},
 								["trackedGlowColor"] = {
 									[1] = 1,
 									[2] = 0,
-									[3] = 0.1803921610116959,
+									[3] = 0,
 								},
 							},
 							[703] = {
@@ -1229,13 +1424,6 @@ ns.Data.addons["CooldownManagerCentered"] = {
 									[3] = 0,
 								},
 							},
-							[457052] = {
-								["trackedGlowColor"] = {
-									[1] = 0.7843137979507446,
-									[2] = 0,
-									[3] = 1,
-								},
-							},
 							[426591] = {
 								["barColor"] = {
 									[1] = 0.3921568989753723,
@@ -1243,29 +1431,32 @@ ns.Data.addons["CooldownManagerCentered"] = {
 									[3] = 0.6823529601097107,
 								},
 							},
-							[381632] = {
-								["barColor"] = {
-									[1] = 1,
+							[457052] = {
+								["trackedGlowColor"] = {
+									[1] = 0.7843137979507446,
 									[2] = 0,
-									[3] = 0.1725490242242813,
+									[3] = 1,
 								},
+							},
+							[268877] = {
+								["alwaysGlow"] = true,
 								["trackedGlowColor"] = {
 									[1] = 1,
 									[2] = 0,
-									[3] = 0,
+									[3] = 0.1803921610116959,
 								},
 							},
-							[1943] = {
-								["barColor"] = {
-									[1] = 1,
-									[2] = 0.3254902064800263,
-									[3] = 0,
+							[1268932] = {
+								["trackedGlowColor"] = {
+									[1] = 0.1058823615312576,
+									[2] = 0.9215686917304993,
+									[3] = 1,
 								},
 							},
-							[385627] = {
+							[185313] = {
 								["barColor"] = {
 									[1] = 0,
-									[2] = 0.9294118285179138,
+									[2] = 0.729411780834198,
 									[3] = 1,
 								},
 							},
@@ -1281,23 +1472,23 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							["ALWAYS_HIDE_WHEN_FLYING"] = true,
 							["HIDE_IN_VEHICLES"] = true,
 						},
-						["BuffBarCooldownViewer"] = {
-							["HIDE_WHEN_MOUNTED"] = true,
-							["ALWAYS_HIDE_WHEN_FLYING"] = true,
-							["HIDE_IN_VEHICLES"] = true,
-						},
-						["EssentialCooldownViewer"] = {
-							["HIDE_WHEN_MOUNTED"] = true,
-							["ALWAYS_HIDE_WHEN_FLYING"] = true,
-							["HIDE_IN_VEHICLES"] = true,
-						},
+						["CMCTracker2"] = {},
 						["UtilityCooldownViewer"] = {
 							["HIDE_WHEN_MOUNTED"] = true,
 							["ALWAYS_HIDE_WHEN_FLYING"] = true,
 							["HIDE_IN_VEHICLES"] = true,
 						},
 						["CMCTracker1"] = {},
-						["CMCTracker2"] = {},
+						["EssentialCooldownViewer"] = {
+							["HIDE_WHEN_MOUNTED"] = true,
+							["ALWAYS_HIDE_WHEN_FLYING"] = true,
+							["HIDE_IN_VEHICLES"] = true,
+						},
+						["BuffBarCooldownViewer"] = {
+							["HIDE_WHEN_MOUNTED"] = true,
+							["ALWAYS_HIDE_WHEN_FLYING"] = true,
+							["HIDE_IN_VEHICLES"] = true,
+						},
 					},
 					["cooldownManager_squareIconsBorder_BuffIcons"] = 2,
 					["cooldownManager_buffBarTexture"] = "Wglass",

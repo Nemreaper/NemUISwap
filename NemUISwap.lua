@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.24"
+local NUS_VERSION = "v12.1.25"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -64,6 +64,7 @@ local ACCOUNT_DEFAULTS = {
         quietSwapChat        = true,
         showMinimap          = true,
         confirmReload        = false,
+        masqueClassColor     = false,
     },
 }
 
@@ -4187,6 +4188,9 @@ local function RefreshPrefs()
     if OPT.quickMinimapSwitch and OPT.quickMinimapSwitch.Refresh then
         OPT.quickMinimapSwitch:Refresh()
     end
+    if ns.RefreshMasqueUI then
+        ns.RefreshMasqueUI()
+    end
 end
 
 function OPT.UpdateModeBadge()
@@ -4475,6 +4479,125 @@ function NUS:BuildOptionsPanel()
         end
 
         card.prefRows = rows
+        return card, cardH
+    end
+
+    local function BuildMasqueBordersBlock(content)
+        local bodyH = 62
+        local card = OPT.MakeFlatOrLegacyCard(content, {
+            title    = L["Masque Borders"] or "Masque Borders",
+            subtitle = L["Automatic class-colored Normal borders for Masque"] or "Automatic class-colored Normal borders for Masque",
+            height   = 38 + bodyH + 14,
+        })
+        local fitFn = rawget(card, "FitHeight")
+        local cardH = (type(fitFn) == "function" and fitFn(card, bodyH)) or (38 + bodyH + 14)
+        local body = card.body
+        local raised = PAL.BG_RAISED or PAL.BG_ROW
+        local secTxt = PAL.TEXT_SECONDARY or PAL.TEXT_MUTED
+
+        local toggleRow = CreateFrame("Frame", nil, body, BackdropTemplateMixin and "BackdropTemplate" or nil)
+        toggleRow:SetHeight(26)
+        toggleRow:SetPoint("TOPLEFT",  body, "TOPLEFT",  4, 0)
+        toggleRow:SetPoint("TOPRIGHT", body, "TOPRIGHT", -4, 0)
+        if UI and UI.ApplyMachinedPlate then
+            OPT.ApplyFlatBox(toggleRow, { 0, 0, 0, 0 }, 0, 0, 0, 0)
+            UI.ApplyMachinedPlate(toggleRow, raised)
+        else
+            OPT.ApplyFlatBox(toggleRow, raised, 1, 1, 1, 0.06)
+        end
+
+        local cb
+        if panel.ToggleSwitch then
+            cb = panel:ToggleSwitch(toggleRow, {
+                width  = 32,
+                height = 17,
+                get    = function()
+                    return ns.GetPrefs().masqueClassColor == true
+                end,
+                set    = function(checked)
+                    if ns.MasqueClassColor then
+                        ns.MasqueClassColor:SetEnabled(checked, { silent = true })
+                    else
+                        ns.GetPrefs().masqueClassColor = checked and true or false
+                    end
+                end,
+            })
+            cb:SetPoint("RIGHT", toggleRow, "RIGHT", -8, 0)
+        else
+            cb = CreateFrame("CheckButton", nil, toggleRow, "UICheckButtonTemplate")
+            cb:SetSize(22, 22)
+            cb:SetPoint("RIGHT", toggleRow, "RIGHT", -6, 0)
+            cb:SetScript("OnClick", function(self)
+                local checked = self:GetChecked() and true or false
+                if ns.MasqueClassColor then
+                    ns.MasqueClassColor:SetEnabled(checked, { silent = true })
+                else
+                    ns.GetPrefs().masqueClassColor = checked
+                end
+            end)
+        end
+        prefCheckboxes["masqueClassColor"] = cb
+
+        local toggleFS = toggleRow:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        toggleFS:SetPoint("LEFT", toggleRow, "LEFT", 10, 0)
+        toggleFS:SetPoint("RIGHT", cb, "LEFT", -8, 0)
+        toggleFS:SetJustifyH("LEFT")
+        toggleFS:SetWordWrap(false)
+        toggleFS:SetText(L["Automatic class-colored Masque borders"] or "Automatic class-colored Masque borders")
+        toggleFS:SetTextColor(1, 1, 1, 1)
+        panel:Reface(toggleFS, 12, "")
+
+        local actionRow = CreateFrame("Frame", nil, body)
+        actionRow:SetHeight(28)
+        actionRow:SetPoint("TOPLEFT",  body, "TOPLEFT",  4, -32)
+        actionRow:SetPoint("TOPRIGHT", body, "TOPRIGHT", -4, -32)
+
+        local resetBtn = OPT.MakeFlatOrLegacyButton(actionRow, {
+            text     = L["Reset Colors + Apply Class Color"] or "Reset Colors + Apply Class Color",
+            width    = 230,
+            height   = 24,
+            fontSize = 11,
+            tooltip  = L["Enable class-colored borders, keep your selected Masque skins, clear stale Pushed/Checked/Highlight/Flash color overrides, and color Normal borders immediately without reloading."]
+                or "Enable class-colored borders, keep your selected Masque skins, clear stale Pushed/Checked/Highlight/Flash color overrides, and color Normal borders immediately without reloading.",
+            onClick  = function()
+                if ns.MasqueClassColor then
+                    ns.MasqueClassColor:ResetColorsAndApply({ silent = false })
+                end
+            end,
+        })
+        resetBtn:SetPoint("RIGHT", actionRow, "RIGHT", 0, 0)
+
+        local statusFS = actionRow:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        statusFS:SetPoint("LEFT", actionRow, "LEFT", 6, 0)
+        statusFS:SetPoint("RIGHT", resetBtn, "LEFT", -10, 0)
+        statusFS:SetJustifyH("LEFT")
+        statusFS:SetWordWrap(false)
+        statusFS:SetTextColor(secTxt[1], secTxt[2], secTxt[3], 1)
+        panel:Reface(statusFS, 11, "")
+
+        local function UpdateMasqueStatus()
+            local prefs = ns.GetPrefs()
+            if cb.SetChecked then cb:SetChecked(prefs.masqueClassColor == true) end
+            if cb.Refresh then cb:Refresh() end
+            local mcc = ns.MasqueClassColor
+            if not mcc or not mcc:IsMasqueLoaded() then
+                statusFS:SetText(L["Masque not loaded"] or "Masque not loaded")
+                if resetBtn.SetAlpha then resetBtn:SetAlpha(0.65) end
+                return
+            end
+            if resetBtn.SetAlpha then resetBtn:SetAlpha(1) end
+            local st = mcc:GetStatusSummary()
+            statusFS:SetText(string_format(
+                L["Skin: %s (|cff%s%s|r)"] or "Skin: %s (|cff%s%s|r)",
+                st.globalSkin or "Default", st.hex or "FFFFFF", st.classFile or "?"))
+        end
+
+        ns.RefreshMasqueUI = UpdateMasqueStatus
+        UpdateMasqueStatus()
+
+        card.toggle = cb
+        card.resetBtn = resetBtn
+        card.statusText = statusFS
         return card, cardH
     end
 
@@ -5415,15 +5538,23 @@ function NUS:BuildOptionsPanel()
         profilesTab.scroll:SetContentHeight(-restoreY + restoreH + 8)
     end
 
-    -- Tab 4: Settings (full-width Preferences card + Localization card; zero duplicate Minimap toggle)
+    -- Tab 4: Settings (full-width Preferences card + Masque Borders card + Localization card; zero duplicate Minimap toggle)
     local settingsContent, settingsTab = panel:AddTab(L["Settings"] or "Settings")
     local prefsBlock, prefsH = BuildPreferencesBlock(settingsContent)
     prefsBlock:SetPoint("TOPLEFT", settingsContent, "TOPLEFT", 0, -2)
     prefsBlock:SetPoint("TOPRIGHT", settingsContent, "TOPRIGHT", 0, -2)
     NUS.prefsCard = prefsBlock
+    local settingsY = 2 + prefsH + 10
+    if ns.MasqueClassColor then
+        local masqueBlock, masqueH = BuildMasqueBordersBlock(settingsContent)
+        masqueBlock:SetPoint("TOPLEFT", settingsContent, "TOPLEFT", 0, -settingsY)
+        masqueBlock:SetPoint("TOPRIGHT", settingsContent, "TOPRIGHT", 0, -settingsY)
+        NUS.masqueCard = masqueBlock
+        settingsY = settingsY + masqueH + 10
+    end
     local localeBlock, localeH = BuildLocalizationBlock(settingsContent)
-    localeBlock:SetPoint("TOPLEFT", settingsContent, "TOPLEFT", 0, -(2 + prefsH + 10))
-    settingsTab.scroll:SetContentHeight(2 + prefsH + 10 + localeH + 16)
+    localeBlock:SetPoint("TOPLEFT", settingsContent, "TOPLEFT", 0, -settingsY)
+    settingsTab.scroll:SetContentHeight(settingsY + localeH + 16)
 
     -- Tab 5: Guide (clean dark-slate cards covering every current Nem: UI Swap feature)
     local guideContent, guideTab = panel:AddTab(L["Guide"])
@@ -5667,13 +5798,20 @@ SlashCmdList["NEMUISWAP"] = function(msg)
         NUS:ApplyMode("pvp", ShouldDirectReload())
     elseif msg == "toggle" or msg == "swap" then
         NUS:ToggleMode()
+    elseif msg == "masque" or msg:match("^masque%s+") then
+        if ns.MasqueClassColor then
+            local sub = msg:match("^masque%s+(.*)$") or ""
+            ns.MasqueClassColor:HandleSlash(sub)
+        else
+            print(PREFIX .. (L["Masque class-colored borders module not loaded."] or "Masque class-colored borders module not loaded."))
+        end
     elseif msg == "status" then
         NUS:PrintStatus()
     elseif msg == "diag" then
         NUS:LogState("/nemswap diag")
     else
-        print(PREFIX .. (L["commands: /nemui [swap | pve | pvp | addons | setup | restore | status | diag]"]
-            or "commands: /nemui [swap | pve | pvp | addons | setup | restore | status | diag]"))
+        print(PREFIX .. (L["commands: /nemui [swap | pve | pvp | addons | setup | masque | restore | status | diag]"]
+            or "commands: /nemui [swap | pve | pvp | addons | setup | masque | restore | status | diag]"))
         print(L["  /nemui opens options · /nemui swap flips PvE/PvP · /NemPvE and /NemPvP swap directly."]
             or "  /nemui opens options · /nemui swap flips PvE/PvP · /NemPvE and /NemPvP swap directly.")
         print(L["  /nemsetup opens UI Setup · /nemaddons opens Addon Manager · /nemswap diag opens diagnostics."]
@@ -6540,6 +6678,9 @@ NUS:SetScript("OnEvent", function(self, event, ...)
         RegisterPassiveLDB()
         self:UpdateMinimap()
         self:SetMinimapHidden(not ns.GetPrefs().showMinimap)
+        if ns.MasqueClassColor then
+            ns.MasqueClassColor:OnLogin()
+        end
         self:ApplyPending()
         if self.db and self.db.pendingSwapToast and not self.db.pendingApply then
             local toastMode = self.db.pendingSwapToast

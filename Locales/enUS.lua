@@ -798,6 +798,27 @@ local t = {
     ["Your active mode button dims as (Active). One |cffffd100/reload|r applies all enabled swaps together; triggering a swap mid-combat automatically queues it until combat ends."] = "Your active mode button dims as (Active). One |cffffd100/reload|r applies all enabled swaps together; triggering a swap mid-combat automatically queues it until combat ends.",
     ["• Option A — Nem UI Setup Wizard (|cffffd100/nemsetup|r or UI Setup button below): Step-by-step guided installer that backs up your current settings first, installs curated PvE/PvP profiles, and configures your swaps automatically."] = "• Option A — Nem UI Setup Wizard (|cffffd100/nemsetup|r or UI Setup button below): Step-by-step guided installer that backs up your current settings first, installs curated PvE/PvP profiles, and configures your swaps automatically.",
     ["• Option B — Your Own UI: Set your UI up how you like for |cffffd100PvE|r, open Swaps, and click Capture as PvE. Switch everything to your |cffffd100PvP|r look, then click Capture as PvP. Done."] = "• Option B — Your Own UI: Set your UI up how you like for |cffffd100PvE|r, open Swaps, and click Capture as PvE. Switch everything to your |cffffd100PvP|r look, then click Capture as PvP. Done.",
+
+    -- Masque class-colored borders
+    ["Masque Borders"] = "Masque Borders",
+    ["Automatic class-colored Normal borders for Masque"] = "Automatic class-colored Normal borders for Masque",
+    ["Automatic class-colored Masque borders"] = "Automatic class-colored Masque borders",
+    ["Reset Colors + Apply Class Color"] = "Reset Colors + Apply Class Color",
+    ["Enable class-colored borders, keep your selected Masque skins, clear stale Pushed/Checked/Highlight/Flash color overrides, and color Normal borders immediately without reloading."] = "Enable class-colored borders, keep your selected Masque skins, clear stale Pushed/Checked/Highlight/Flash color overrides, and color Normal borders immediately without reloading.",
+    ["Masque not loaded"] = "Masque not loaded",
+    ["Skin: %s (|cff%s%s|r)"] = "Skin: %s (|cff%s%s|r)",
+    ["Masque is not installed or enabled."] = "Masque is not installed or enabled.",
+    ["In combat — Masque class-colored borders queued until combat ends."] = "In combat — Masque class-colored borders queued until combat ends.",
+    ["Could not determine player class color for Masque."] = "Could not determine player class color for Masque.",
+    ["Reset Masque color overrides and applied |cff%s%s|r class borders (%d groups updated, %d disabled skipped)."] = "Reset Masque color overrides and applied |cff%s%s|r class borders (%d groups updated, %d disabled skipped).",
+    ["Applied |cff%s%s|r class-colored Masque borders (%d groups updated, %d disabled skipped)."] = "Applied |cff%s%s|r class-colored Masque borders (%d groups updated, %d disabled skipped).",
+    ["Note: no Blizzard Action Bars Masque group detected — install Masque Blizzard Bars to skin default action bars."] = "Note: no Blizzard Action Bars Masque group detected — install Masque Blizzard Bars to skin default action bars.",
+    ["Automatic class-colored Masque borders disabled."] = "Automatic class-colored Masque borders disabled.",
+    ["Masque class-colored borders: %s (Masque not loaded)."] = "Masque class-colored borders: %s (Masque not loaded).",
+    ["Masque class-colored borders: %s · Skin: %s · |cff%s%s|r · %d enabled / %d disabled groups."] = "Masque class-colored borders: %s · Skin: %s · |cff%s%s|r · %d enabled / %d disabled groups.",
+    ["usage: /nemui masque [on | off | reset | apply | status]"] = "usage: /nemui masque [on | off | reset | apply | status]",
+    ["Masque class-colored borders module not loaded."] = "Masque class-colored borders module not loaded.",
+    ["commands: /nemui [swap | pve | pvp | addons | setup | masque | restore | status | diag]"] = "commands: /nemui [swap | pve | pvp | addons | setup | masque | restore | status | diag]",
 }
 
 L:SetDefaultStrings(t)

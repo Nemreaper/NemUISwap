@@ -5,12 +5,12 @@ ns.Data.addons["Falcon"] = {
 			["model"] = "flat",
 			["data"] = {
 				["Settings"] = {
-					["Modern"] = {
+					["NemPvP"] = {
 						["Styles"] = {
 							["Clean"] = {
+								["Padding"] = 0,
 								["SpeedHeight"] = 14,
 								["SwapPositions"] = false,
-								["Padding"] = 0,
 								["ChargeHeight"] = 14,
 								["Width"] = 36,
 							},
@@ -19,15 +19,15 @@ ns.Data.addons["Falcon"] = {
 							["ApplySpeedBarColorsToChargeBar"] = false,
 						},
 						["FontSettings"] = {
-							["Flags"] = "",
-							["Name"] = "ARIALN",
+							["Flags"] = "OUTLINE",
+							["Name"] = "Prototype",
 							["Position"] = {
 								["Justify"] = "RIGHT",
 							},
 							["Hide"] = false,
 							["Size"] = 14,
 						},
-						["hideWhenGroundedAndFull"] = false,
+						["hideWhenGroundedAndFull"] = true,
 						["FrameColors"] = {
 							["ShadowColor"] = {
 								["a"] = 0.4,
@@ -55,8 +55,8 @@ ns.Data.addons["Falcon"] = {
 							},
 						},
 						["CurrentTexture"] = {
-							["Name"] = "Falcon Smooth",
-							["Texture"] = "Interface\\AddOns\\Falcon\\Media\\Statusbar\\FalconSmooth.tga",
+							["Name"] = "Minimalist",
+							["Texture"] = "Interface\\AddOns\\Gladius_Updated_by_sammers\\Images\\Minimalist",
 						},
 						["BuffSettings"] = {
 							["Anchor"] = "Right",
@@ -70,9 +70,9 @@ ns.Data.addons["Falcon"] = {
 						["CurrentStyle"] = "Clean",
 						["Version"] = 2,
 						["Position"] = {
-							["y"] = 200,
-							["x"] = 0.5,
-							["point"] = "BOTTOM",
+							["y"] = -209.6667251586914,
+							["x"] = 0.33331298828125,
+							["point"] = "CENTER",
 							["scale"] = 1,
 						},
 						["mutedSoundsBitfield"] = 0,
@@ -153,9 +153,9 @@ ns.Data.addons["Falcon"] = {
 						["hideWhenGroundedAndFull"] = false,
 						["Styles"] = {
 							["Clean"] = {
-								["Padding"] = 0,
 								["SwapPositions"] = false,
 								["SpeedHeight"] = 18,
+								["Padding"] = 0,
 								["ChargeHeight"] = 18,
 								["Width"] = 38,
 							},
@@ -220,9 +220,9 @@ ns.Data.addons["Falcon"] = {
 					["FalconGlobalSettings"] = {
 						["Styles"] = {
 							["Clean"] = {
-								["SpeedHeight"] = 14,
 								["SwapPositions"] = false,
 								["Padding"] = 0,
+								["SpeedHeight"] = 14,
 								["ChargeHeight"] = 14,
 								["Width"] = 36,
 							},
@@ -323,14 +323,31 @@ ns.Data.addons["Falcon"] = {
 							},
 						},
 					},
-					["NemPvP"] = {
-						["Styles"] = {
-							["Clean"] = {
-								["SwapPositions"] = false,
-								["Padding"] = 0,
-								["SpeedHeight"] = 14,
-								["ChargeHeight"] = 14,
-								["Width"] = 36,
+					["Windowed PvP"] = {
+						["FrameColors"] = {
+							["ShadowColor"] = {
+								["a"] = 0.4,
+								["b"] = 0,
+								["g"] = 0,
+								["r"] = 0,
+							},
+							["BackgroundColor"] = {
+								["a"] = 1,
+								["b"] = 0.2,
+								["g"] = 0.2,
+								["r"] = 0.2,
+							},
+							["InsideGlowColor"] = {
+								["a"] = 0,
+								["b"] = 1,
+								["g"] = 1,
+								["r"] = 1,
+							},
+							["BorderColor"] = {
+								["a"] = 1,
+								["b"] = 0,
+								["g"] = 0,
+								["r"] = 0,
 							},
 						},
 						["General"] = {
@@ -342,10 +359,99 @@ ns.Data.addons["Falcon"] = {
 							["Position"] = {
 								["Justify"] = "RIGHT",
 							},
+							["Size"] = 14,
+							["Hide"] = false,
+						},
+						["hideWhenGroundedAndFull"] = true,
+						["Styles"] = {
+							["Clean"] = {
+								["SpeedHeight"] = 14,
+								["Padding"] = 0,
+								["SwapPositions"] = false,
+								["ChargeHeight"] = 14,
+								["Width"] = 36,
+							},
+						},
+						["CurrentTexture"] = {
+							["Name"] = "Minimalist",
+							["Texture"] = "Interface\\AddOns\\Gladius_Updated_by_sammers\\Images\\Minimalist",
+						},
+						["BuffSettings"] = {
+							["Anchor"] = "Right",
+							["Visibility"] = 1,
+							["Size"] = 28,
+						},
+						["DefaultTexture"] = {
+							["Name"] = "Falcon Smooth",
+							["Texture"] = "Interface\\AddOns\\Falcon\\Media\\Statusbar\\FalconSmooth.tga",
+						},
+						["CurrentStyle"] = "Clean",
+						["Version"] = 2,
+						["Position"] = {
+							["y"] = -209.6667251586914,
+							["x"] = 0.33331298828125,
+							["point"] = "CENTER",
+							["scale"] = 1,
+						},
+						["mutedSoundsBitfield"] = 0,
+						["BarBehaviourFlags"] = 0,
+						["secondWindMode"] = 1,
+						["StatusBarColors"] = {
+							["SecondWind"] = {
+								["a"] = 1,
+								["b"] = 0.65,
+								["g"] = 0.45,
+								["r"] = 0,
+							},
+							["Charge"] = {
+								["a"] = 1,
+								["b"] = 0.98,
+								["g"] = 0.67,
+								["r"] = 0,
+							},
+							["GroundSkimming"] = {
+								["a"] = 1,
+								["b"] = 0.25,
+								["g"] = 0.77,
+								["r"] = 0.88,
+							},
+							["Thrill"] = {
+								["a"] = 1,
+								["b"] = 0.3882,
+								["g"] = 0.8118,
+								["r"] = 0.549,
+							},
+							["LowSpeed"] = {
+								["a"] = 1,
+								["b"] = 0.39,
+								["g"] = 0.32,
+								["r"] = 0.86,
+							},
+						},
+					},
+					["Windowed"] = {
+						["Styles"] = {
+							["Clean"] = {
+								["Padding"] = 0,
+								["SwapPositions"] = false,
+								["SpeedHeight"] = 14,
+								["ChargeHeight"] = 14,
+								["Width"] = 36,
+							},
+						},
+						["General"] = {
+							["ApplySpeedBarColorsToChargeBar"] = false,
+						},
+						["FontSettings"] = {
+							["Flags"] = "",
+							["Name"] = "ARIALN",
+							["Position"] = {
+								["Justify"] = "RIGHT",
+							},
 							["Hide"] = false,
 							["Size"] = 14,
 						},
-						["hideWhenGroundedAndFull"] = true,
+						["hideWhenGroundedAndFull"] = false,
 						["FrameColors"] = {
 							["ShadowColor"] = {
 								["a"] = 0.4,
@@ -373,8 +479,8 @@ ns.Data.addons["Falcon"] = {
 							},
 						},
 						["CurrentTexture"] = {
-							["Name"] = "Minimalist",
-							["Texture"] = "Interface\\AddOns\\Gladius_Updated_by_sammers\\Images\\Minimalist",
+							["Name"] = "Falcon Smooth",
+							["Texture"] = "Interface\\AddOns\\Falcon\\Media\\Statusbar\\FalconSmooth.tga",
 						},
 						["BuffSettings"] = {
 							["Anchor"] = "Right",
@@ -388,9 +494,115 @@ ns.Data.addons["Falcon"] = {
 						["CurrentStyle"] = "Clean",
 						["Version"] = 2,
 						["Position"] = {
-							["y"] = -209.6667251586914,
-							["x"] = 0.33331298828125,
-							["point"] = "CENTER",
+							["y"] = 200,
+							["x"] = 0.5,
+							["point"] = "BOTTOM",
+							["scale"] = 1,
+						},
+						["mutedSoundsBitfield"] = 0,
+						["BarBehaviourFlags"] = 0,
+						["secondWindMode"] = 1,
+						["StatusBarColors"] = {
+							["SecondWind"] = {
+								["a"] = 1,
+								["r"] = 0,
+								["g"] = 0.45,
+								["b"] = 0.65,
+							},
+							["Charge"] = {
+								["a"] = 1,
+								["r"] = 0,
+								["g"] = 0.67,
+								["b"] = 0.98,
+							},
+							["GroundSkimming"] = {
+								["a"] = 1,
+								["r"] = 0.88,
+								["g"] = 0.77,
+								["b"] = 0.25,
+							},
+							["Thrill"] = {
+								["a"] = 1,
+								["r"] = 0.549,
+								["g"] = 0.8118,
+								["b"] = 0.3882,
+							},
+							["LowSpeed"] = {
+								["a"] = 1,
+								["r"] = 0.86,
+								["g"] = 0.32,
+								["b"] = 0.39,
+							},
+						},
+					},
+					["Modern"] = {
+						["Styles"] = {
+							["Clean"] = {
+								["SwapPositions"] = false,
+								["Padding"] = 0,
+								["SpeedHeight"] = 14,
+								["ChargeHeight"] = 14,
+								["Width"] = 36,
+							},
+						},
+						["General"] = {
+							["ApplySpeedBarColorsToChargeBar"] = false,
+						},
+						["FontSettings"] = {
+							["Flags"] = "",
+							["Name"] = "ARIALN",
+							["Position"] = {
+								["Justify"] = "RIGHT",
+							},
+							["Hide"] = false,
+							["Size"] = 14,
+						},
+						["hideWhenGroundedAndFull"] = false,
+						["FrameColors"] = {
+							["ShadowColor"] = {
+								["a"] = 0.4,
+								["r"] = 0,
+								["g"] = 0,
+								["b"] = 0,
+							},
+							["InsideGlowColor"] = {
+								["a"] = 0,
+								["r"] = 1,
+								["g"] = 1,
+								["b"] = 1,
+							},
+							["BackgroundColor"] = {
+								["a"] = 1,
+								["r"] = 0.2,
+								["g"] = 0.2,
+								["b"] = 0.2,
+							},
+							["BorderColor"] = {
+								["a"] = 1,
+								["r"] = 0,
+								["g"] = 0,
+								["b"] = 0,
+							},
+						},
+						["CurrentTexture"] = {
+							["Name"] = "Falcon Smooth",
+							["Texture"] = "Interface\\AddOns\\Falcon\\Media\\Statusbar\\FalconSmooth.tga",
+						},
+						["BuffSettings"] = {
+							["Anchor"] = "Right",
+							["Visibility"] = 1,
+							["Size"] = 28,
+						},
+						["DefaultTexture"] = {
+							["Name"] = "Falcon Smooth",
+							["Texture"] = "Interface\\AddOns\\Falcon\\Media\\Statusbar\\FalconSmooth.tga",
+						},
+						["CurrentStyle"] = "Clean",
+						["Version"] = 2,
+						["Position"] = {
+							["y"] = 200,
+							["x"] = 0.5,
+							["point"] = "BOTTOM",
 							["scale"] = 1,
 						},
 						["mutedSoundsBitfield"] = 0,

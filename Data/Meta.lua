@@ -1,6 +1,6 @@
 local _, ns = ...
 ns.Data.meta = {
-	["version"] = "2026-12-11",
+	["version"] = "2026-12-18",
 	["sourceClass"] = "ROGUE",
 	["lockout"] = {
 		[1] = "Nemreaper-Tichondrius",
@@ -34,19 +34,19 @@ ns.Data.meta = {
 			["folder"] = "Auctionator",
 			["title"] = "Auctionator",
 			["url"] = "https://www.curseforge.com/projects/6124",
-			["version"] = "359",
+			["version"] = "360",
 		},
 		[6] = {
 			["folder"] = "Baganator",
 			["title"] = "Baganator",
 			["url"] = "https://www.curseforge.com/projects/914482",
-			["version"] = "872",
+			["version"] = "875",
 		},
 		[7] = {
 			["folder"] = "BattleGroundEnemiesFixed",
 			["title"] = "BattleGroundEnemiesFixed",
 			["url"] = "https://www.curseforge.com/projects/1444858",
-			["version"] = "12.1.7.2",
+			["version"] = "12.1.7.3",
 		},
 		[8] = {
 			["folder"] = "BattlegroundWinConditions",
@@ -76,339 +76,351 @@ ns.Data.meta = {
 			["folder"] = "BigWigs",
 			["title"] = "BigWigs",
 			["url"] = "https://www.curseforge.com/projects/2382",
-			["version"] = "v430.1",
+			["version"] = "v431.2",
 		},
 		[13] = {
+			["folder"] = "BlizzBuffsFacade",
+			["title"] = "Masque Skinner: Blizz Buffs",
+			["url"] = "https://www.curseforge.com/projects/27778",
+			["version"] = "12.1.0",
+		},
+		[14] = {
 			["folder"] = "BugSack",
 			["title"] = "BugSack",
 			["url"] = "https://www.curseforge.com/projects/6273",
-			["version"] = "v12.1.12",
+			["version"] = "v12.1.13",
 		},
-		[14] = {
+		[15] = {
 			["folder"] = "Capping",
 			["title"] = "Capping",
 			["url"] = "https://www.curseforge.com/projects/20143",
-			["version"] = "v12.1.27",
+			["version"] = "v12.1.30",
 		},
-		[15] = {
+		[16] = {
 			["folder"] = "Chattynator",
 			["title"] = "Chattynator",
 			["url"] = "https://www.curseforge.com/projects/1273281",
-			["version"] = "248",
+			["version"] = "250",
 		},
-		[16] = {
+		[17] = {
 			["folder"] = "CityGuide",
 			["title"] = "City Guide",
 			["url"] = "https://www.curseforge.com/projects/1361657",
 			["version"] = "1.7.7",
 		},
-		[17] = {
+		[18] = {
 			["folder"] = "CooldownManagerCentered",
 			["title"] = "Cooldown Manager Centered by Wildu",
 			["url"] = "https://www.curseforge.com/projects/1393605",
 			["version"] = "6.1.0",
 		},
-		[18] = {
+		[19] = {
 			["folder"] = "CooldownManagerProfiles",
 			["title"] = "Cooldown Manager Profiles",
 			["url"] = "https://www.curseforge.com/projects/1464144",
 			["version"] = "2.3.2",
 		},
-		[19] = {
+		[20] = {
 			["folder"] = "DialogueUI",
 			["title"] = "Dialogue UI",
 			["url"] = "https://www.curseforge.com/projects/989270",
 			["version"] = "1.0.7 c",
 		},
-		[20] = {
+		[21] = {
 			["folder"] = "EnhanceQoL",
 			["title"] = "Enhance QoL Core",
 			["url"] = "https://www.curseforge.com/projects/1076354",
-			["version"] = "13.29.0",
+			["version"] = "13.30.2",
 		},
-		[21] = {
+		[22] = {
 			["folder"] = "Falcon",
 			["title"] = "Skyriding Falcon",
 			["url"] = "https://www.curseforge.com/projects/1403108",
 			["version"] = "0.8.13",
 		},
-		[22] = {
+		[23] = {
 			["folder"] = "FrameColor",
 			["title"] = "FrameColor",
 			["url"] = "https://www.curseforge.com/projects/693720",
-			["version"] = "4.14.0",
+			["version"] = "4.15.0",
 		},
-		[23] = {
+		[24] = {
 			["folder"] = "FrameSort",
 			["title"] = "FrameSort",
 			["url"] = "https://www.curseforge.com/projects/709847",
 			["version"] = "7.21.0",
 		},
-		[24] = {
+		[25] = {
 			["folder"] = "GladiatorShuffleBlitzWinsTracker",
 			["title"] = "GladiatorShuffleBlitzWinsTracker",
 			["url"] = "https://www.curseforge.com/projects/453750",
 			["version"] = "v1.69",
 		},
-		[25] = {
+		[26] = {
 			["folder"] = "HarreksAdvancedTooltips",
 			["title"] = "Harreks Advanced Tooltips",
 			["url"] = "https://www.curseforge.com/projects/973046",
 			["version"] = "1.2.5",
 		},
-		[26] = {
+		[27] = {
 			["folder"] = "HealthBarColor",
 			["title"] = "HealthBarColor",
 			["url"] = "https://www.curseforge.com/projects/682398",
 			["version"] = "",
 		},
-		[27] = {
+		[28] = {
 			["folder"] = "KeystoneLoot",
 			["title"] = "KeystoneLoot",
 			["url"] = "https://www.curseforge.com/projects/879797",
 			["version"] = "2.19.3",
 		},
-		[28] = {
+		[29] = {
 			["folder"] = "LittleWigs",
 			["title"] = "LittleWigs",
 			["url"] = "https://www.curseforge.com/projects/4383",
-			["version"] = "v12.1.30",
+			["version"] = "v12.1.33",
 		},
-		[29] = {
+		[30] = {
 			["folder"] = "MacroToolkit",
 			["title"] = "Macro Toolkit",
 			["url"] = "https://www.curseforge.com/projects/47117",
 			["version"] = "v2.4.1",
 		},
-		[30] = {
+		[31] = {
 			["folder"] = "Masque",
 			["title"] = "Masque",
 			["url"] = "https://www.curseforge.com/projects/13592",
 			["version"] = "12.1.8",
 		},
-		[31] = {
+		[32] = {
+			["folder"] = "MasqueBlizzBars",
+			["title"] = "Masque Blizzard Bars",
+			["url"] = "https://www.curseforge.com/projects/694481",
+			["version"] = "12.1.7.1",
+		},
+		[33] = {
 			["folder"] = "Masque_RetinaReborn",
 			["title"] = "Masque: RetinaReborn",
 			["url"] = "https://www.curseforge.com/projects/415741",
 			["version"] = "1.0.8",
 		},
-		[32] = {
+		[34] = {
+			["folder"] = "Masque_Serenity",
+			["title"] = "Masque: Serenity",
+			["url"] = "https://www.curseforge.com/projects/13601",
+			["version"] = "12.1.6",
+		},
+		[35] = {
 			["folder"] = "MiniAuras",
 			["title"] = "MiniAuras",
 			["url"] = "https://www.curseforge.com/projects/1439482",
 			["version"] = "5.47.1",
 		},
-		[33] = {
+		[36] = {
 			["folder"] = "MiniCombatNotifier",
 			["title"] = "MiniCombatNotifier",
 			["url"] = "https://www.curseforge.com/projects/1421099",
 			["version"] = "1.2.10",
 		},
-		[34] = {
+		[37] = {
 			["folder"] = "MiniHider",
 			["title"] = "MiniHider",
 			["url"] = "https://www.curseforge.com/projects/1420904",
 			["version"] = "1.7.3",
 		},
-		[35] = {
+		[38] = {
 			["folder"] = "MiniHonorCapped",
 			["title"] = "MiniHonorCapped",
 			["url"] = "https://www.curseforge.com/projects/1418708",
 			["version"] = "1.1.3",
 		},
-		[36] = {
+		[39] = {
 			["folder"] = "MiniOvershields",
 			["title"] = "MiniOvershields",
 			["url"] = "https://www.curseforge.com/projects/1429179",
 			["version"] = "2.2.9",
 		},
-		[37] = {
+		[40] = {
 			["folder"] = "MiniRangeFader",
 			["title"] = "MiniRangeFader",
 			["url"] = "https://www.curseforge.com/projects/1447128",
 			["version"] = "1.3.9",
 		},
-		[38] = {
+		[41] = {
 			["folder"] = "MiniSurrender",
 			["title"] = "MiniSurrender",
 			["url"] = "https://www.curseforge.com/projects/1419004",
 			["version"] = "1.2.10",
 		},
-		[39] = {
+		[42] = {
 			["folder"] = "MiniTabTarget",
 			["title"] = "MiniTabTarget",
 			["url"] = "https://www.curseforge.com/projects/1418962",
 			["version"] = "1.5.4",
 		},
-		[40] = {
+		[43] = {
 			["folder"] = "MiniWinLoss",
 			["title"] = "MiniWinLoss",
 			["url"] = "https://www.curseforge.com/projects/1419503",
 			["version"] = "1.1.9",
 		},
-		[41] = {
+		[44] = {
 			["folder"] = "MinimapButtonButton",
 			["title"] = "MinimapButtonButton",
 			["url"] = "https://www.curseforge.com/projects/446096",
 			["version"] = "1.26",
 		},
-		[42] = {
+		[45] = {
 			["folder"] = "MovableLFGEye",
 			["title"] = "Movable LFG Eye",
 			["url"] = "https://www.curseforge.com/projects/1397310",
 			["version"] = "1.7",
 		},
-		[43] = {
+		[46] = {
 			["folder"] = "Myslot",
 			["title"] = "Myslot",
 			["url"] = "https://www.curseforge.com/projects/48863",
 			["version"] = "v6.3.3",
 		},
-		[44] = {
+		[47] = {
 			["folder"] = "NemDpsAlerts",
 			["title"] = "Nem: DPS Alerts",
 			["url"] = "https://www.curseforge.com/projects/1687081",
-			["version"] = "12.1.11",
+			["version"] = "12.1.14",
 		},
-		[45] = {
+		[48] = {
 			["folder"] = "NemHealerAlerts",
 			["title"] = "Nem: Healer Alerts",
 			["url"] = "https://www.curseforge.com/projects/1501031",
-			["version"] = "12.1.22",
+			["version"] = "12.1.25",
 		},
-		[46] = {
+		[49] = {
 			["folder"] = "NemPetAlerts",
 			["title"] = "Nem: Pet Alerts",
 			["url"] = "https://www.curseforge.com/projects/1480244",
-			["version"] = "12.1.18",
+			["version"] = "12.1.21",
 		},
-		[47] = {
+		[50] = {
 			["folder"] = "NemTankAlerts",
 			["title"] = "Nem: Tank Alerts",
 			["url"] = "https://www.curseforge.com/projects/1687083",
-			["version"] = "12.1.13",
+			["version"] = "12.1.16",
 		},
-		[48] = {
+		[51] = {
 			["folder"] = "NemUISwap",
 			["title"] = "Nem: UI Swap",
 			["url"] = "https://www.curseforge.com/wow/addons/nem-ui-swap",
-			["version"] = "12.1.20",
+			["version"] = "12.1.24",
 		},
-		[49] = {
+		[52] = {
 			["folder"] = "OPie",
 			["title"] = "OPie",
 			["url"] = "https://www.curseforge.com/projects/19406",
-			["version"] = "8.10.6",
+			["version"] = "8.10.6a",
 		},
-		[50] = {
+		[53] = {
 			["folder"] = "PVPHUB",
 			["title"] = "PVPHUB",
 			["url"] = "https://www.curseforge.com/projects/1278845",
 			["version"] = "7.1.0",
 		},
-		[51] = {
+		[54] = {
 			["folder"] = "Platynator",
 			["title"] = "Platynator",
 			["url"] = "https://www.curseforge.com/projects/1361299",
-			["version"] = "555",
+			["version"] = "556",
 		},
-		[52] = {
+		[55] = {
 			["folder"] = "Plumber",
 			["title"] = "Plumber",
 			["url"] = "https://www.curseforge.com/projects/888580",
-			["version"] = "1.9.7 g",
+			["version"] = "1.9.7 h",
 		},
-		[53] = {
+		[56] = {
 			["folder"] = "PremadeGroupsFilter",
 			["title"] = "Premade Groups Filter",
 			["url"] = "https://www.curseforge.com/projects/102896",
 			["version"] = "7.6.6",
 		},
-		[54] = {
+		[57] = {
 			["folder"] = "RCT",
 			["title"] = "Hated Crate Tracker",
 			["url"] = "https://www.curseforge.com/projects/1346323",
 			["version"] = "14.6.1",
 		},
-		[55] = {
+		[58] = {
 			["folder"] = "RaiderIO",
 			["title"] = "Raider.IO Mythic Plus, Raiding, and Recruitment",
 			["url"] = "https://www.curseforge.com/projects/279257",
-			["version"] = "12.1.5 (v202612110600)",
+			["version"] = "12.1.5 (v202612180600)",
 		},
-		[56] = {
+		[59] = {
 			["folder"] = "SharedMedia",
 			["title"] = "SharedMedia",
 			["url"] = "https://www.curseforge.com/projects/14638",
 			["version"] = "3.1.3-202",
 		},
-		[57] = {
+		[60] = {
 			["folder"] = "Simulationcraft",
 			["title"] = "Simulationcraft",
 			["url"] = "https://www.curseforge.com/projects/82745",
 			["version"] = "12.1.7-01",
 		},
-		[58] = {
+		[61] = {
 			["folder"] = "TalentLoadoutsEx",
 			["title"] = "Talent Loadout Ex",
 			["url"] = "https://www.curseforge.com/projects/730873",
-			["version"] = "3.14.17",
+			["version"] = "3.14.18",
 		},
-		[59] = {
+		[62] = {
 			["folder"] = "TalentTreeTweaks",
 			["title"] = "Talent Tree Tweaks",
 			["url"] = "https://www.curseforge.com/projects/678792",
 			["version"] = "v1.14.6",
 		},
-		[60] = {
+		[63] = {
 			["folder"] = "TeleportMenu",
 			["title"] = "Teleport Menu",
 			["url"] = "https://www.curseforge.com/projects/1087836",
 			["version"] = "v13.1",
 		},
-		[61] = {
+		[64] = {
 			["folder"] = "TrueStatValues",
 			["title"] = "True Stat Values",
 			["url"] = "https://www.curseforge.com/projects/437378",
 			["version"] = "1.5.7",
 		},
-		[62] = {
+		[65] = {
 			["folder"] = "VendorFilter",
 			["title"] = "Vendor Filter",
 			["url"] = "https://www.curseforge.com/projects/1366459",
 			["version"] = "3.4",
 		},
-		[63] = {
+		[66] = {
 			["folder"] = "WarpDeplete",
 			["title"] = "WarpDeplete",
 			["url"] = "https://www.curseforge.com/projects/460155",
 			["version"] = "5.4.5",
 		},
-		[64] = {
+		[67] = {
 			["folder"] = "WaypointUI",
 			["title"] = "Waypoint UI",
 			["url"] = "https://www.curseforge.com/projects/1275146",
-			["version"] = "1.7.6",
+			["version"] = "1.7.7",
 		},
-		[65] = {
-			["folder"] = "WeeklyKnowledge",
-			["title"] = "WeeklyKnowledge",
-			["url"] = "https://www.curseforge.com/projects/1092009",
-			["version"] = "",
-		},
-		[66] = {
+		[68] = {
 			["folder"] = "WorldQuestTracker",
 			["title"] = "World Quest Tracker",
 			["url"] = "https://www.curseforge.com/projects/100610",
 			["version"] = "v12.1.7.562-Retail",
 		},
-		[67] = {
+		[69] = {
 			["folder"] = "idTip",
 			["title"] = "idTip",
 			["url"] = "https://www.curseforge.com/projects/24541",
-			["version"] = "12.1.11",
+			["version"] = "12.1.12",
 		},
-		[68] = {
+		[70] = {
 			["folder"] = "sArena_Reloaded",
 			["title"] = "sArena Reloaded",
 			["url"] = "https://www.curseforge.com/projects/1351104",
@@ -466,21 +478,21 @@ ns.Data.meta = {
 		["SoftTargetIconInteract"] = "0",
 		["nameplateShowEnemyPets"] = "1",
 		["nameplateShowEnemyMinions"] = "1",
-		["nameplateSelectedScale"] = "1.4",
+		["nameplateSelectedScale"] = "1.2",
 		["nameplateMaxDistance"] = "60",
 		["AutoPushSpellToActionBar"] = "0",
 		["nameplateSelectedAlpha"] = "1",
-		["nameplateMinScale"] = "1",
+		["nameplateMinScale"] = "0.9",
 		["nameplateShowDebuffsOnFriendly"] = "0",
 		["nameplateMaxAlphaDistance"] = "40",
 		["enableMultiActionBars"] = "15",
-		["nameplateOccludedAlphaMult"] = "0.25",
+		["nameplateOccludedAlphaMult"] = "0.8",
 		["nameplatePlayerMaxDistance"] = "60",
 		["nameplateTargetBehindMaxDistance"] = "30",
-		["nameplateMinAlpha"] = "0.6",
-		["nameplateMaxAlpha"] = "1",
-		["nameplateMinAlphaDistance"] = "-100000",
-		["nameplateMaxScale"] = "1",
+		["nameplateMinAlpha"] = "0.90135484",
+		["nameplateMaxAlpha"] = "1.0",
+		["nameplateMinAlphaDistance"] = "-158489.31924611",
+		["nameplateMaxScale"] = "0.9",
 	},
 	["editMode"] = {
 		["NemPvE"] = "2 52 0 0 0 7 7 UIParent 0.0 2.0 -1 ##$$%/&&'%)$+$,$ 0 1 0 6 0 MainActionBar 0.0 4.0 -1 ##$$%/&&'%(#,$ 0 2 0 6 0 MultiBarBottomLeft 0.0 4.0 -1 ##$$%/&&'%(#,$ 0 3 0 1 1 UIParent 0.0 -2.0 -1 ##$$%/&&'%(#,$ 0 4 0 7 7 UIParent -461.2 2.0 -1 #$$%%/&&'%(#,$ 0 5 0 4 4 UIParent -794.0 -160.0 -1 ##$%%/&&'%(&,$ 0 6 0 1 1 UIParent -700.0 -933.5 -1 ##$$%)&%'%(&,$ 0 7 1 1 4 UIParent 0.0 -100.0 -1 ##$$%/&('%(#,$ 0 10 0 6 0 MultiBarBottomRight 0.0 4.0 -1 ##$$&&'% 0 11 0 4 4 UIParent 0.0 -458.1 -1 ##$$&&'%,# 0 12 0 8 2 MultiBarBottomRight 0.0 4.0 -1 ##$$&('% 1 -1 0 0 0 UIParent 805.6 -809.9 -1 ##$#%# 2 -1 0 0 0 UIParent 1858.5 19.2 -1 ##$#%(&( 3 0 0 0 0 UIParent 549.5 -687.3 -1 $#3& 3 1 0 0 0 UIParent 1002.9 -687.3 -1 %#3& 3 2 0 7 7 UIParent 360.0 359.5 -1 %#&#3# 3 3 0 0 0 UIParent 407.6 -1179.5 -1 '$(#)#-g.//#1$3#5#6(7-7$8(9( 3 4 0 0 0 UIParent 67.6 -1180.5 -1 ,%-#.#/#0&1#2(3#5#6(7-7$8(9( 3 5 0 2 2 UIParent -276.4 -221.5 -1 &#*$3# 3 6 0 2 2 UIParent -1798.5 -998.5 -1 -#.#/#4$5#6(7-7$8(9( 3 7 0 7 7 UIParent 260.0 -4.0 -1 3# 4 -1 0 1 1 UIParent 0.0 -942.8 -1 # 5 -1 0 3 3 UIParent 266.4 -214.4 -1 # 6 0 0 1 1 UIParent 622.0 -2.0 -1 ##$#%#&.(()( 6 1 0 2 8 BuffFrame -15.0 -4.0 -1 #$$#%$'$(&)(-$ 6 2 1 1 1 UIParent 0.0 -25.0 -1 ##$#%$&.(()(+#,-,$ 7 -1 0 0 0 UIParent 17.6 30.2 -1 # 8 -1 0 6 6 UIParent 35.0 50.0 -1 #'$U%%&# 9 -1 0 8 2 MultiBarBottomRight 0.0 4.0 -1 # 10 -1 0 1 1 UIParent -920.0 -172.8 -1 # 11 -1 0 7 7 UIParent 377.0 2.0 -1 # 12 -1 0 5 5 UIParent 0.0 83.2 -1 #7$#%# 13 -1 0 2 8 MinimapCluster 0.0 -4.0 -1 ##$$%#&( 14 -1 0 8 2 MicroMenuContainer 0.5 3.5 -1 ##$#%# 15 0 1 7 7 StatusTrackingBarManager 0.0 0.0 -1 &- 15 1 1 7 7 StatusTrackingBarManager 0.0 17.0 -1 &- 16 -1 0 0 0 UIParent 1761.2 -826.6 -1 #( 17 -1 1 1 1 UIParent 0.0 -100.0 -1 ## 18 -1 0 7 7 UIParent -976.0 382.8 -1 #- 19 -1 0 1 1 UIParent 0.0 -13.5 -1 ## 20 0 0 4 4 UIParent 0.0 -175.3 -1 ##$+%$&%'*(-($)#+$,$-# 20 1 0 1 1 UIParent 0.0 -827.1 -1 ##$+%$&('+(-($)#+$,$-# 20 2 0 1 7 UIParent 0.0 518.8 -1 ##$$%$&&'+(-($)#+$,$-# 20 3 0 4 4 UIParent 191.6 -88.1 -1 #$$$%#&&'&(-($)#*$+$,$-#.U 21 -1 0 4 4 UIParent 1.6 -91.7 -1 #$%$&#'((()#*-*$+#,&-#.#/(0#1# 22 0 0 1 1 UIParent 499.3 -192.2 -1 #$$$%#&*'%(#)U*$+$,$-#.#/U0% 22 1 0 4 4 UIParent 0.0 280.0 -1 &('()U*#+$ 22 2 0 4 4 UIParent 0.0 327.4 -1 &('()U*#+$ 22 3 0 4 4 UIParent 0.0 368.8 -1 &('()U*#+$ 23 -1 0 7 7 UIParent 898.3 2.0 -1 #%$,$-%$&#'#(/)U+$,$-$.)/U 24 -1 1 1 1 UIParent 0.0 -182.0 -1 # 26 -1 1 4 4 UIParent 0.0 0.0 -1 #(",
@@ -493,7 +505,7 @@ ns.Data.meta = {
 				["entry"] = {
 					["Default"] = {
 						["created"] = 1794776624,
-						["modified"] = 1797044184,
+						["modified"] = 1797078602,
 						["data"] = "1|pZRdbFNlGMd7WsBxIcbAtv7L1I2EmHW2khjRhPkx9WZxAoEBXmikU4lbJxjbjXN6jKRdm1mSQnswS91IHP1aS70RHFPxqxo/2VCjE3UqV4qJLiGGyYUOff7nHN293vye933ez+f/PO8bX553t7ncXqe7VZHWMddQtsvjcNW9QkwKrjpDTLPbSniJm4kNRBtxE+ETrFyH57Yi1YTkRRRHMbwovqvPIdWJ1AV8cRmRWY9D2f2TeB3DSDZAXw19DfR66NJuhO6Gfi10eBzOVU/DOAfdg+IvKLVDXwv9OuhNMjKdFdT/Bv16HGrDoQdxeA7pPqTTSM+hlJQD+mrEu8T7xAfEh8RHxMfEJ7LJlVVsnSGmiRnxXbNCsNrBIyQgZ8OUoPF+4rzAHRJcelnu75KdXcvaiZOM/gpeum3CEZWQnTHTKf26qCmJK2GLZ9+pJjc29VOioklzgkqJaodvZPCR2Za4HY5EV0qWZUp0yKmskBHL6vWWTTXZttOyxVG7f8GyyYumdXtjvw9lH4G/G/4u+B+AfweKPvh3ylUm22E0wlgP4xYYEpVyahxGBwp5ZM7D2AJjJYyHkfkDmXkYGowgKp3IfI7Meyj8zPV3ihwH3+TCY/DNwsibpYNyHqXL8AdkIPg8/LvF7nkIVRdy3+D4JuQbuPYu4m7BU4+y1YEc578e5iITA8QgocK/TWytys5+QiMigqlvBZU54jvie+IHbngHIpIZ5Y0dnHqAeJZ7FIgSMUEUWZA/ojom9nQd53cTVKdWIY4L3vpa4lz8UnD2BlSOMsjof3wffBBfFZS4bCNiLmnojFmSSfbzDdTJVKNWbY7/K6kp8IQsNPNqLrUz77Nsxa6Ect6y/p227bYqoTU6lH3sfz1uNQb1GagHoCawsBHqIFR5EcrIPMPi2x5xEcuI5RLXXwtI7oI6Bu1WqCNQU1DT0G6HegRHWqAe5LweqL1YuARtA7RNGF4HTY5VAn9y7FdWzjQie5DMIvkak+hDQRRTjtZzSF6xMtZDnKZvjaCaI/IEU11lgqvMd5X5HufeQZZekKUX7CDuFYx6od3Hzj1MtY/vlNXTJ1IpLywSM8RZ4lPiM0HubVZPP9QnxeY9gjIXlbmoPEmcIqaIVwlGkJvnzfnrlONEgjjBgXe4y1rBizxw3EuI+s6Z9dA2TygxW2mRxZkwA7euLBfQNptquOK2FNZ3Qz0kk/Y31BK35DOVFBHl4xHhh62kJkR1R9RMW1EyZdWNOmjb0D8VNzJveRY2mnZoV9eAGn5iX6jZ19wRCgVCod69gXDvvr1bl/xbBsL9gf3blhzbB3rC/Y+Htb8B",
 						["layoutInfo"] = {
 							[1] = {

@@ -59,9 +59,6 @@ ns.Data.addons["FrameColor"] = {
 					["_EJMicroButton"] = {
 						["enabled"] = false,
 					},
-					["_StoreMicroButton"] = {
-						["enabled"] = false,
-					},
 					["_CollectionsMicroButton"] = {
 						["enabled"] = false,
 					},
@@ -106,6 +103,9 @@ ns.Data.addons["FrameColor"] = {
 								["followClassColor"] = false,
 							},
 						},
+					},
+					["_StoreMicroButton"] = {
+						["enabled"] = false,
 					},
 					["_FocusFrameToT"] = {
 						["enabled"] = true,

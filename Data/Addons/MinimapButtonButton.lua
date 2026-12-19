@@ -14,8 +14,8 @@ ns.Data.addons["MinimapButtonButton"] = {
 				["position"] = {
 					[1] = "TOPRIGHT",
 					[3] = "TOPRIGHT",
-					[4] = -193.5445098876953,
-					[5] = -98.29457092285156,
+					[4] = -176.2110443115234,
+					[5] = -98.29456329345703,
 					[2] = "UIParent",
 				},
 				["direction"] = "leftdown",

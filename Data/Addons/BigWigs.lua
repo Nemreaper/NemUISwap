@@ -9,28 +9,28 @@ ns.Data.addons["BigWigs"] = {
 				["namespaces"] = {
 					["BigWigs_Plugins_Bars"] = {
 						["expWidth"] = 181,
-						["barStyleMigrated"] = true,
-						["expHeight"] = 23,
-						["expPosition"] = {
-							[3] = 260,
-							[4] = 223,
-						},
 						["normalPosition"] = {
 							[1] = "TOP",
 							[2] = "TOP",
 							[3] = 471,
 							[4] = -252,
 						},
+						["expHeight"] = 23,
+						["expPosition"] = {
+							[3] = 260,
+							[4] = 223,
+						},
+						["barStyleMigrated"] = true,
 					},
 					["BigWigs_Plugins_PrivateAuras"] = {
 						["player"] = {
 							["anchorPoint"] = "TOP",
-							["growthDirection"] = "RIGHT",
+							["size"] = 50,
 							["spacing"] = 2,
 							["anchorYOffset"] = -109,
 							["anchorRelPoint"] = "TOP",
 							["anchorXOffset"] = -54,
-							["size"] = 50,
+							["growthDirection"] = "RIGHT",
 						},
 					},
 					["BigWigs_Plugins_Auras"] = {

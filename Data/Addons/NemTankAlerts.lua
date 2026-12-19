@@ -92,14 +92,14 @@ ns.Data.addons["NemTankAlerts"] = {
 										["b"] = 0.502,
 									},
 								},
-								["sigil_of_flame_ready"] = {
+								["demon_spikes_cap"] = {
 									["enabled"] = true,
 									["soundEnabled"] = true,
-									["soundName"] = "Demon Hunter: Sigil of Flame",
+									["soundName"] = "Demon Hunter: Demon Spikes",
 									["color"] = {
-										["r"] = 1,
-										["g"] = 0.878,
-										["b"] = 0.302,
+										["r"] = 0.702,
+										["g"] = 0.42,
+										["b"] = 1,
 									},
 								},
 								["fel_devastation_ready"] = {
@@ -132,14 +132,14 @@ ns.Data.addons["NemTankAlerts"] = {
 										["b"] = 0.929,
 									},
 								},
-								["felblade_ready"] = {
+								["sigil_of_flame_ready"] = {
 									["enabled"] = true,
 									["soundEnabled"] = true,
-									["soundName"] = "Demon Hunter: Felblade",
+									["soundName"] = "Demon Hunter: Sigil of Flame",
 									["color"] = {
-										["r"] = 0.353,
-										["g"] = 0.549,
-										["b"] = 0.98,
+										["r"] = 1,
+										["g"] = 0.878,
+										["b"] = 0.302,
 									},
 								},
 								["fury_cap"] = {
@@ -152,14 +152,14 @@ ns.Data.addons["NemTankAlerts"] = {
 										["b"] = 0.79,
 									},
 								},
-								["demon_spikes_cap"] = {
+								["felblade_ready"] = {
 									["enabled"] = true,
 									["soundEnabled"] = true,
-									["soundName"] = "Demon Hunter: Demon Spikes",
+									["soundName"] = "Demon Hunter: Felblade",
 									["color"] = {
-										["r"] = 0.702,
-										["g"] = 0.42,
-										["b"] = 1,
+										["r"] = 0.353,
+										["g"] = 0.549,
+										["b"] = 0.98,
 									},
 								},
 							},

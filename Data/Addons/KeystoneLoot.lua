@@ -5,6 +5,7 @@ ns.Data.addons["KeystoneLoot"] = {
 			["model"] = "flat",
 			["data"] = {
 				["currentSeason"] = 17,
+				["version"] = 21,
 				["settings"] = {
 					["favoriteTooltip"] = true,
 					["mythicPlusNotification"] = {
@@ -24,18 +25,18 @@ ns.Data.addons["KeystoneLoot"] = {
 					},
 					["ownedCheck"] = "hero",
 					["roleCheck"] = 1,
-					["hiddenCharacters"] = {},
 					["windowWidth"] = 728,
+					["slotName"] = true,
 					["favoriteIcon"] = "BOTTOMLEFT",
 					["keystoneTooltip"] = true,
 					["hideOtherItems"] = false,
 					["ownedTooltip"] = true,
 					["highlighting"] = {
-						["versatility"] = true,
-						["comboMode"] = false,
 						["mastery"] = true,
-						["haste"] = true,
 						["crit"] = true,
+						["versatility"] = true,
+						["haste"] = true,
+						["comboMode"] = false,
 						["noStats"] = true,
 					},
 					["lootReminder"] = {
@@ -45,9 +46,8 @@ ns.Data.addons["KeystoneLoot"] = {
 						["dropAlert"] = true,
 						["dungeons"] = true,
 					},
-					["slotName"] = true,
+					["hiddenCharacters"] = {},
 				},
-				["version"] = 21,
 			},
 			["preserve"] = {
 				[1] = "favorites",

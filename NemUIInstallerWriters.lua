@@ -129,6 +129,75 @@ W.value = {
     end,
 }
 
+local function EnableMasqueClassColorForInstall()
+    local prefs = ns.GetPrefs and ns.GetPrefs() or nil
+    if type(prefs) ~= "table" then
+        local sv = Global("NemUISwapSV")
+        prefs = Sub(sv, "prefs")
+    end
+    -- Only persist the opt-in preference here; live Masque is still bound to the user's prior
+    -- profile until the post-install /reload, when MasqueClassColor:OnLogin() colors the new profile.
+    prefs.masqueClassColor = true
+    if type(ns.RefreshMasqueUI) == "function" then
+        pcall(ns.RefreshMasqueUI)
+    end
+end
+
+local function IsMasqueClassColorEnabled()
+    if type(ns.MasqueClassColor) == "table" and type(ns.MasqueClassColor.IsEnabled) == "function" then
+        return ns.MasqueClassColor:IsEnabled() == true
+    end
+    local sv = _G.NemUISwapSV
+    return type(sv) == "table" and type(sv.prefs) == "table" and sv.prefs.masqueClassColor == true
+end
+
+local MASQUE_MANAGED_COLOR_LAYERS = { "Normal", "Pushed", "Checked", "Highlight", "Flash" }
+
+local function IsMasqueGroupDisabled(groups, groupID, grp)
+    if type(grp) == "table" and grp.Disabled == true then
+        return true
+    end
+    if type(groupID) == "string" and type(groups) == "table" then
+        local pos = 1
+        while true do
+            local sep = groupID:find("_", pos, true)
+            if not sep then break end
+            if sep > 1 then
+                local parentEntry = groups[groupID:sub(1, sep - 1)]
+                if type(parentEntry) == "table" and parentEntry.Disabled == true then
+                    return true
+                end
+            end
+            pos = sep + 1
+        end
+        local rootEntry = groups["Masque"]
+        if groupID ~= "Masque" and type(rootEntry) == "table" and rootEntry.Disabled == true then
+            return true
+        end
+    end
+    return false
+end
+
+local function StripMasqueManagedColors(profiles)
+    local copy = ns.DeepCopy(profiles)
+    for _, prof in pairs(copy) do
+        if type(prof) == "table" and type(prof.Groups) == "table" then
+            for groupID, grp in pairs(prof.Groups) do
+                if type(grp) == "table" and not IsMasqueGroupDisabled(prof.Groups, groupID, grp)
+                    and type(grp.Colors) == "table" then
+                    for _, layer in ipairs(MASQUE_MANAGED_COLOR_LAYERS) do
+                        grp.Colors[layer] = nil
+                    end
+                    if next(grp.Colors) == nil then
+                        grp.Colors = nil
+                    end
+                end
+            end
+        end
+    end
+    return copy
+end
+
 W.ace = {
     account = function(var, data)
         local db = Global(var)
@@ -147,11 +216,27 @@ W.ace = {
                 end
             end
         end
-        Sub(db, "profiles")[data.profileName] = ns.DeepCopy(data.profile)
-        if data.namespaces then
-            local nss = Sub(db, "namespaces")
-            for name, prof in pairs(data.namespaces) do
-                Sub(Sub(nss, name), "profiles")[data.profileName] = ns.DeepCopy(prof)
+        if type(data.profiles) == "table" then
+            local profs = Sub(db, "profiles")
+            for pname, pdata in pairs(data.profiles) do
+                profs[pname] = ns.DeepCopy(pdata)
+            end
+            if data.namespaces then
+                local nss = Sub(db, "namespaces")
+                for name, nsProfs in pairs(data.namespaces) do
+                    local dst = Sub(Sub(nss, name), "profiles")
+                    for pname, prof in pairs(nsProfs) do
+                        dst[pname] = ns.DeepCopy(prof)
+                    end
+                end
+            end
+        else
+            Sub(db, "profiles")[data.profileName] = ns.DeepCopy(data.profile)
+            if data.namespaces then
+                local nss = Sub(db, "namespaces")
+                for name, prof in pairs(data.namespaces) do
+                    Sub(Sub(nss, name), "profiles")[data.profileName] = ns.DeepCopy(prof)
+                end
             end
         end
         if data.global then
@@ -160,25 +245,53 @@ W.ace = {
         for aceObj, oldDefaults in pairs(savedDefaults) do
             pcall(aceObj.RegisterDefaults, aceObj, oldDefaults)
         end
+        if var == "MasqueDB" then
+            EnableMasqueClassColorForInstall()
+        end
     end,
     character = function(var, data)
         local key = ns.AceKey()
         if key == nil then error("character name unreadable") end
         Sub(Global(var), "profileKeys")[key] = data.profileName
+        if var == "MasqueDB" then
+            EnableMasqueClassColorForInstall()
+        end
     end,
     expect = function(var, data, _selectedAddons, options)
         local key = ns.AceKey()
         if key == nil then
             return nil, nil, true
         end
+        if type(data.profiles) == "table" then
+            local db = _G[var]
+            local actualKey = type(db) == "table" and type(db.profileKeys) == "table" and db.profileKeys[key] or nil
+            local expectedKey = (actualKey and data.profiles[actualKey]) and actualKey or data.profileName
+            if options and options.characterOnly then
+                return {
+                    profileKeys = { [key] = expectedKey },
+                }, db
+            end
+            local expectedProfiles = data.profiles
+            if var == "MasqueDB" and IsMasqueClassColorEnabled() then
+                expectedProfiles = StripMasqueManagedColors(data.profiles)
+            end
+            return {
+                profileKeys = { [key] = expectedKey },
+                profiles = expectedProfiles,
+            }, db
+        end
         if options and options.characterOnly then
             return {
                 profileKeys = { [key] = data.profileName },
             }, _G[var]
         end
+        local expectedProfile = data.profile
+        if var == "MasqueDB" and IsMasqueClassColorEnabled() then
+            expectedProfile = StripMasqueManagedColors({ p = data.profile }).p
+        end
         return {
             profileKeys = { [key] = data.profileName },
-            profiles = { [data.profileName] = data.profile },
+            profiles = { [data.profileName] = expectedProfile },
         }, _G[var]
     end,
 }
@@ -280,6 +393,8 @@ local function TailorTargets(targets, selectedAddons, options)
             target.enabled = (not selectedAddons or selectedAddons["EnhanceQoL"] == true) and (ns.AddonState("EnhanceQoL") ~= "missing")
         elseif target.type == "miniauras" or target.label == "MiniAurasDB" or target.label == "MiniAuras" then
             target.enabled = (not selectedAddons or selectedAddons["MiniAuras"] == true) and (ns.AddonState("MiniAuras") ~= "missing")
+        elseif target.label == "Masque" or target.label == "MasqueDB" or target.sv == "MasqueDB" then
+            target.enabled = (not selectedAddons or selectedAddons["Masque"] == true) and (ns.AddonState("Masque") ~= "missing")
         elseif target.type == "editmode" or target.label == "Edit Mode Layout" then
             target.enabled = (not options or options.editMode ~= false)
         elseif target.type == "cvar" then
