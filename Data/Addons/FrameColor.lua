@@ -19,11 +19,11 @@ ns.Data.addons["FrameColor"] = {
 					["_TargetFrame"] = {
 						["enabled"] = true,
 						["colors"] = {
-							["cast_bar"] = {
-								["lockedColor"] = false,
-							},
 							["main"] = {
 								["followClassColor"] = false,
+							},
+							["cast_bar"] = {
+								["lockedColor"] = false,
 							},
 							["buff_border"] = {
 								["lockedColor"] = false,
@@ -47,8 +47,13 @@ ns.Data.addons["FrameColor"] = {
 					["_AchievementMicroButton"] = {
 						["enabled"] = false,
 					},
-					["_QuestLogMicroButton"] = {
-						["enabled"] = false,
+					["_FocusFrame"] = {
+						["enabled"] = true,
+						["colors"] = {
+							["main"] = {
+								["followClassColor"] = false,
+							},
+						},
 					},
 					["_CharacterMicroButton"] = {
 						["enabled"] = false,
@@ -115,13 +120,8 @@ ns.Data.addons["FrameColor"] = {
 							},
 						},
 					},
-					["_FocusFrame"] = {
-						["enabled"] = true,
-						["colors"] = {
-							["main"] = {
-								["followClassColor"] = false,
-							},
-						},
+					["_QuestLogMicroButton"] = {
+						["enabled"] = false,
 					},
 				},
 			},

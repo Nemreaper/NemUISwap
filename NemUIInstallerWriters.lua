@@ -120,6 +120,269 @@ W.flat = {
     expect = function(var, data) return data, _G[var] end,
 }
 
+local function ResolveTalentLoadoutsMode(options)
+    if ns.IsForeverClient and ns.IsForeverClient() then
+        return "optout"
+    end
+    local m = type(options) == "table" and options.talentLoadoutsMode or nil
+    if m == "additive" or m == "overwrite" then
+        return m
+    end
+    return "optout"
+end
+
+local function SortedPositiveIntKeys(tbl)
+    local keys = {}
+    if type(tbl) ~= "table" then return keys end
+    for k in pairs(tbl) do
+        if type(k) == "number" and k >= 1 and math.floor(k) == k then
+            keys[#keys + 1] = k
+        end
+    end
+    table.sort(keys)
+    return keys
+end
+
+local function CountTableKeys(tbl)
+    if type(tbl) ~= "table" then return 0 end
+    local n = 0
+    for _ in pairs(tbl) do
+        n = n + 1
+    end
+    return n
+end
+
+local function CloneStampedEntries(entries)
+    local out = {}
+    for _, idx in ipairs(SortedPositiveIntKeys(entries)) do
+        local copy = ns.DeepCopy(entries[idx])
+        if type(copy) == "table" then
+            copy._nemUISwap = true
+        end
+        out[#out + 1] = copy
+    end
+    return out
+end
+
+local function ProjectTalentLoadoutItem(item, isExpected)
+    if type(item) ~= "table" then return item end
+    if type(item.text) ~= "string" or item.text == "" then
+        return {
+            kind = "group",
+            name = item.name,
+            icon = item.icon,
+            isExpanded = item.isExpanded and true or false,
+            _nemUISwap = isExpected and true or (item._nemUISwap == true),
+        }
+    end
+    return {
+        kind = "loadout",
+        name = item.name,
+        icon = item.icon,
+        text = item.text,
+        pvp1 = item.pvp1 or false,
+        pvp2 = item.pvp2 or false,
+        pvp3 = item.pvp3 or false,
+        _nemUISwap = isExpected and true or (item._nemUISwap == true),
+    }
+end
+
+-- B3: For additive verification, project ONLY managed (_nemUISwap == true) entries in exact
+-- ascending sequence per class/spec, ignoring all personal unmarked entries even if they share
+-- the exact same group/loadout name, while catching duplicates, missing markers, or icon edits.
+local function ExtractManagedTalentLoadouts(sourceClasses, isExpected)
+    local out = {}
+    if type(sourceClasses) ~= "table" then return out end
+    for className, classData in pairs(sourceClasses) do
+        if type(className) == "string" and className ~= "Option" and type(classData) == "table" then
+            local clsOut = {}
+            for specIdx, specEntries in pairs(classData) do
+                if type(specIdx) == "number" and type(specEntries) == "table" then
+                    local seq = {}
+                    for _, idx in ipairs(SortedPositiveIntKeys(specEntries)) do
+                        local item = specEntries[idx]
+                        if type(item) == "table" and (isExpected or item._nemUISwap == true) then
+                            seq[#seq + 1] = ProjectTalentLoadoutItem(item, isExpected)
+                        end
+                    end
+                    seq._count = #seq
+                    clsOut[specIdx] = seq
+                end
+            end
+            out[className] = clsOut
+        end
+    end
+    return out
+end
+
+local function ProjectOverwriteTable(source, isExpected)
+    if type(source) ~= "table" then return nil end
+    local out = {
+        _topKeyCount = CountTableKeys(source),
+    }
+    if type(source.Option) == "table" then
+        out.Option = source.Option
+        out._optionKeyCount = CountTableKeys(source.Option)
+    end
+    for className, classData in pairs(source) do
+        if type(className) == "string" and className ~= "Option" and type(classData) == "table" then
+            -- G1B: Ignore spec indices outside 1..4 (e.g. unspecialized Level 1-9 classData[5]
+            -- created if Blizzard_PlayerSpells loads early) so Overwrite verify never false-diffs.
+            local validSpecCount = 0
+            local clsProj = {}
+            for specIdx, specEntries in pairs(classData) do
+                if type(specIdx) == "number" and specIdx >= 1 and specIdx <= 4
+                    and math.floor(specIdx) == specIdx and type(specEntries) == "table" then
+                    validSpecCount = validSpecCount + 1
+                    local specProj = { _entryCount = CountTableKeys(specEntries) }
+                    for _, idx in ipairs(SortedPositiveIntKeys(specEntries)) do
+                        local item = specEntries[idx]
+                        if type(item) == "table" then
+                            if type(item.text) ~= "string" or item.text == "" then
+                                specProj[idx] = {
+                                    name = item.name,
+                                    icon = item.icon,
+                                    isExpanded = item.isExpanded and true or false,
+                                    _nemUISwap = isExpected and true or (item._nemUISwap == true),
+                                }
+                            else
+                                specProj[idx] = {
+                                    name = item.name,
+                                    icon = item.icon,
+                                    text = item.text,
+                                    pvp1 = item.pvp1 or false,
+                                    pvp2 = item.pvp2 or false,
+                                    pvp3 = item.pvp3 or false,
+                                    _nemUISwap = isExpected and true or (item._nemUISwap == true),
+                                }
+                            end
+                        else
+                            specProj[idx] = item
+                        end
+                    end
+                    clsProj[specIdx] = specProj
+                end
+            end
+            clsProj._specCount = validSpecCount
+            out[className] = clsProj
+        end
+    end
+    return out
+end
+
+W.talentloadouts = {
+    account = function(var, data, _entry, _selectedAddons, options)
+        local mode = ResolveTalentLoadoutsMode(options)
+        if mode == "optout" then return end
+        data = type(data) == "table" and data or {}
+        if mode == "overwrite" then
+            local built = {}
+            if type(data.option) == "table" then
+                built.Option = ns.DeepCopy(data.option)
+            end
+            for className, classData in pairs(data.classes or {}) do
+                if type(classData) == "table" then
+                    local clsOut = {}
+                    for specIdx, nemEntries in pairs(classData) do
+                        if type(nemEntries) == "table" then
+                            clsOut[specIdx] = CloneStampedEntries(nemEntries)
+                        end
+                    end
+                    built[className] = clsOut
+                end
+            end
+            local t = Global(var)
+            ns.ReplaceContents(t, built)
+            pendingLogoutFlats[var] = ns.DeepCopy(t)
+            if logoutFrame then
+                logoutFrame:RegisterEvent("PLAYER_LOGOUT")
+            end
+            return
+        end
+        -- mode == "additive": validate existing structure atomically before mutating
+        local existingRoot = _G[var]
+        if existingRoot ~= nil and type(existingRoot) ~= "table" then
+            error(tostring(var) .. " is not a table")
+        end
+        if type(existingRoot) == "table" then
+            for className, classData in pairs(data.classes or {}) do
+                local existingClass = existingRoot[className]
+                if existingClass ~= nil and type(existingClass) ~= "table" then
+                    error(tostring(var) .. "." .. tostring(className) .. " is not a table")
+                end
+                if type(existingClass) == "table" and type(classData) == "table" then
+                    for specIdx in pairs(classData) do
+                        local existingSpec = existingClass[specIdx]
+                        if existingSpec ~= nil and type(existingSpec) ~= "table" then
+                            error(tostring(var) .. "." .. tostring(className) .. "[" .. tostring(specIdx) .. "] is not a table")
+                        end
+                    end
+                end
+            end
+        end
+        local t = Global(var)
+        if type(data.option) == "table" then
+            t.Option = ns.DeepCopy(data.option)
+        end
+        for className, classData in pairs(data.classes or {}) do
+            if t[className] == nil then
+                t[className] = {}
+            end
+            if type(classData) == "table" then
+                for specIdx, nemEntries in pairs(classData) do
+                    local existing = t[className][specIdx]
+                    local merged = {}
+                    if type(existing) == "table" then
+                        for _, idx in ipairs(SortedPositiveIntKeys(existing)) do
+                            local item = existing[idx]
+                            if type(item) == "table" and item._nemUISwap ~= true then
+                                merged[#merged + 1] = ns.DeepCopy(item)
+                            end
+                        end
+                    end
+                    if type(nemEntries) == "table" then
+                        for _, copy in ipairs(CloneStampedEntries(nemEntries)) do
+                            merged[#merged + 1] = copy
+                        end
+                    end
+                    t[className][specIdx] = merged
+                end
+            end
+        end
+        pendingLogoutFlats[var] = ns.DeepCopy(t)
+        if logoutFrame then
+            logoutFrame:RegisterEvent("PLAYER_LOGOUT")
+        end
+    end,
+    expect = function(var, data, _selectedAddons, options)
+        local mode = ResolveTalentLoadoutsMode(options)
+        if mode == "optout" then
+            return {}, {}
+        end
+        data = type(data) == "table" and data or {}
+        if mode == "overwrite" then
+            local expectedRaw = {}
+            if type(data.option) == "table" then
+                expectedRaw.Option = data.option
+            end
+            for className, classData in pairs(data.classes or {}) do
+                expectedRaw[className] = classData
+            end
+            return ProjectOverwriteTable(expectedRaw, true), ProjectOverwriteTable(_G[var], false)
+        end
+        local expectedClasses = ExtractManagedTalentLoadouts(data.classes, true)
+        local actualTbl = _G[var]
+        local actualClasses = ExtractManagedTalentLoadouts(actualTbl, false)
+        return {
+            option = data.option,
+            classes = expectedClasses,
+        }, {
+            option = type(actualTbl) == "table" and actualTbl.Option or nil,
+            classes = actualClasses,
+        }
+    end,
+}
+
 W.value = {
     character = function(var, data) _G[var] = data end,
     expect = function(var, data)
@@ -336,31 +599,145 @@ W.eqol = {
 }
 
 local MYSLOT_PREFIX = "Nem: "
+local MYSLOT_MAX_PROFILES_COUNT = 100
+
+local function DecodeMyslotBlob(blob)
+    if type(blob) ~= "string" or blob == "" then return nil end
+    if not _G.LibStub then return nil end
+    local okLib, LD = pcall(_G.LibStub, "LibDeflate", true)
+    if not okLib or type(LD) ~= "table" then return nil end
+    local compressed = LD:DecodeForPrint(blob)
+    if type(compressed) ~= "string" then return nil end
+    local raw = LD:DecompressDeflate(compressed)
+    if type(raw) ~= "string" then return nil end
+    local out = {}
+    local pos, total = 1, #raw
+    while pos <= total do
+        local nl = raw:find("\n", pos, true)
+        if not nl then return nil end
+        local header = raw:sub(pos, nl - 1)
+        local nlenStr, vlenStr = header:match("^(%d+) (%d+)$")
+        local nlen, vlen = tonumber(nlenStr), tonumber(vlenStr)
+        if not nlen or not vlen then return nil end
+        pos = nl + 1
+        local name = raw:sub(pos, pos + nlen - 1)
+        pos = pos + nlen
+        local value = raw:sub(pos, pos + vlen - 1)
+        pos = pos + vlen
+        out[#out + 1] = { name = name, value = value }
+    end
+    return out
+end
+
+local function ResolveMyslotClassEntries(data)
+    if type(data) ~= "table" then return {}, nil end
+    local playerClass = ns.PlayerClass and ns.PlayerClass() or nil
+    if type(data.classes) == "table" then
+        if type(playerClass) ~= "string" or playerClass == "" then return {}, nil end
+        local clsEntry = data.classes[playerClass]
+        if type(clsEntry) ~= "table" then return {}, playerClass end
+        if type(clsEntry.blob) == "string" then
+            local decoded = DecodeMyslotBlob(clsEntry.blob)
+            if type(decoded) ~= "table" then
+                error("Myslot class blob decode failed for " .. tostring(playerClass))
+            end
+            return decoded, playerClass
+        end
+        if type(clsEntry.exports) == "table" then
+            return clsEntry.exports, playerClass
+        end
+        return {}, playerClass
+    end
+    return type(data.exports) == "table" and data.exports or {}, playerClass
+end
+
+ns.DecodeMyslotBlob = DecodeMyslotBlob
+ns.ResolveMyslotClassEntries = ResolveMyslotClassEntries
 
 W.myslot = {
     account = function(var, data)
-        local exports = Sub(Global(var), "exports")
-        local have = {}
-        for _, e in pairs(exports) do
-            if type(e) == "table" and e.name then have[e.name] = true end
-        end
-        for _, e in ipairs(data.exports) do
-            local name = MYSLOT_PREFIX .. e.name
-            if not have[name] then
-                exports[#exports + 1] = { name = name, value = e.value }
+        if ns.IsForeverClient and ns.IsForeverClient() then return end
+        local entries, playerClass = ResolveMyslotClassEntries(data)
+        if #entries == 0 then return end
+        local root = Global(var)
+        local exports = Sub(root, "exports")
+        local existingIdx = {}
+        local count = 0
+        for idx, e in pairs(exports) do
+            if type(idx) == "number" and idx > count then count = idx end
+            if type(e) == "table" and type(e.name) == "string" then
+                existingIdx[e.name] = idx
             end
+        end
+        local skippedCap = 0
+        for _, e in ipairs(entries) do
+            local name = MYSLOT_PREFIX .. e.name
+            local record = {
+                name = name,
+                value = e.value,
+                class = playerClass,
+                _nemUISwap = true,
+            }
+            local prev = existingIdx[name]
+            if prev ~= nil then
+                exports[prev] = record
+            elseif count < MYSLOT_MAX_PROFILES_COUNT then
+                count = count + 1
+                exports[count] = record
+                existingIdx[name] = count
+            else
+                skippedCap = skippedCap + 1
+            end
+        end
+        if skippedCap > 0 then
+            local msg = string.format(
+                (ns.L and ns.L["Myslot limit (%d) reached; skipped %d preset(s). Delete old Myslot profiles to fit more."]
+                    or "Myslot limit (%d) reached; skipped %d preset(s). Delete old Myslot profiles to fit more."),
+                MYSLOT_MAX_PROFILES_COUNT, skippedCap)
+            if ns.Log then ns.Log("install", "%s", msg) end
+            if ns.Print then ns.Print("%s", msg) end
+        end
+        local settings = Global("MyslotSettings")
+        if settings.loadoutFilterClass == nil then
+            settings.loadoutFilterClass = true
+        end
+        pendingLogoutFlats[var] = ns.DeepCopy(root)
+        if logoutFrame then
+            logoutFrame:RegisterEvent("PLAYER_LOGOUT")
         end
     end,
     expect = function(var, data)
-        local found = {}
+        if ns.IsForeverClient and ns.IsForeverClient() then return {}, {} end
+        local entries, playerClass = ResolveMyslotClassEntries(data)
+        if #entries == 0 then return {}, {} end
         local db = _G[var]
-        for _, e in pairs(type(db) == "table" and type(db.exports) == "table" and db.exports or {}) do
-            if type(e) == "table" and e.name then found[e.name] = true end
+        local rawExports = type(db) == "table" and type(db.exports) == "table" and db.exports or {}
+        local byName = {}
+        local totalCount = 0
+        for _, e in pairs(rawExports) do
+            totalCount = totalCount + 1
+            if type(e) == "table" and type(e.name) == "string" then
+                byName[e.name] = e
+            end
         end
         local expected, actual = {}, {}
-        for i, e in ipairs(data.exports) do
-            expected[i] = true
-            actual[i] = found[MYSLOT_PREFIX .. e.name] or false
+        for i, e in ipairs(entries) do
+            local fullName = MYSLOT_PREFIX .. e.name
+            local got = byName[fullName]
+            if got ~= nil or totalCount < MYSLOT_MAX_PROFILES_COUNT then
+                expected[i] = {
+                    name = fullName,
+                    value = e.value,
+                    class = playerClass,
+                    _nemUISwap = true,
+                }
+                actual[i] = got and {
+                    name = got.name,
+                    value = got.value,
+                    class = got.class,
+                    _nemUISwap = got._nemUISwap == true,
+                } or false
+            end
         end
         return expected, actual
     end,

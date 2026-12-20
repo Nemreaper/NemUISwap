@@ -1,6 +1,7 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
 	<Script file="Meta.lua"/>
 	<Script file="Addons\WilduTools.lua"/>
+	<Script file="Addons\APR.lua"/>
 	<Script file="Addons\Auctionator.lua"/>
 	<Script file="Addons\Baganator.lua"/>
 	<Script file="Addons\BattleGroundEnemiesFixed.lua"/>

@@ -61,6 +61,14 @@ local HARD_LOCKED_ADDONS = {
     [ADDON_NAME] = true,
 }
 
+-- Runtime-mandatory companion dependencies that are declared as OptionalDeps in their parent's
+-- TOC (e.g. Baganator errors fatally on login if Syndicator is disabled, even though Baganator.toc
+-- lists Syndicator under OptionalDeps so it can render its error popup).
+local COMPANION_REQUIRED_DEPS = {
+    Baganator = { "Syndicator" },
+}
+NemAddonManager.COMPANION_REQUIRED_DEPS = COMPANION_REQUIRED_DEPS
+
 -- SAM never categorized the EnhanceQoL sub-modules, so 15 of them land uncategorized on
 -- import. David's standing rule is that they all belong in "User Interface".
 local EQOL_PREFIX = "EnhanceQoL"
@@ -868,6 +876,39 @@ end
 -- 6. Dependency Resolution & Effective Set
 -------------------------------------------------------------------------------
 
+function NemAddonManager:GetCompanionRequiredDeps(addonName)
+    local list = COMPANION_REQUIRED_DEPS[addonName]
+    if type(list) ~= "table" then return {} end
+    local copy = {}
+    for i = 1, #list do copy[i] = list[i] end
+    return copy
+end
+
+--- Returns the transitive closure of required + companion dependencies for a single addon.
+function NemAddonManager:GetTransitiveDependencies(addonName)
+    local out, seen, queue = {}, { [addonName] = true }, { addonName }
+    local head = 1
+    while head <= #queue do
+        local current = queue[head]
+        head = head + 1
+        for _, depName in ipairs(self:GetAddOnDependencies(current)) do
+            if depName and depName ~= "" and not seen[depName] then
+                seen[depName] = true
+                tinsert(out, depName)
+                tinsert(queue, depName)
+            end
+        end
+        for _, compName in ipairs(self:GetCompanionRequiredDeps(current)) do
+            if compName and compName ~= "" and not seen[compName] then
+                seen[compName] = true
+                tinsert(out, compName)
+                tinsert(queue, compName)
+            end
+        end
+    end
+    return out
+end
+
 --- Resolves the full closure of addons a profile needs: its own list, every lock, and
 --- the required dependencies of both.
 --- Returns effective, report — where report.missingRequired lists required dependencies
@@ -917,6 +958,11 @@ function NemAddonManager:ResolveEffectiveAddons(profileName)
             for _, depName in ipairs(self:GetAddOnDependencies(current)) do
                 if depName and depName ~= "" and not seen[depName] then
                     push(depName, false)
+                end
+            end
+            for _, compName in ipairs(self:GetCompanionRequiredDeps(current)) do
+                if compName and compName ~= "" and not seen[compName] then
+                    push(compName, false)
                 end
             end
             for _, optName in ipairs(self:GetAddOnOptionalDependencies(current)) do

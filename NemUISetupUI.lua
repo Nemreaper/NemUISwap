@@ -646,6 +646,215 @@ local function IsPlayerRogue()
     return false
 end
 
+local function IsForeverClient()
+    if ns.IsForeverClient then return ns.IsForeverClient() end
+    if _G.WOW_PROJECT_ID ~= nil and _G.WOW_PROJECT_CAMELOT ~= nil
+        and _G.WOW_PROJECT_ID == _G.WOW_PROJECT_CAMELOT then
+        return true
+    end
+    local meta = ns.Data and ns.Data.meta
+    return type(meta) == "table" and meta.channel == "forever"
+end
+
+local TLX_CURSEFORGE_URL = "https://www.curseforge.com/projects/730873"
+
+local function GetTalentLoadoutsMeta()
+    local meta = ns.Data and ns.Data.meta and ns.Data.meta.talentLoadouts
+    if type(meta) == "table" then
+        return tostring(meta.patch or "12.1.7"), tonumber(meta.count) or 262, tonumber(meta.specs) or 40
+    end
+    return "12.1.7", 262, 40
+end
+
+local function GetMyslotClassPresetCount()
+    local classToken = ns.PlayerClass and ns.PlayerClass() or nil
+    local myslotData = ns.Data and ns.Data.addons and ns.Data.addons.Myslot
+        and ns.Data.addons.Myslot.account and ns.Data.addons.Myslot.account.MyslotExports
+        and ns.Data.addons.Myslot.account.MyslotExports.data
+    if type(myslotData) == "table" and type(myslotData.classes) == "table" and classToken then
+        local entry = myslotData.classes[classToken]
+        if type(entry) == "table" and type(entry.count) == "number" then
+            return entry.count
+        end
+    end
+    return (classToken == "DRUID") and 8 or 6
+end
+
+local function MakeSegmentedControl(parent, opts)
+    local PAL = GetPalette()
+    opts = opts or {}
+    local items = opts.items or {}
+    local count = #items
+    local h = opts.height or 26
+    local totalW = opts.width or math_max(264, count * 88)
+
+    local frame = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+    frame:SetSize(totalW, h)
+    ApplyBackdrop(frame, { 0, 0, 0, 0 }, PAL.BORDER_INPUT[1],
+        PAL.BORDER_INPUT[2], PAL.BORDER_INPUT[3], PAL.BORDER_INPUT[4])
+    ApplyRecessedWell(frame)
+
+    local segBtns = {}
+    local innerW = math_max(count, totalW - 2)
+    local enabled = true
+
+    local function Paint()
+        local t = ComputeTiers()
+        local cur = opts.get and opts.get() or nil
+        if frame.SetAlpha then frame:SetAlpha(enabled and 1.0 or 0.45) end
+        for _, entry in ipairs(segBtns) do
+            local active = (entry.value == cur)
+            if active then
+                if entry.tone == "amber" then
+                    entry.bg:SetColorTexture(0.24, 0.17, 0.04, 1.00)
+                    entry.glow:Show()
+                    if entry.glow.SetVertexColor then
+                        entry.glow:SetVertexColor(0.96, 0.65, 0.14, 0.24)
+                    end
+                    entry.indicator:SetColorTexture(0.96, 0.65, 0.14, 1.0)
+                    entry.indicator:Show()
+                    entry.label:SetTextColor(1.0, 0.82, 0.32, 1.0)
+                elseif entry.tone == "muted" then
+                    entry.bg:SetColorTexture(PAL.BG_RAISED[1], PAL.BG_RAISED[2], PAL.BG_RAISED[3], 1.00)
+                    entry.glow:Hide()
+                    entry.indicator:SetColorTexture(0.58, 0.64, 0.72, 0.65)
+                    entry.indicator:Show()
+                    entry.label:SetTextColor(0.85, 0.89, 0.94, 1.0)
+                else
+                    entry.bg:SetColorTexture(PAL.BG_RAISED[1], PAL.BG_RAISED[2], PAL.BG_RAISED[3], 1.00)
+                    entry.glow:Show()
+                    if entry.glow.SetVertexColor then
+                        entry.glow:SetVertexColor(t.lr, t.lg, t.lb, Clamp(0.20 * t.k, 0.12, 0.30))
+                    end
+                    entry.indicator:SetColorTexture(t.lr, t.lg, t.lb, 1)
+                    entry.indicator:Show()
+                    entry.label:SetTextColor(1, 1, 1, 1)
+                end
+            else
+                entry.bg:SetColorTexture(0, 0, 0, 0)
+                entry.glow:Hide()
+                entry.indicator:Hide()
+                entry.label:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+            end
+        end
+    end
+
+    for i, item in ipairs(items) do
+        local btn = CreateFrame("Button", nil, frame)
+
+        local bg = btn:CreateTexture(nil, "BACKGROUND")
+        bg:SetAllPoints(true)
+        local glow = btn:CreateTexture(nil, "ARTWORK", nil, 0)
+        glow:SetHeight(math_max(10, math_floor((h - 2) * 0.60)))
+        glow:SetPoint("BOTTOMLEFT", btn, "BOTTOMLEFT", 0, 0)
+        glow:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 0, 0)
+        if glow.SetTexture then glow:SetTexture(GLOW_TEX) end
+        SetAdditiveSafe(glow)
+        DisablePixelSnap(glow)
+        glow:Hide()
+
+        local hl = btn:CreateTexture(nil, "HIGHLIGHT")
+        hl:SetAllPoints(true)
+        hl:SetColorTexture(1, 1, 1, 0.05)
+
+        local indicator = btn:CreateTexture(nil, "ARTWORK", nil, 2)
+        indicator:SetHeight(2)
+        indicator:SetPoint("BOTTOMLEFT", btn, "BOTTOMLEFT", 0, 0)
+        indicator:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 0, 0)
+        indicator:Hide()
+
+        local fs = btn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        fs:SetPoint("CENTER", 0, 1)
+        Reface(fs, 11, "")
+        fs:SetText(item.text or "")
+
+        if i > 1 then
+            local sep = btn:CreateTexture(nil, "ARTWORK", nil, 1)
+            sep:SetWidth(1)
+            sep:SetPoint("TOPLEFT", btn, "TOPLEFT", 0, 0)
+            sep:SetPoint("BOTTOMLEFT", btn, "BOTTOMLEFT", 0, 0)
+            sep:SetColorTexture(1, 1, 1, 0.08)
+        end
+
+        local val = item.value
+        btn:SetScript("OnClick", function()
+            if not enabled then return end
+            if opts.set then opts.set(val) end
+            Paint()
+        end)
+
+        segBtns[i] = {
+            button = btn,
+            bg = bg,
+            glow = glow,
+            indicator = indicator,
+            label = fs,
+            value = val,
+            text = item.text or "",
+            tone = item.tone or "class",
+        }
+    end
+
+    if count > 0 then
+        local segWidths = {}
+        if opts.equalWidths then
+            local baseW = math_floor(innerW / count)
+            for i = 1, count do
+                segWidths[i] = (i == count) and (innerW - baseW * (count - 1)) or baseW
+            end
+        else
+            local weights = {}
+            local totalWeight = 0
+            for i = 1, count do
+                local fs = segBtns[i].label
+                local tw = (fs.GetUnboundedStringWidth and fs:GetUnboundedStringWidth())
+                    or (fs.GetStringWidth and fs:GetStringWidth()) or 0
+                if not tw or tw <= 0 then tw = #segBtns[i].text * 6.5 end
+                local w = tw + 24
+                weights[i] = w
+                totalWeight = totalWeight + w
+            end
+            local used = 0
+            for i = 1, count do
+                if i == count then
+                    segWidths[i] = math_max(20, innerW - used)
+                else
+                    local bw = math_max(20, math_floor(innerW * (weights[i] / totalWeight) + 0.5))
+                    segWidths[i] = bw
+                    used = used + bw
+                end
+            end
+        end
+
+        local x = 1
+        for i = 1, count do
+            local btn = segBtns[i].button
+            local bw = segWidths[i]
+            btn:SetSize(bw, h - 2)
+            btn:SetPoint("LEFT", frame, "LEFT", x, 0)
+            x = x + bw
+        end
+    end
+
+    frame.SetEnabled = function(_, v)
+        enabled = v and true or false
+        for _, entry in ipairs(segBtns) do
+            if entry.button and entry.button.SetEnabled then
+                entry.button:SetEnabled(enabled)
+            end
+        end
+        Paint()
+    end
+    frame.IsEnabled = function() return enabled end
+    frame.buttons = segBtns
+    frame.Refresh = Paint
+    frame.Repaint = Paint
+    Paint()
+    UI.segmentedControls = UI.segmentedControls or {}
+    tinsert(UI.segmentedControls, frame)
+    return frame
+end
+
 local function ReadCheck(cb, default)
     if cb and cb.GetChecked then
         return cb:GetChecked() and true or false
@@ -654,10 +863,10 @@ local function ReadCheck(cb, default)
 end
 
 -------------------------------------------------------------------------------
--- Master Addon Catalog (69 addons)
+-- Master Addon Catalog (70 addons)
 -------------------------------------------------------------------------------
 UI.ALL_ADDONS = {
-    -- Core UI & Nem: Alerts (Tab 2 & Tab 3 shared - 23 addons)
+    -- Core UI & Nem: Alerts (Tab 2 & Tab 3 shared - 24 addons)
     { folder = "EnhanceQoL", title = "Enhance QoL Core", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1076354" },
     { folder = "Chattynator", title = "Chattynator", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1273281" },
     { folder = "MiniAuras", title = "MiniAuras", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1439482" },
@@ -676,6 +885,7 @@ UI.ALL_ADDONS = {
     { folder = "MiniOvershields", title = "MiniOvershields", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/1429179" },
     { folder = "OPie", title = "OPie", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/19406" },
     { folder = "Baganator", title = "Baganator", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/914482" },
+    { folder = "Syndicator", title = "Syndicator", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/988370" },
     { folder = "Myslot", title = "Myslot", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/48863" },
     { folder = "MacroToolkit", title = "Macro Toolkit", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/47117" },
     { folder = "TalentLoadoutsEx", title = "Talent Loadout Ex", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/730873" },
@@ -712,7 +922,7 @@ UI.ALL_ADDONS = {
     { folder = "Falcon", title = "Skyriding Falcon", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/1403108" },
     { folder = "CityGuide", title = "City Guide", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/1361657" },
     { folder = "TeleportMenu", title = "Teleport Menu", tab = "bonus", section = "bonus_world", hasProfile = false, url = "https://www.curseforge.com/projects/1087836" },
-    { folder = "APR", title = "Azeroth Pilot Reloaded", tab = "bonus", section = "bonus_world", hasProfile = false, url = "https://www.curseforge.com/projects/618667" },
+    { folder = "APR", title = "Azeroth Pilot Reloaded", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/618667" },
 
     -- Bonus: Interface & Tooltips (Tab 4 - 10 addons)
     { folder = "BetterCharacterPanel", title = "BetterCharacterPanel", tab = "bonus", section = "bonus_interface", hasProfile = false, url = "https://www.curseforge.com/projects/419433" },
@@ -754,7 +964,7 @@ UI.PROFILE_TIERS = {
     CooldownManagerCentered = "core", BattleGroundEnemiesFixed = "core", Masque = "core",
     MiniHider = "core", BigWigs = "core", FrameColor = "core", Capping = "core",
     WarpDeplete = "core", FrameSort = "core", BattlegroundWinConditions = "core", RaiderIO = "core",
-    KeystoneLoot = "core",
+    KeystoneLoot = "core", APR = "core",
 
     CooldownManagerProfiles = "optional", Falcon = "optional", Plumber = "optional",
     DialogueUI = "optional", Baganator = "optional", ["!WilduTools"] = "optional",
@@ -789,6 +999,8 @@ end
 -- State Management
 -------------------------------------------------------------------------------
 UI.selectedAddons = {}
+UI.talentLoadoutsMode = "optout"
+UI.explicitTlxOptOut = false
 UI.targetMode = "pve"
 UI.step = 1
 UI.rowPool = {}
@@ -929,14 +1141,46 @@ function UI:EnsureSelected()
     local sv = _G.NemUISwapSV and _G.NemUISwapSV.installer
     local saved = sv and sv.selected and sv.selected[key] or nil
     local installedAccount = IsAccountInstalled()
+    local isForever = IsForeverClient()
+    local updatedSet = {}
+    if ns.GetUpdatedProfiles then
+        local upd = ns.GetUpdatedProfiles()
+        if type(upd) == "table" then
+            for i = 1, #upd do
+                updatedSet[upd[i]] = true
+            end
+        end
+    end
 
     for _, addon in ipairs(self.ALL_ADDONS) do
         if addon.hasProfile and not Offered(addon) then
             self.selectedAddons[addon.folder] = false
         elseif Offered(addon) then
             local isInstalled = ns.AddonState and (ns.AddonState(addon.folder) ~= "missing")
-            if not isInstalled then
+            if addon.folder == "TalentLoadoutsEx" and not isForever then
+                if not isInstalled then
+                    self.talentLoadoutsMode = "optout"
+                    self.selectedAddons[addon.folder] = false
+                elseif updatedSet[addon.folder] or (ns.HasTalentLoadoutsUpdate and ns.HasTalentLoadoutsUpdate()) then
+                    local savedMode = sv and sv.installed and sv.installed.talentLoadoutsMode
+                    if savedMode ~= "additive" and savedMode ~= "overwrite" then
+                        savedMode = "additive"
+                    end
+                    self.talentLoadoutsMode = savedMode
+                    self.selectedAddons[addon.folder] = true
+                elseif installedAccount then
+                    self.talentLoadoutsMode = "optout"
+                    self.selectedAddons[addon.folder] = false
+                else
+                    self.talentLoadoutsMode = "additive"
+                    self.selectedAddons[addon.folder] = true
+                end
+            elseif not isInstalled then
                 self.selectedAddons[addon.folder] = false
+            elseif updatedSet[addon.folder] then
+                -- Updated previously-applied profile overrides stale saved[folder] so manual /nemsetup
+                -- pre-ticks changed profiles automatically.
+                self.selectedAddons[addon.folder] = true
             elseif saved and saved[addon.folder] ~= nil then
                 self.selectedAddons[addon.folder] = saved[addon.folder] and true or false
             elseif installedAccount and HasProfileUpdate(addon.folder) and Tier(addon) ~= "personal"
@@ -951,6 +1195,40 @@ function UI:EnsureSelected()
                 self.selectedAddons[addon.folder] = (Tier(addon) == "core")
             end
         end
+    end
+
+    if isForever then
+        self.talentLoadoutsMode = "optout"
+        if self.selectedAddons["TalentLoadoutsEx"] ~= nil then
+            self.selectedAddons["TalentLoadoutsEx"] = false
+        end
+    end
+end
+
+function UI:SetTalentLoadoutsMode(mode)
+    if type(self) == "string" then mode = self self = UI end
+    self = self or UI
+    local isInstalled = (not IsForeverClient()) and ns.AddonState and (ns.AddonState("TalentLoadoutsEx") ~= "missing")
+    if not isInstalled or (mode ~= "additive" and mode ~= "overwrite") then
+        mode = "optout"
+        if isInstalled then
+            self.explicitTlxOptOut = true
+        end
+    else
+        self.explicitTlxOptOut = false
+    end
+    self.talentLoadoutsMode = mode
+    self.selectedAddons = self.selectedAddons or {}
+    self.selectedAddons["TalentLoadoutsEx"] = (mode ~= "optout")
+    if ns.GetPrefs then
+        local prefs = ns.GetPrefs()
+        if type(prefs) == "table" then
+            prefs.talentLoadoutsMode = mode
+        end
+    end
+    self:SaveSelections()
+    if self.frame then
+        self:Refresh()
     end
 end
 
@@ -979,6 +1257,9 @@ function UI:SelectAllInstalled()
             self.selectedAddons[addon.folder] = (isInstalled and Tier(addon) ~= "personal") and true or false
         end
     end
+    local tlxInstalled = (not IsForeverClient()) and ns.AddonState and (ns.AddonState("TalentLoadoutsEx") ~= "missing")
+    self.talentLoadoutsMode = tlxInstalled and "additive" or "optout"
+    self.selectedAddons["TalentLoadoutsEx"] = tlxInstalled and true or false
     self:SaveSelections()
     self:Refresh()
 end
@@ -991,8 +1272,7 @@ function UI:SelectNone()
             self.selectedAddons[addon.folder] = false
         end
     end
-    self:SaveSelections()
-    self:Refresh()
+    self:SetTalentLoadoutsMode("optout")
 end
 
 -- M7: Count and select strictly installed addons that have a newer shipped profile update.
@@ -1016,7 +1296,26 @@ function UI:SelectUpdatesOnly()
     for _, addon in ipairs(self.ALL_ADDONS or {}) do
         if Offered(addon) then
             local isInstalled = ns.AddonState and (ns.AddonState(addon.folder) ~= "missing")
-            self.selectedAddons[addon.folder] = (isInstalled and ns.HasProfileUpdate(addon.folder)) and true or false
+            if addon.folder == "TalentLoadoutsEx" then
+                if not IsForeverClient() and isInstalled and ns.HasTalentLoadoutsUpdate and ns.HasTalentLoadoutsUpdate() then
+                    if self.talentLoadoutsMode ~= "additive" and self.talentLoadoutsMode ~= "overwrite" then
+                        local sv = _G.NemUISwapSV and _G.NemUISwapSV.installer
+                        local savedMode = sv and sv.installed and sv.installed.talentLoadoutsMode
+                        if savedMode ~= "additive" and savedMode ~= "overwrite" then
+                            savedMode = "additive"
+                        end
+                        self.talentLoadoutsMode = savedMode
+                    end
+                    self.selectedAddons[addon.folder] = true
+                    self.explicitTlxOptOut = false
+                else
+                    self.talentLoadoutsMode = "optout"
+                    self.selectedAddons[addon.folder] = false
+                    self.explicitTlxOptOut = false
+                end
+            else
+                self.selectedAddons[addon.folder] = (isInstalled and ns.HasProfileUpdate(addon.folder)) and true or false
+            end
         end
     end
     self:SaveSelections()
@@ -1264,13 +1563,37 @@ function UI:DoInstall()
     self.localStatus = nil
     self.dismissedStatusSig = nil
     ClearSharedSetupStatus()
+    local tlxMode = IsForeverClient() and "optout" or (self.talentLoadoutsMode or "optout")
+    if tlxMode ~= "additive" and tlxMode ~= "overwrite" then
+        tlxMode = "optout"
+    end
+    if self.selectedAddons then
+        self.selectedAddons["TalentLoadoutsEx"] = (tlxMode ~= "optout")
+    end
+    local isProfileUpdate = (self.isProfileUpdateFlow == true)
+    local defaultSys = not isProfileUpdate
+    local cvarsOn = ReadCheck(self.optCVars, defaultSys)
+    local graphicsCVarsOn = ReadCheck(self.optGraphicsCVars, false)
+    local soundCVarsOn = ReadCheck(self.optSoundCVars, false)
+    local editModeOn = ReadCheck(self.optEditMode, defaultSys)
+    local rogueOn = IsPlayerRogue() and ReadCheck(self.optRogue, false) or false
+    local profileUpdateOnly = isProfileUpdate
+        and (not cvarsOn) and (not graphicsCVarsOn) and (not soundCVarsOn)
+        and (not editModeOn) and (not rogueOn)
+    local explicitOptOut = (tlxMode == "optout") and (self.explicitTlxOptOut == true)
     local options = {
-        cvars = ReadCheck(self.optCVars, true),
-        editMode = ReadCheck(self.optEditMode, true),
-        rogue = IsPlayerRogue() and ReadCheck(self.optRogue, true) or false,
+        cvars = cvarsOn,
+        graphicsCVars = graphicsCVarsOn,
+        soundCVars = soundCVarsOn,
+        editMode = editModeOn,
+        rogue = rogueOn,
+        talentLoadoutsMode = (tlxMode ~= "optout" or explicitOptOut) and tlxMode or nil,
+        explicitTalentLoadoutsOptOut = explicitOptOut and true or false,
+        profileUpdateOnly = profileUpdateOnly or nil,
     }
+    local targetMode = isProfileUpdate and "reload" or self.targetMode
     if ns.Install then
-        local called, ok, reason = pcall(ns.Install, self.selectedAddons, options, self.targetMode)
+        local called, ok, reason = pcall(ns.Install, self.selectedAddons, options, targetMode)
         if not called then
             local err = tostring(ok)
             if ns.Log then ns.Log("install", "install errored: %s", err) end
@@ -1298,6 +1621,8 @@ function UI:DoApply()
     ClearSharedSetupStatus()
     local options = {
         cvars = ReadCheck(self.optCVars, true),
+        graphicsCVars = ReadCheck(self.optGraphicsCVars, false),
+        soundCVars = ReadCheck(self.optSoundCVars, false),
         editMode = ReadCheck(self.optEditMode, true),
         rogue = IsPlayerRogue() and ReadCheck(self.optRogue, true) or false,
     }
@@ -1849,6 +2174,22 @@ local function CountCVars()
     return n
 end
 
+local function CountOrderedCVars(field)
+    local list = ns.Data and ns.Data.meta and ns.Data.meta[field]
+    if type(list) == "table" then
+        return #list
+    end
+    return 0
+end
+
+local function CountGraphicsCVars()
+    return CountOrderedCVars("graphicsCVars")
+end
+
+local function CountSoundCVars()
+    return CountOrderedCVars("soundCVars")
+end
+
 local function EditModeReady()
     if ns.IsEditModeLayoutsReady then
         local ok, ready = pcall(ns.IsEditModeLayoutsReady)
@@ -2300,9 +2641,18 @@ function UI:BuildRowPool(parent)
             if Offered(item) and self.check and self.check:IsEnabled() then
                 local newChecked = not self.check:GetChecked()
                 self.check:SetChecked(newChecked)
-                UI.selectedAddons[item.folder] = newChecked
-                UI:SaveSelections()
-                UI:Refresh()
+                if item.folder == "TalentLoadoutsEx" and not IsForeverClient() then
+                    if newChecked then
+                        local cur = UI.talentLoadoutsMode
+                        UI:SetTalentLoadoutsMode((cur == "additive" or cur == "overwrite") and cur or "additive")
+                    else
+                        UI:SetTalentLoadoutsMode("optout")
+                    end
+                else
+                    UI.selectedAddons[item.folder] = newChecked
+                    UI:SaveSelections()
+                    UI:Refresh()
+                end
             elseif item.url then
                 UI:ShowURLPopup(item.title, item.url)
             end
@@ -2311,9 +2661,19 @@ function UI:BuildRowPool(parent)
         row.check:SetScript("OnClick", function(self)
             local item = row.itemData
             if item and Offered(item) then
-                UI.selectedAddons[item.folder] = self:GetChecked() and true or false
-                UI:SaveSelections()
-                UI:Refresh()
+                local checked = self:GetChecked() and true or false
+                if item.folder == "TalentLoadoutsEx" and not IsForeverClient() then
+                    if checked then
+                        local cur = UI.talentLoadoutsMode
+                        UI:SetTalentLoadoutsMode((cur == "additive" or cur == "overwrite") and cur or "additive")
+                    else
+                        UI:SetTalentLoadoutsMode("optout")
+                    end
+                else
+                    UI.selectedAddons[item.folder] = checked
+                    UI:SaveSelections()
+                    UI:Refresh()
+                end
             end
         end)
 
@@ -2348,6 +2708,12 @@ function UI:BuildRowPool(parent)
                 end
                 if HasProfileUpdate(item.folder) then
                     tip:AddLine(L["A newer version of this profile is available."], 0.26, 0.94, 0.54, true)
+                end
+                if item.folder == "TalentLoadoutsEx" and not IsForeverClient() then
+                    local tipPal = GetPalette()
+                    tip:AddLine(
+                        L["Import mode (Additive / Overwrite / Opt Out) is configured in Step 3: System."],
+                        tipPal.TEXT_SECONDARY[1], tipPal.TEXT_SECONDARY[2], tipPal.TEXT_SECONDARY[3], true)
                 end
             else
                 tip:AddLine(L["Recommended addon. Nem UI does not change its settings."], 0.58, 0.64, 0.72, true)
@@ -2465,6 +2831,11 @@ local function ShowAddonRow(self, row, d, index)
     local titleHex, statusText, chipKind
     row.btnURL:Hide()
     if Offered(d) then
+        local isTlxRow = (d.folder == "TalentLoadoutsEx" and not IsForeverClient())
+        local tlxMode = isTlxRow and (self.talentLoadoutsMode or "optout") or nil
+        if isTlxRow then
+            ticked = isInstalled and (tlxMode == "additive" or tlxMode == "overwrite")
+        end
         row.check:Show()
         row.check:SetChecked(ticked)
         row.check:SetEnabled(isInstalled)
@@ -2477,6 +2848,36 @@ local function ShowAddonRow(self, row, d, index)
             chipKind = "muted"
             row.btnURL:SetText(L["Get it"])
             row.btnURL:Show()
+        elseif isTlxRow then
+            if tlxMode == "overwrite" then
+                titleHex = "ffffffff"
+                if state == "out_of_date" then
+                    statusText = "|cfff6c453" .. (L["Out of date"] or "Out of date") .. "|r"
+                    chipKind = "amber"
+                elseif state == "disabled" then
+                    statusText = "|cfff6c453" .. L["Will be turned on"] .. "|r"
+                    chipKind = "amber"
+                else
+                    statusText = "|cfff6c453" .. L["Will overwrite"] .. "|r"
+                    chipKind = "amber"
+                end
+            elseif tlxMode == "additive" then
+                titleHex = "ffffffff"
+                if state == "out_of_date" then
+                    statusText = "|cfff6c453" .. (L["Out of date"] or "Out of date") .. "|r"
+                    chipKind = "amber"
+                elseif state == "disabled" then
+                    statusText = "|cfff6c453" .. L["Will be turned on"] .. "|r"
+                    chipKind = "amber"
+                else
+                    statusText = "|cff93cfa7" .. L["Will merge"] .. "|r"
+                    chipKind = "green"
+                end
+            else
+                titleHex = "ff94a3b8"
+                statusText = "|cff7a8699" .. L["Skipped"] .. "|r"
+                chipKind = "muted"
+            end
         elseif ticked then
             -- Pure white selectable addon names; calm #93CFA7 + H2 hex for normal installs, #F6C453 badge for exceptions
             titleHex = "ffffffff"
@@ -2589,6 +2990,9 @@ function UI:SetTargetMode(mode)
     if type(self) == "string" then mode = self self = UI end
     self = self or UI
     self.targetMode = mode
+    if mode == "pve" or mode == "pvp" then
+        self.isProfileUpdateFlow = false
+    end
     if self.modeRadios then
         for m, btn in pairs(self.modeRadios) do btn:SetChecked(m == mode) end
     end
@@ -3067,16 +3471,204 @@ local function MakeSelectableKPITile(parent, def)
     return tile
 end
 
--- E4 + F11: Size Step 3 System KPI tile grid tightly (2 side-by-side KPI tiles = 114px; +114px Rogue tile below when Rogue)
+-- E4 + F11 + T2: Size Step 3 System KPI tile grid + Myslot + TalentLoadoutsEx cards tightly
 function UI:LayoutSystemCard()
     self = self or UI
     local card = self.systemCard
     if not card then return end
-    local h = 114
-    if IsPlayerRogue() and self.optRogue and (not self.optRogue.IsShown or self.optRogue:IsShown()) then
-        h = 114 + 10 + 114
+    local isRogue = IsPlayerRogue() and self.optRogue and (not self.optRogue.IsShown or self.optRogue:IsShown())
+    local isForever = IsForeverClient()
+    local row1H = 78
+    local row2H = 74
+    local gap = 8
+    local y = row1H
+    local prevAnchor = self.optCVars
+
+    local hasPresetRow = not isForever
+    if self.optGraphicsCVars then self.optGraphicsCVars:SetShown(hasPresetRow) end
+    if self.optSoundCVars then self.optSoundCVars:SetShown(hasPresetRow) end
+    if hasPresetRow and self.optGraphicsCVars then
+        y = y + gap + row2H
+        prevAnchor = self.optGraphicsCVars
     end
-    card:SetHeight(h)
+
+    if isRogue and self.optRogue then
+        if self.optRogue.ClearAllPoints then self.optRogue:ClearAllPoints() end
+        self.optRogue:SetPoint("TOPLEFT", prevAnchor, "BOTTOMLEFT", 0, -gap)
+        self.optRogue:SetPoint("RIGHT", card, "RIGHT", 0, 0)
+        y = y + gap + 56
+        prevAnchor = self.optRogue
+    end
+
+    local myslotCard = self.myslotCard
+    if myslotCard then
+        if isForever then
+            myslotCard:Hide()
+        else
+            if myslotCard.ClearAllPoints then myslotCard:ClearAllPoints() end
+            myslotCard:SetPoint("TOPLEFT", prevAnchor, "BOTTOMLEFT", 0, -gap)
+            myslotCard:SetPoint("RIGHT", card, "RIGHT", 0, 0)
+            myslotCard:SetHeight(56)
+            myslotCard:Show()
+            y = y + gap + 56
+            prevAnchor = myslotCard
+        end
+    end
+
+    local tlxCard = self.tlxCard
+    if tlxCard then
+        if isForever then
+            tlxCard:Hide()
+        else
+            if tlxCard.ClearAllPoints then tlxCard:ClearAllPoints() end
+            tlxCard:SetPoint("TOPLEFT", prevAnchor, "BOTTOMLEFT", 0, -gap)
+            tlxCard:SetPoint("RIGHT", card, "RIGHT", 0, 0)
+
+            local function MeasureH(fs, fallback)
+                if not fs then return fallback end
+                local h = fs.GetStringHeight and fs:GetStringHeight() or 0
+                if type(h) ~= "number" or h < 12 then return fallback end
+                return math.ceil(h)
+            end
+
+            -- 28px header (+1px top inset) + 8px gap + 26px control row + 6px gap + helper copy
+            local bodyH = 29 + 8 + 26 + 6 + MeasureH(self.tlxHelperText, 16)
+            local tlxPrev = self.tlxHelperText
+            if self.tlxDisabledNotice and self.tlxDisabledNotice.IsShown and self.tlxDisabledNotice:IsShown() then
+                if self.tlxDisabledNotice.ClearAllPoints then self.tlxDisabledNotice:ClearAllPoints() end
+                self.tlxDisabledNotice:SetPoint("TOPLEFT", tlxPrev, "BOTTOMLEFT", 0, -4)
+                self.tlxDisabledNotice:SetPoint("RIGHT", tlxCard.body, "RIGHT", -14, 0)
+                bodyH = bodyH + 4 + MeasureH(self.tlxDisabledNotice, 14)
+                tlxPrev = self.tlxDisabledNotice
+            end
+            if self.tlxWarnCallout and self.tlxWarnCallout.IsShown and self.tlxWarnCallout:IsShown() then
+                local warnTextH = MeasureH(self.tlxWarnText, 26)
+                local calloutH = math_max(32, warnTextH + 10)
+                self.tlxWarnCallout:SetHeight(calloutH)
+                if self.tlxWarnCallout.ClearAllPoints then self.tlxWarnCallout:ClearAllPoints() end
+                self.tlxWarnCallout:SetPoint("TOPLEFT", tlxPrev, "BOTTOMLEFT", 0, -6)
+                self.tlxWarnCallout:SetPoint("RIGHT", tlxCard.body, "RIGHT", -14, 0)
+                bodyH = bodyH + 6 + calloutH
+            end
+            local tlxH = bodyH + 8
+            tlxCard:SetHeight(tlxH)
+            tlxCard:Show()
+            y = y + gap + tlxH
+        end
+    end
+    card:SetHeight(y)
+end
+
+function UI:UpdateMyslotCard()
+    self = self or UI
+    local card = self.myslotCard
+    if not card then return end
+    if IsForeverClient() then
+        card:Hide()
+        return
+    end
+    local state = ns.AddonState and ns.AddonState("Myslot") or "missing"
+    local isInstalled = (state ~= "missing")
+    local isLoaded = C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("Myslot") == true
+    local nPresets = GetMyslotClassPresetCount()
+    local className = (UnitClass and select(1, UnitClass("player"))) or "Class"
+    if self.myslotTitle then
+        self.myslotTitle:SetText(string_format(
+            L["Myslot Class Keybinds & Macros (%d presets for %s)"],
+            nPresets, tostring(className)))
+    end
+    if self.myslotDesc then
+        if not isInstalled then
+            self.myslotDesc:SetText(L["Install Myslot to inject class-filtered PvE/PvP keybinds and macros."])
+        else
+            self.myslotDesc:SetText(L["Opt-in. Injects only your class's presets into /myslot (Level-1 safe; re-import at Level 10/max level for newly learned spells)."])
+        end
+    end
+    if self.optMyslot then
+        local checked = isInstalled and self.selectedAddons and (self.selectedAddons["Myslot"] == true) or false
+        self.optMyslot:SetEnabled(isInstalled)
+        self.optMyslot:SetChecked(checked)
+    end
+    if self.btnOpenMyslot then
+        self.btnOpenMyslot:SetShown(isInstalled)
+        self.btnOpenMyslot:SetEnabled(isLoaded)
+    end
+end
+
+function UI:UpdateTalentLoadoutsCard()
+    self = self or UI
+    local tlxCard = self.tlxCard
+    if not tlxCard then return end
+    if IsForeverClient() then
+        tlxCard:Hide()
+        self:LayoutSystemCard()
+        return
+    end
+
+    local state = ns.AddonState and ns.AddonState("TalentLoadoutsEx") or "missing"
+    local isInstalled = (state ~= "missing")
+    local patch, count, specs = GetTalentLoadoutsMeta()
+    local mode = isInstalled and (self.talentLoadoutsMode or "optout") or "optout"
+    if not isInstalled then
+        self.talentLoadoutsMode = "optout"
+        if self.selectedAddons then self.selectedAddons["TalentLoadoutsEx"] = false end
+    end
+
+    if self.tlxMetaPill and self.tlxMetaPill.text then
+        local metaStr = string_format(L["Patch %s · %d loadouts · %d specs"], patch, count, specs)
+        self.tlxMetaPill.text:SetText(metaStr)
+        local tw = (self.tlxMetaPill.text.GetStringWidth and self.tlxMetaPill.text:GetStringWidth()) or 0
+        self.tlxMetaPill:SetWidth(math_max(148, math.ceil(tw + 16)))
+        if self.tlxMetaPill.SetBackdropBorderColor then
+            if isInstalled then
+                local t = ComputeTiers()
+                self.tlxMetaPill:SetBackdropBorderColor(t.lr, t.lg, t.lb, 0.35)
+            else
+                self.tlxMetaPill:SetBackdropBorderColor(1, 1, 1, 0.10)
+            end
+        end
+    end
+
+    if tlxCard.body and tlxCard.body.SetAlpha then
+        tlxCard.body:SetAlpha(isInstalled and 1.0 or 0.65)
+    end
+    if self.tlxModeLabel then self.tlxModeLabel:SetShown(isInstalled) end
+    if self.tlxMissingPill then self.tlxMissingPill:SetShown(not isInstalled) end
+    if self.tlxGetItBtn then self.tlxGetItBtn:SetShown(not isInstalled) end
+    if self.tlxSegmented then
+        self.tlxSegmented:SetEnabled(isInstalled)
+        self.tlxSegmented:Refresh()
+    end
+
+    if self.tlxHelperText then
+        if not isInstalled then
+            self.tlxHelperText:SetText(string_format(
+                L["Install TalentLoadoutsEx from CurseForge, then reload to import the %d-loadout snapshot."],
+                count))
+        elseif mode == "additive" then
+            self.tlxHelperText:SetText(string_format(
+                L["Merges %d meta loadouts across all %d specs alongside your existing TalentLoadoutsEx loadouts."],
+                count, specs))
+        elseif mode == "overwrite" then
+            self.tlxHelperText:SetText(string_format(
+                L["Replaces your existing TalentLoadoutsEx loadouts with Nem's %d-loadout snapshot."],
+                count))
+        else
+            self.tlxHelperText:SetText(
+                L["Skips TalentLoadoutsEx completely. Your existing talent loadouts will not be touched."])
+        end
+    end
+
+    if self.tlxDisabledNotice then
+        local showDisabled = (state == "disabled" and mode ~= "optout")
+        self.tlxDisabledNotice:SetShown(showDisabled)
+    end
+    if self.tlxWarnCallout then
+        local showWarn = (isInstalled and mode == "overwrite")
+        self.tlxWarnCallout:SetShown(showWarn)
+    end
+
+    self:LayoutSystemCard()
 end
 
 local function GetShippedEditModeLayouts()
@@ -3126,12 +3718,13 @@ function UI:BuildSystemPage(page)
 
     local optCVars = MakeSelectableKPITile(card, {
         value   = tostring(CountCVars()),
-        title   = L["Account CVars"] or "Account CVars",
+        title   = L["UI & Gameplay CVars"] or "UI & Gameplay CVars",
         checked = true,
+        compact = true,
     })
     optCVars:SetPoint("TOPLEFT", card, "TOPLEFT", 0, 0)
     optCVars:SetPoint("RIGHT", card, "CENTER", -5, 0)
-    optCVars:SetHeight(114)
+    optCVars:SetHeight(78)
     self.optCVars = optCVars
     self.cvarsDesc = optCVars.descFS
 
@@ -3140,18 +3733,68 @@ function UI:BuildSystemPage(page)
         value   = tostring(emCount),
         title   = L["Edit Mode Layouts"] or "Edit Mode Layouts",
         checked = emCount > 0,
+        compact = true,
     })
     optEditMode:SetPoint("TOPLEFT", card, "TOP", 5, 0)
     optEditMode:SetPoint("RIGHT", card, "RIGHT", 0, 0)
-    optEditMode:SetHeight(114)
+    optEditMode:SetHeight(78)
     self.optEditMode = optEditMode
     self.editModeDesc = optEditMode.descFS
+
+    local gfxTip = L["Applies Nem's competitive FPS/clarity quality settings (Projected Textures ON, low shadows/clutter). Never touches resolution, monitor, FPS cap, or GPU settings."]
+    local optGraphicsCVars = MakeSelectableKPITile(card, {
+        value   = tostring(CountGraphicsCVars()),
+        title   = L["Graphics Quality Preset"] or "Graphics Quality Preset",
+        checked = false,
+        compact = true,
+        onEnter = function(selfBtn)
+            if not _G.GameTooltip then return end
+            _G.GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
+            _G.GameTooltip:AddLine(L["Graphics Quality Preset"], 1, 1, 1)
+            _G.GameTooltip:AddLine(gfxTip, 0.85, 0.88, 0.94, true)
+            _G.GameTooltip:Show()
+        end,
+        onLeave = function()
+            if _G.GameTooltip then _G.GameTooltip:Hide() end
+        end,
+    })
+    optGraphicsCVars:SetPoint("TOPLEFT", optCVars, "BOTTOMLEFT", 0, -8)
+    optGraphicsCVars:SetPoint("RIGHT", card, "CENTER", -5, 0)
+    optGraphicsCVars:SetHeight(74)
+    self.optGraphicsCVars = optGraphicsCVars
+    self.graphicsCVarsDesc = optGraphicsCVars.descFS
+    self.graphicsCVarsDesc:SetText(L["Opt-in. Quality tiers only; never touches resolution, monitor, FPS cap, or GPU."])
+
+    local sndTip = L["Master 80%, Dialog 50%, SFX 35%, Ambience 15%, Music 0%, Error Speech OFF, Background Sound ON. Never touches your audio device."]
+    local optSoundCVars = MakeSelectableKPITile(card, {
+        value   = tostring(CountSoundCVars()),
+        title   = L["Sound Volume Preset"] or "Sound Volume Preset",
+        checked = false,
+        compact = true,
+        onEnter = function(selfBtn)
+            if not _G.GameTooltip then return end
+            _G.GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
+            _G.GameTooltip:AddLine(L["Sound Volume Preset"], 1, 1, 1)
+            _G.GameTooltip:AddLine(sndTip, 0.85, 0.88, 0.94, true)
+            _G.GameTooltip:Show()
+        end,
+        onLeave = function()
+            if _G.GameTooltip then _G.GameTooltip:Hide() end
+        end,
+    })
+    optSoundCVars:SetPoint("TOPLEFT", optEditMode, "BOTTOMLEFT", 0, -8)
+    optSoundCVars:SetPoint("RIGHT", card, "RIGHT", 0, 0)
+    optSoundCVars:SetHeight(74)
+    self.optSoundCVars = optSoundCVars
+    self.soundCVarsDesc = optSoundCVars.descFS
+    self.soundCVarsDesc:SetText(L["Opt-in. Balanced volume levels; never touches your audio device."])
 
     local rogueLong = L["Replaces this character's Cooldown Manager layouts with Nemreaper's Rogue layouts. Your current layouts are backed up first and restored if you click Restore my original settings."]
     local optRogue = MakeSelectableKPITile(card, {
         value   = "3",
         title   = L["Rogue Cooldown Manager layouts"] or "Rogue Cooldown Manager layouts",
         checked = IsPlayerRogue(),
+        compact = true,
         onEnter = function(selfBtn)
             if not _G.GameTooltip then return end
             _G.GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
@@ -3163,9 +3806,9 @@ function UI:BuildSystemPage(page)
             if _G.GameTooltip then _G.GameTooltip:Hide() end
         end,
     })
-    optRogue:SetPoint("TOPLEFT", optCVars, "BOTTOMLEFT", 0, -10)
+    optRogue:SetPoint("TOPLEFT", optGraphicsCVars, "BOTTOMLEFT", 0, -8)
     optRogue:SetPoint("RIGHT", card, "RIGHT", 0, 0)
-    optRogue:SetHeight(114)
+    optRogue:SetHeight(56)
     self.optRogue = optRogue
     self.rogueDesc = optRogue.descFS
     self.rogueDesc:SetText(rogueLong)
@@ -3174,7 +3817,170 @@ function UI:BuildSystemPage(page)
     optRogue:SetChecked(isRogue)
     optRogue:SetEnabled(isRogue)
     optRogue:SetShown(isRogue)
-    self:LayoutSystemCard()
+
+    -- Myslot Class Keybinds & Macros opt-in card (Retail only; hidden on WoW Forever)
+    local myslotCard = MakeCard(card)
+    myslotCard:SetPoint("TOPLEFT", isRogue and optRogue or optGraphicsCVars, "BOTTOMLEFT", 0, -8)
+    myslotCard:SetPoint("RIGHT", card, "RIGHT", 0, 0)
+    myslotCard:SetHeight(56)
+    self.myslotCard = myslotCard
+
+    local optMyslot = MakeFlatCheckBox(myslotCard, 16)
+    optMyslot:SetPoint("TOPLEFT", myslotCard, "TOPLEFT", 12, -12)
+    optMyslot:SetChecked(false)
+    optMyslot:SetScript("OnClick", function(cb)
+        local checked = cb:GetChecked() and true or false
+        UI.selectedAddons = UI.selectedAddons or {}
+        UI.selectedAddons["Myslot"] = checked
+        UI:SaveSelections()
+        UI:Refresh()
+    end)
+    local myslotTip = L["Injects only your class's PvE and PvP presets into /myslot. Level-1 safe: macros and keybinds apply immediately; re-import in /myslot at Level 10 and max level for newly learned spells."]
+    optMyslot:SetScript("OnEnter", function(selfBtn)
+        if not _G.GameTooltip then return end
+        _G.GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
+        _G.GameTooltip:AddLine(L["Myslot Class Keybinds & Macros"], 1, 1, 1)
+        _G.GameTooltip:AddLine(myslotTip, 0.85, 0.88, 0.94, true)
+        _G.GameTooltip:Show()
+    end)
+    optMyslot:SetScript("OnLeave", function()
+        if _G.GameTooltip then _G.GameTooltip:Hide() end
+    end)
+    self.optMyslot = optMyslot
+
+    local btnOpenMyslot = CreateFlatButton(myslotCard, 110, 24, L["Open /myslot"] or "Open /myslot", 10.5)
+    btnOpenMyslot:SetPoint("RIGHT", myslotCard, "RIGHT", -12, 0)
+    btnOpenMyslot:SetScript("OnClick", function()
+        if ns.OpenMyslotUI then ns.OpenMyslotUI() end
+    end)
+    self.btnOpenMyslot = btnOpenMyslot
+
+    local myslotTitle = MakeText(myslotCard, 11.5, "", "GameFontHighlight")
+    myslotTitle:SetPoint("TOPLEFT", optMyslot, "TOPRIGHT", 10, 2)
+    myslotTitle:SetPoint("RIGHT", btnOpenMyslot, "LEFT", -10, 0)
+    myslotTitle:SetTextColor(1, 1, 1, 1)
+    self.myslotTitle = myslotTitle
+
+    local myslotDesc = MakeText(myslotCard, 10)
+    myslotDesc:SetPoint("TOPLEFT", myslotTitle, "BOTTOMLEFT", 0, -2)
+    myslotDesc:SetPoint("RIGHT", btnOpenMyslot, "LEFT", -10, 0)
+    myslotDesc:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+    self.myslotDesc = myslotDesc
+
+    -- TalentLoadoutsEx card (Retail only; hidden on WoW Forever)
+    local tlxCard = MakeCard(card)
+    tlxCard:SetPoint("TOPLEFT", myslotCard, "BOTTOMLEFT", 0, -8)
+    tlxCard:SetPoint("RIGHT", card, "RIGHT", 0, 0)
+    tlxCard:SetHeight(112)
+    self.tlxCard = tlxCard
+
+    local tlxHead = MakeSectionHeading(tlxCard, L["Talent Loadouts (TalentLoadoutsEx)"])
+    tlxHead:SetPoint("TOPLEFT", tlxCard, "TOPLEFT", 1, -1)
+    tlxHead:SetPoint("TOPRIGHT", tlxCard, "TOPRIGHT", -1, -1)
+    tlxCard.header = tlxHead
+
+    local tlxMetaPill = CreateFrame("Frame", nil, tlxHead, "BackdropTemplate")
+    tlxMetaPill:SetSize(186, 18)
+    tlxMetaPill:SetPoint("RIGHT", tlxHead, "RIGHT", -10, 0)
+    ApplyBackdrop(tlxMetaPill, PAL.BG_WELL, 1, 1, 1, 0.10)
+    local metaFS = tlxMetaPill:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    metaFS:SetPoint("CENTER", tlxMetaPill, "CENTER", 0, 0)
+    metaFS:SetJustifyH("CENTER")
+    metaFS:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+    Reface(metaFS, 10, "")
+    tlxMetaPill.text = metaFS
+    self.tlxMetaPill = tlxMetaPill
+
+    local tlxBody = CreateFrame("Frame", nil, tlxCard)
+    tlxBody:SetPoint("TOPLEFT", tlxHead, "BOTTOMLEFT", 0, 0)
+    tlxBody:SetPoint("BOTTOMRIGHT", tlxCard, "BOTTOMRIGHT", 0, 0)
+    tlxCard.body = tlxBody
+
+    local ctrlRow = CreateFrame("Frame", nil, tlxBody)
+    ctrlRow:SetPoint("TOPLEFT", tlxBody, "TOPLEFT", 0, -10)
+    ctrlRow:SetPoint("TOPRIGHT", tlxBody, "TOPRIGHT", 0, -10)
+    ctrlRow:SetHeight(26)
+
+    local modeLabel = MakeText(ctrlRow, 12, "", "GameFontHighlight")
+    modeLabel:SetPoint("LEFT", ctrlRow, "LEFT", 14, 0)
+    modeLabel:SetTextColor(1, 1, 1, 1)
+    modeLabel:SetText(L["Import Mode"])
+    self.tlxModeLabel = modeLabel
+
+    local missingPill = CreateFrame("Frame", nil, ctrlRow, "BackdropTemplate")
+    missingPill:SetSize(188, 22)
+    missingPill:SetPoint("LEFT", ctrlRow, "LEFT", 14, 0)
+    ApplyBackdrop(missingPill, PAL.BG_WELL, 1, 1, 1, 0.12)
+    local missingFS = missingPill:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    missingFS:SetPoint("CENTER", missingPill, "CENTER", 0, 0)
+    missingFS:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+    missingFS:SetText(L["TalentLoadoutsEx not detected"])
+    Reface(missingFS, 10.5, "")
+    missingPill.text = missingFS
+    missingPill:Hide()
+    self.tlxMissingPill = missingPill
+
+    local getItBtn = CreateFlatButton(ctrlRow, 72, 22, L["Get it"], 10.5)
+    getItBtn:SetPoint("LEFT", missingPill, "RIGHT", 8, 0)
+    getItBtn:SetScript("OnClick", function()
+        UI:ShowURLPopup("Talent Loadout Ex", TLX_CURSEFORGE_URL)
+    end)
+    getItBtn:Hide()
+    self.tlxGetItBtn = getItBtn
+
+    local seg = MakeSegmentedControl(ctrlRow, {
+        width = 288,
+        height = 26,
+        equalWidths = true,
+        items = {
+            { text = L["Additive"], value = "additive", tone = "class" },
+            { text = L["Overwrite"], value = "overwrite", tone = "amber" },
+            { text = L["Opt Out"], value = "optout", tone = "muted" },
+        },
+        get = function() return UI.talentLoadoutsMode or "optout" end,
+        set = function(val) UI:SetTalentLoadoutsMode(val) end,
+    })
+    seg:SetPoint("RIGHT", ctrlRow, "RIGHT", -14, 0)
+    self.tlxSegmented = seg
+
+    local helperText = MakeText(tlxBody, 10.5)
+    helperText:SetPoint("TOPLEFT", ctrlRow, "BOTTOMLEFT", 14, -8)
+    helperText:SetPoint("RIGHT", tlxBody, "RIGHT", -14, 0)
+    helperText:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+    self.tlxHelperText = helperText
+
+    local disabledNotice = MakeText(tlxBody, 10.5)
+    disabledNotice:SetPoint("TOPLEFT", helperText, "BOTTOMLEFT", 0, -6)
+    disabledNotice:SetPoint("RIGHT", tlxBody, "RIGHT", -14, 0)
+    disabledNotice:SetTextColor(0.96, 0.77, 0.33, 1)
+    disabledNotice:SetText("|cfff6c453" .. L["TalentLoadoutsEx is disabled — Install will enable it and reload once."] .. "|r")
+    disabledNotice:Hide()
+    self.tlxDisabledNotice = disabledNotice
+
+    local warnCallout = CreateFrame("Frame", nil, tlxBody, "BackdropTemplate")
+    warnCallout:SetPoint("TOPLEFT", helperText, "BOTTOMLEFT", 0, -8)
+    warnCallout:SetPoint("RIGHT", tlxBody, "RIGHT", -14, 0)
+    warnCallout:SetHeight(40)
+    ApplyBackdrop(warnCallout, { 0.24, 0.17, 0.04, 0.85 }, 1.0, 0.72, 0.20, 0.70)
+    local warnRail = warnCallout:CreateTexture(nil, "ARTWORK", nil, 1)
+    warnRail:SetWidth(3)
+    warnRail:SetPoint("TOPLEFT", warnCallout, "TOPLEFT", 1, -1)
+    warnRail:SetPoint("BOTTOMLEFT", warnCallout, "BOTTOMLEFT", 1, 1)
+    warnRail:SetColorTexture(0.96, 0.65, 0.14, 1.0)
+    warnCallout.rail = warnRail
+
+    local warnText = MakeText(warnCallout, 10.5)
+    warnText:SetPoint("TOPLEFT", warnCallout, "TOPLEFT", 12, -6)
+    warnText:SetPoint("RIGHT", warnCallout, "RIGHT", -10, 0)
+    warnText:SetTextColor(1.0, 0.82, 0.32, 1.0)
+    warnText:SetText(L["Warning: Overwrite replaces your current TalentLoadoutsEx loadouts. Your existing loadouts are backed up automatically before anything changes and can be restored at any time."])
+    warnCallout.text = warnText
+    warnCallout:Hide()
+    self.tlxWarnCallout = warnCallout
+    self.tlxWarnText = warnText
+
+    self:UpdateMyslotCard()
+    self:UpdateTalentLoadoutsCard()
 end
 
 -------------------------------------------------------------------------------
@@ -3219,6 +4025,12 @@ function UI:BuildReviewText()
     if ReadCheck(self.optCVars, true) then
         Add("• " .. string_format(L["%d game settings (CVars)"], CountCVars()))
     end
+    if ReadCheck(self.optGraphicsCVars, false) and CountGraphicsCVars() > 0 then
+        Add("• " .. string_format(L["Graphics Quality Preset (%d CVars, hardware-agnostic)"], CountGraphicsCVars()))
+    end
+    if ReadCheck(self.optSoundCVars, false) and CountSoundCVars() > 0 then
+        Add("• " .. string_format(L["Sound Volume Preset (%d CVars)"], CountSoundCVars()))
+    end
     if ReadCheck(self.optEditMode, true) then
         local emCount, emNames = GetShippedEditModeLayouts()
         if emCount == 2 and emNames[1] == "NemPvE" and emNames[2] == "NemPvP" then
@@ -3231,6 +4043,20 @@ function UI:BuildReviewText()
     end
     if IsPlayerRogue() and ReadCheck(self.optRogue, false) then
         Add("• " .. L["Rogue Cooldown Manager layouts for this character"])
+    end
+    if not IsForeverClient() and ns.AddonState and ns.AddonState("TalentLoadoutsEx") ~= "missing" then
+        local tlxMode = self.talentLoadoutsMode or "optout"
+        if tlxMode == "additive" then
+            local tlxPatch, tlxCount, tlxSpecs = GetTalentLoadoutsMeta()
+            Add("• " .. string_format(
+                L["TalentLoadoutsEx: Additive — %d loadouts (Patch %s, %d specs)"],
+                tlxCount, tlxPatch, tlxSpecs))
+        elseif tlxMode == "overwrite" then
+            local tlxPatch, tlxCount = GetTalentLoadoutsMeta()
+            Add("|cfff6c453• " .. string_format(
+                L["TalentLoadoutsEx: Overwrite — replaces existing loadouts with %d loadouts (Patch %s, backed up first)"],
+                tlxCount, tlxPatch) .. "|r")
+        end
     end
     Add("• " .. L["The PvE and PvP addon sets, so each mode turns on only the addons it uses"])
     if outOfDate and #outOfDate > 0 then
@@ -3340,7 +4166,7 @@ function UI:BuildReviewPage(page)
     bcLead:SetPoint("RIGHT", backupConfirm, "RIGHT", -14, 0)
     bcLead:SetTextColor(0.88, 0.92, 0.96, 1)
     bcLead:SetText("|cff93cfa7" .. (L["Automatic backup before install."] or "Automatic backup before install.") .. "|r "
-        .. L["Before anything changes, your current settings for these addons, game settings, Edit Mode layouts and Cooldown Manager are saved. Restore puts them back at any time."])
+        .. L["Before anything changes, your current settings for these addons, talent loadouts, game settings, Edit Mode layouts and Cooldown Manager are saved. Restore puts them back at any time."])
     self.reviewBackupCard = backupConfirm
 
     -- M5: Anchor "Only link this character" inside a dedicated action card directly in the Step 4 stack
@@ -3393,8 +4219,13 @@ function UI:UpdateReviewWidgets(text, total, nDisabled, byTag, disabledList)
         local tc = self.reviewTiles.cvars
         if tc then
             local on = ReadCheck(self.optCVars, true)
-            tc.valFS:SetText(on and tostring(CountCVars()) or "0")
-            tc.subFS:SetText(on and (L["Account settings"] or "Account settings") or (L["Skipped"] or "Skipped"))
+            local gfxOn = ReadCheck(self.optGraphicsCVars, false)
+            local sndOn = ReadCheck(self.optSoundCVars, false)
+            local totalCVars = (on and CountCVars() or 0)
+                + (gfxOn and CountGraphicsCVars() or 0)
+                + (sndOn and CountSoundCVars() or 0)
+            tc.valFS:SetText(tostring(totalCVars))
+            tc.subFS:SetText(totalCVars > 0 and (L["Account settings"] or "Account settings") or (L["Skipped"] or "Skipped"))
         end
         local te = self.reviewTiles.editmode
         if te then
@@ -4337,7 +5168,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footer = footer
 
-    local vStr = tostring(ns.version or "v12.1.27")
+    local vStr = tostring(ns.version or "v12.1.28")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -4475,6 +5306,19 @@ function UI:RefreshTheme()
     if self.systemTiles then
         for _, tile in ipairs(self.systemTiles) do
             if tile.Repaint then tile:Repaint() end
+        end
+    end
+    if self.segmentedControls then
+        for _, sc in ipairs(self.segmentedControls) do
+            if sc.Repaint then sc:Repaint() end
+        end
+    end
+    if self.tlxMetaPill and self.tlxMetaPill.SetBackdropBorderColor then
+        local tlxInstalled = (not IsForeverClient()) and ns.AddonState and (ns.AddonState("TalentLoadoutsEx") ~= "missing")
+        if tlxInstalled then
+            self.tlxMetaPill:SetBackdropBorderColor(t.lr, t.lg, t.lb, 0.35)
+        else
+            self.tlxMetaPill:SetBackdropBorderColor(1, 1, 1, 0.10)
         end
     end
     if self.btnNext and self.btnNext.Repaint then self.btnNext:Repaint() end
@@ -4712,6 +5556,12 @@ function UI:Refresh()
     if self.optCVars and self.optCVars.valFS then
         self.optCVars.valFS:SetText(tostring(CountCVars()))
     end
+    if self.optGraphicsCVars and self.optGraphicsCVars.valFS then
+        self.optGraphicsCVars.valFS:SetText(tostring(CountGraphicsCVars()))
+    end
+    if self.optSoundCVars and self.optSoundCVars.valFS then
+        self.optSoundCVars.valFS:SetText(tostring(CountSoundCVars()))
+    end
     local emCount, emNames = GetShippedEditModeLayouts()
     if self.optEditMode then
         if self.optEditMode.valFS then
@@ -4752,7 +5602,8 @@ function UI:Refresh()
         end
         self.editModeDesc:SetText(desc)
     end
-    self:LayoutSystemCard()
+    self:UpdateMyslotCard()
+    self:UpdateTalentLoadoutsCard()
 
     -- Review page (4-stat tiles + compact amber chips + details + backup confirmation + alt action card)
     local disabledCount = 0
@@ -4774,8 +5625,13 @@ function UI:Refresh()
         else
             self.btnInstall:SetText(L["Install & Reload"])
         end
-        local hasWork = selectedCount > 0 or ReadCheck(self.optCVars, true) or ReadCheck(self.optEditMode, true)
-            or (isRogue and ReadCheck(self.optRogue, false))
+        local tlxActive = (not IsForeverClient())
+            and (self.talentLoadoutsMode == "additive" or self.talentLoadoutsMode == "overwrite")
+            and ns.AddonState and (ns.AddonState("TalentLoadoutsEx") ~= "missing")
+        local hasWork = selectedCount > 0 or ReadCheck(self.optCVars, true)
+            or ReadCheck(self.optGraphicsCVars, false) or ReadCheck(self.optSoundCVars, false)
+            or ReadCheck(self.optEditMode, true)
+            or (isRogue and ReadCheck(self.optRogue, false)) or tlxActive
         self.btnInstall:SetEnabled(canRun and hasWork and true or false)
         if self.btnInstall.Repaint then self.btnInstall:Repaint() end
     end
@@ -4894,10 +5750,20 @@ function UI:Open(isFirstTimeOnboarding)
         print((ns.prefix or "|cff26d1ffNem: UI Swap|r: ") .. (L["Leave combat first."] or "Leave combat first."))
         return false
     end
+    self.isProfileUpdateFlow = false
+    self.explicitTlxOptOut = false
     if isFirstTimeOnboarding ~= nil then
         self.isFirstTimeOnboarding = isFirstTimeOnboarding and true or false
     end
     local f = self:CreateFrame()
+    if self.systemDefaultsOverriddenByUpdate then
+        self.systemDefaultsOverriddenByUpdate = false
+        if self.optCVars then self.optCVars:SetChecked(true) end
+        if self.optGraphicsCVars then self.optGraphicsCVars:SetChecked(false) end
+        if self.optSoundCVars then self.optSoundCVars:SetChecked(false) end
+        if self.optEditMode then self.optEditMode:SetChecked(true) end
+        if self.optRogue then self.optRogue:SetChecked(IsPlayerRogue()) end
+    end
     -- R3-1: Temporarily hide parent /nemui panel while /nemsetup modal is open
     local parentFrame = GetNemUIParentFrame()
     if parentFrame and parentFrame ~= f and parentFrame.IsShown and parentFrame:IsShown() then
@@ -4988,11 +5854,32 @@ function UI:ResumePendingInstall()
         if self.optCVars and pending.options.cvars ~= nil then
             self.optCVars:SetChecked(pending.options.cvars and true or false)
         end
+        if self.optGraphicsCVars and pending.options.graphicsCVars ~= nil then
+            self.optGraphicsCVars:SetChecked(pending.options.graphicsCVars and true or false)
+        end
+        if self.optSoundCVars and pending.options.soundCVars ~= nil then
+            self.optSoundCVars:SetChecked(pending.options.soundCVars and true or false)
+        end
         if self.optEditMode and pending.options.editMode ~= nil then
             self.optEditMode:SetChecked(pending.options.editMode and true or false)
         end
         if self.optRogue and pending.options.rogue ~= nil then
             self.optRogue:SetChecked((IsPlayerRogue() and pending.options.rogue) and true or false)
+        end
+        if pending.options.talentLoadoutsMode ~= nil then
+            local pm = pending.options.talentLoadoutsMode
+            if not IsForeverClient() and (pm == "additive" or pm == "overwrite") then
+                self.talentLoadoutsMode = pm
+            else
+                self.talentLoadoutsMode = "optout"
+            end
+        end
+        if pending.options.profileUpdateOnly == true then
+            self.isProfileUpdateFlow = true
+            self.systemDefaultsOverriddenByUpdate = true
+        end
+        if pending.options.explicitTalentLoadoutsOptOut == true then
+            self.explicitTlxOptOut = true
         end
     end
     if type(pending.targetMode) == "string" and pending.targetMode ~= "" then
@@ -5013,4 +5900,194 @@ function UI:ResumePendingInstall()
     ClearSharedSetupStatus()
     self:SetStatus(promptMsg, "ok")
     return true
+end
+
+-------------------------------------------------------------------------------
+-- Unified NemUI Snapshot Update Flow & Login Notification Toast
+-------------------------------------------------------------------------------
+local function DisplayNameForFolder(folder)
+    for _, addon in ipairs(UI.ALL_ADDONS or {}) do
+        if addon.folder == folder then
+            return addon.title or folder
+        end
+    end
+    return folder
+end
+
+function ns.FormatUpdatedProfilesSummary(updated)
+    if type(updated) ~= "table" or #updated == 0 then return "" end
+    if #updated == 1 and updated[1] == "TalentLoadoutsEx" then
+        local patch, count = GetTalentLoadoutsMeta()
+        return string_format(L["TalentLoadoutsEx (Patch %s, %d loadouts)"], patch, count)
+    end
+    local shown = {}
+    local cap = math.min(#updated, 3)
+    for i = 1, cap do
+        shown[i] = DisplayNameForFolder(updated[i])
+    end
+    local summary = table.concat(shown, ", ")
+    if #updated > 3 then
+        summary = summary .. string_format(L[" +%d more"], #updated - 3)
+    end
+    return summary
+end
+
+function UI:OpenProfileUpdates(updated)
+    if self ~= UI then
+        updated = self
+        self = UI
+    end
+    self = self or UI
+    if type(updated) ~= "table" then
+        updated = (ns.GetUpdatedProfiles and ns.GetUpdatedProfiles()) or {}
+    end
+    if ns.HideProfileUpdatesToast then
+        ns.HideProfileUpdatesToast()
+    end
+    local updatedSet = {}
+    for i = 1, #updated do
+        if type(updated[i]) == "string" and updated[i] ~= "" then
+            updatedSet[updated[i]] = true
+        end
+    end
+
+    if self:Open() == false then return false end
+    self.selectedInitialized = true
+    self.selectedAddons = self.selectedAddons or {}
+    for _, addon in ipairs(self.ALL_ADDONS) do
+        if Offered(addon) then
+            self.selectedAddons[addon.folder] = false
+        end
+    end
+
+    local isForever = IsForeverClient()
+    local sv = _G.NemUISwapSV and _G.NemUISwapSV.installer
+    local savedMode = sv and sv.installed and sv.installed.talentLoadoutsMode
+    if savedMode ~= "additive" and savedMode ~= "overwrite" then
+        savedMode = "additive"
+    end
+
+    local tlxIncluded = false
+    for folder in pairs(updatedSet) do
+        local isInstalled = ns.AddonState and (ns.AddonState(folder) ~= "missing")
+        if isInstalled then
+            if folder == "TalentLoadoutsEx" then
+                if not isForever then
+                    self.talentLoadoutsMode = savedMode
+                    self.selectedAddons[folder] = true
+                    tlxIncluded = true
+                end
+            else
+                self.selectedAddons[folder] = true
+            end
+        end
+    end
+    if not tlxIncluded then
+        self.talentLoadoutsMode = "optout"
+        self.selectedAddons["TalentLoadoutsEx"] = false
+    end
+
+    self.explicitTlxOptOut = false
+    self.systemDefaultsOverriddenByUpdate = true
+    if self.optCVars then self.optCVars:SetChecked(false) end
+    if self.optGraphicsCVars then self.optGraphicsCVars:SetChecked(false) end
+    if self.optSoundCVars then self.optSoundCVars:SetChecked(false) end
+    if self.optEditMode then self.optEditMode:SetChecked(false) end
+    if self.optRogue then self.optRogue:SetChecked(false) end
+    self.isProfileUpdateFlow = true
+    self:SetTargetMode("reload")
+    self.path = "nem"
+    self:SaveSelections()
+    self:GoToStep(STEP_COUNT)
+    return true
+end
+
+function ns.HideProfileUpdatesToast()
+    local toast = UI.profileUpdatesToast
+    if toast then
+        if toast.UnregisterEvent then
+            toast:UnregisterEvent("PLAYER_REGEN_DISABLED")
+        end
+        toast:Hide()
+    end
+end
+
+function ns.ShowProfileUpdatesToast(updated)
+    if InCombatLockdown and InCombatLockdown() then return nil end
+    if not CreateFrame then return nil end
+    if type(updated) ~= "table" or #updated == 0 then return nil end
+
+    local summary = ns.FormatUpdatedProfilesSummary(updated)
+    local PAL = GetPalette()
+    local t = ComputeTiers()
+    local toast = UI.profileUpdatesToast
+    if not toast then
+        toast = CreateFrame("Frame", "NemUISwapUpdateToast", UIParent, "BackdropTemplate")
+        toast:SetSize(376, 116)
+        toast:SetPoint("TOP", UIParent, "TOP", 0, -96)
+        toast:SetFrameStrata("DIALOG")
+        if toast.SetClampedToScreen then toast:SetClampedToScreen(true) end
+        toast:EnableMouse(true)
+        ApplyBackdrop(toast, PAL.BG_CARD, 1, 1, 1, 0.14)
+
+        local leftBar = toast:CreateTexture(nil, "ARTWORK", nil, 1)
+        leftBar:SetWidth(2)
+        leftBar:SetPoint("TOPLEFT", toast, "TOPLEFT", 1, -1)
+        leftBar:SetPoint("BOTTOMLEFT", toast, "BOTTOMLEFT", 1, 1)
+        toast.leftBar = leftBar
+
+        local title = MakeText(toast, 12.5, "", "GameFontHighlight")
+        title:SetPoint("TOPLEFT", toast, "TOPLEFT", 14, -12)
+        title:SetPoint("RIGHT", toast, "RIGHT", -14, 0)
+        title:SetTextColor(1, 1, 1, 1)
+        title:SetText(L["NemUI Update Available"])
+        toast.title = title
+
+        local body = MakeText(toast, 10.5)
+        body:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -5)
+        body:SetPoint("RIGHT", toast, "RIGHT", -14, 0)
+        body:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+        toast.body = body
+
+        local btnUpdate = CreateFlatButton(toast, 160, 24, L["Update in Setup"], 11, "", "primary")
+        btnUpdate:SetPoint("BOTTOMLEFT", toast, "BOTTOMLEFT", 14, 12)
+        btnUpdate:SetScript("OnClick", function()
+            local folders = toast.updatedFolders
+            ns.HideProfileUpdatesToast()
+            UI:OpenProfileUpdates(folders)
+        end)
+        toast.btnUpdate = btnUpdate
+
+        local btnDismiss = CreateFlatButton(toast, 96, 24, L["Dismiss"], 11, "", "default")
+        btnDismiss:SetPoint("LEFT", btnUpdate, "RIGHT", 8, 0)
+        btnDismiss:SetScript("OnClick", function()
+            if ns.DismissProfileUpdates then
+                ns.DismissProfileUpdates()
+            end
+            ns.HideProfileUpdatesToast()
+        end)
+        toast.btnDismiss = btnDismiss
+
+        toast:SetScript("OnEvent", function(_, event)
+            if event == "PLAYER_REGEN_DISABLED" then
+                ns.HideProfileUpdatesToast()
+            end
+        end)
+        UI.profileUpdatesToast = toast
+    end
+
+    toast.updatedFolders = ns.DeepCopy and ns.DeepCopy(updated) or updated
+    if toast.leftBar then
+        toast.leftBar:SetColorTexture(t.lr, t.lg, t.lb, 1.0)
+    end
+    if toast.body then
+        toast.body:SetText(string_format(L["Updated snapshots ready: %s."], summary))
+    end
+    if toast.btnUpdate and toast.btnUpdate.Repaint then toast.btnUpdate:Repaint() end
+    if toast.btnDismiss and toast.btnDismiss.Repaint then toast.btnDismiss:Repaint() end
+    if toast.RegisterEvent then
+        toast:RegisterEvent("PLAYER_REGEN_DISABLED")
+    end
+    toast:Show()
+    return toast
 end

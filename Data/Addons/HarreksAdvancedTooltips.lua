@@ -4,8 +4,8 @@ ns.Data.addons["HarreksAdvancedTooltips"] = {
 		["HATDB"] = {
 			["model"] = "flat",
 			["data"] = {
-				["useModifier"] = false,
 				["modifierKey"] = "shift",
+				["useModifier"] = false,
 			},
 		},
 	},

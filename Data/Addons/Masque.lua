@@ -8,11 +8,13 @@ ns.Data.addons["Masque"] = {
 				["profiles"] = {
 					["NemPvE"] = {
 						["LDB"] = {
-							["hide"] = true,
 							["position"] = 0,
+							["hide"] = true,
 						},
+						["API_VERSION"] = 120001,
 						["Groups"] = {
 							["MiniAuras_Important Auras"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -28,13 +30,13 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_StanceBar"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -49,12 +51,12 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Inventory_GuildBankFrame"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -69,9 +71,9 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["MiniCC_Precognition"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -87,12 +89,10 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["Blizzard Buffs_Target Buffs"] = {
-								["UseScale"] = true,
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+								["UseScale"] = true,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -107,9 +107,9 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["SkinID"] = "Retina",
 							},
 							["Cooldown Manager Tweaks_Buff Tracker"] = {
-								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -118,8 +118,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["Inherit"] = false,
 							},
 							["EnhanceQoL"] = {
+								["SkinID"] = "Classic Enhanced",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -129,12 +131,12 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Classic Enhanced",
 							},
 							["Blizzard Inventory_ContainerFrames"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -149,12 +151,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["MiniCC_Enemy CDs arena1"] = {
-								["UseScale"] = true,
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+								["UseScale"] = true,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -169,12 +169,14 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_EssentialCooldownViewer"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -189,10 +191,8 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Cooldown Manager Tweaks_Utility Cooldowns"] = {
-								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -201,11 +201,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["Inherit"] = false,
 							},
 							["Blizzard Inventory"] = {
-								["UseScale"] = true,
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+								["UseScale"] = true,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -220,11 +220,13 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["SkinID"] = "Retina",
 							},
 							["Blizzard Inventory_BankPanel"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -239,10 +241,8 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Cooldown Manager Tweaks_Custom Tracker"] = {
-								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -251,8 +251,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["Inherit"] = false,
 							},
 							["MiniCC"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -268,9 +270,9 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["MiniCC_Friendly CDs"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -286,13 +288,13 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_UtilityCooldownViewer"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -307,12 +309,12 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Inventory_ContainerFrame1"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -327,9 +329,9 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["MiniCC_Custom Auras"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -345,13 +347,13 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_MultiBar7"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -366,12 +368,12 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Inventory_MerchantFrame"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -386,12 +388,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["MiniCC_Enemy CDs arena3"] = {
-								["UseScale"] = true,
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+								["UseScale"] = true,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -406,12 +406,14 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_ActionBar"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -426,13 +428,13 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_PetBattleFrame"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -447,12 +449,12 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Inventory_ContainerFrame6"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -467,12 +469,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["MiniCC_Nameplates"] = {
-								["UseScale"] = true,
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+								["UseScale"] = true,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -487,12 +487,14 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_BuffIconCooldownViewer"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -507,13 +509,13 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_PossessBar"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -528,12 +530,12 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Inventory_InspectPaperDollFrame"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -548,9 +550,9 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["MiniCC_Healer CC"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -566,11 +568,9 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["EnhanceQoL_CooldownPanels"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -579,11 +579,13 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["Inherit"] = false,
 							},
 							["Blizzard Inventory_MailFrame"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -598,12 +600,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Buffs_Target Debuffs"] = {
-								["UseScale"] = true,
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+								["UseScale"] = true,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -618,11 +618,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["SkinID"] = "Retina",
 							},
 							["MiniCC_Enemy CDs arena2"] = {
-								["UseScale"] = true,
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+								["UseScale"] = true,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -637,8 +637,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["SkinID"] = "Retina",
 							},
 							["MiniAuras_Trinkets"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -654,13 +656,13 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_SpellFlyout"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -675,7 +677,6 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Baganator"] = {
 								["Colors"] = {
@@ -688,8 +689,8 @@ ns.Data.addons["Masque"] = {
 								},
 								["Inherit"] = false,
 								["Scale"] = 1.1,
-								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
+								["UseScale"] = true,
 							},
 							["Blizzard Buffs"] = {
 								["UseScale"] = true,
@@ -715,6 +716,7 @@ ns.Data.addons["Masque"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -729,13 +731,13 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_BuffBarCooldownViewer"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -750,9 +752,9 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["MiniCC_CC"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -768,9 +770,9 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["MiniAuras_Alerts"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -786,7 +788,6 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["MiniAuras_Healer Crowd Control"] = {
 								["Colors"] = {
@@ -805,10 +806,11 @@ ns.Data.addons["Masque"] = {
 								},
 								["Inherit"] = false,
 								["Scale"] = 1.1,
-								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
+								["UseScale"] = true,
 							},
 							["MiniCC_Kick Timer"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -824,9 +826,9 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["MiniAuras_Crowd Control"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -842,13 +844,13 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_MultiBar6"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -863,13 +865,12 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
-							["Blizzard Action Bars_MultiBarBottomLeft"] = {
+							["Blizzard Inventory_EquipmentFlyoutFrame"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-								["Scale"] = 1.1,
+								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -884,13 +885,13 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_ExtraAbilityContainer"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -905,7 +906,6 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
 							["Blizzard Buffs_Buffs"] = {
 								["UseScale"] = true,
@@ -928,6 +928,7 @@ ns.Data.addons["Masque"] = {
 								},
 							},
 							["MiniCC_Friendly Indicators"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -943,13 +944,27 @@ ns.Data.addons["Masque"] = {
 									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Retina",
+							},
+							["Baganator_Bag"] = {
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+								["Scale"] = 1.1,
+								["SkinID"] = "Serenity - Square Redux",
+								["UseScale"] = true,
 							},
 							["Blizzard Action Bars_MultiBar5"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -964,31 +979,105 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
-							},
-							["MiniCC_Trinkets"] = {
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-								["SkinID"] = "Retina",
 							},
 							["Blizzard Action Bars_MultiBarLeft"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+							},
+							["Blizzard Action Bars_MultiBarBottomRight"] = {
+								["Upgraded"] = true,
+								["UseScale"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Scale"] = 1.1,
+								["Inherit"] = false,
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+							},
+							["Blizzard Buffs_Debuffs"] = {
+								["UseScale"] = true,
+								["Inherit"] = false,
+								["Scale"] = 1.1,
+								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+							},
+							["Cooldown Manager Tweaks_Essential Cooldowns"] = {
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+							},
+							["Minimap"] = {
+								["Disabled"] = true,
+								["Inherit"] = false,
+							},
+							["Masque"] = {
+								["Scale"] = 1.1,
+								["UseScale"] = true,
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+								["SkinID"] = "Serenity - Square Redux",
+							},
+							["MiniCC_Alerts"] = {
+								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1005,7 +1094,7 @@ ns.Data.addons["Masque"] = {
 								},
 								["Inherit"] = false,
 							},
-							["EnhanceQoL_Unit Frame Buffs/Debuffs"] = {
+							["Teleport Menu"] = {
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1013,15 +1102,105 @@ ns.Data.addons["Masque"] = {
 										[3] = 0.4470588266849518,
 										[4] = 1,
 									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
 								},
 								["Inherit"] = false,
-								["SkinID"] = "Classic Enhanced",
+								["Scale"] = 1.1,
+								["SkinID"] = "Serenity - Square Redux",
+								["UseScale"] = true,
 							},
-							["Blizzard Buffs_Debuffs"] = {
+							["MiniAuras_Personal Auras"] = {
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+								["Scale"] = 1.1,
+								["SkinID"] = "Serenity - Square Redux",
+								["UseScale"] = true,
+							},
+							["Blizzard Action Bars_PetBar"] = {
+								["Upgraded"] = true,
+								["UseScale"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Scale"] = 1.1,
+								["Inherit"] = false,
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+							},
+							["Blizzard Action Bars"] = {
 								["UseScale"] = true,
 								["Inherit"] = false,
 								["Scale"] = 1.1,
 								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+							},
+							["Blizzard Action Bars_OverrideActionBar"] = {
+								["Upgraded"] = true,
+								["UseScale"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Scale"] = 1.1,
+								["Inherit"] = false,
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+							},
+							["Blizzard Inventory_LootFrame"] = {
+								["Upgraded"] = true,
+								["UseScale"] = true,
+								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1041,6 +1220,7 @@ ns.Data.addons["Masque"] = {
 								["Upgraded"] = true,
 								["UseScale"] = true,
 								["SkinID"] = "Retina",
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1052,188 +1232,12 @@ ns.Data.addons["Masque"] = {
 										[1] = 0.6784313917160034,
 										[2] = 0.6784313917160034,
 										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-							},
-							["Blizzard Inventory_LootFrame"] = {
-								["Upgraded"] = true,
-								["UseScale"] = true,
-								["SkinID"] = "Retina",
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-							},
-							["Teleport Menu"] = {
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-								["Scale"] = 1.1,
-								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["MiniCC_Alerts"] = {
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-								["SkinID"] = "Retina",
-							},
-							["Blizzard Action Bars_OverrideActionBar"] = {
-								["Upgraded"] = true,
-								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-								["Scale"] = 1.1,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-							},
-							["Blizzard Action Bars"] = {
-								["UseScale"] = true,
-								["Inherit"] = false,
-								["Scale"] = 1.1,
-								["SkinID"] = "Serenity - Square Redux",
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-							},
-							["Blizzard Action Bars_PetBar"] = {
-								["Upgraded"] = true,
-								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-								["Scale"] = 1.1,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-							},
-							["MiniAuras_Personal Auras"] = {
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-								["Scale"] = 1.1,
-								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Masque"] = {
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
-										[4] = 1,
-									},
-								},
-								["Scale"] = 1.1,
-								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Minimap"] = {
-								["Disabled"] = true,
-								["Inherit"] = false,
-							},
-							["Cooldown Manager Tweaks_Essential Cooldowns"] = {
-								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
 										[4] = 1,
 									},
 								},
 							},
 							["Blizzard Action Bars_CooldownViewer"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1242,23 +1246,15 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["Inherit"] = false,
 							},
-							["Blizzard Action Bars_MultiBarBottomRight"] = {
-								["Upgraded"] = true,
-								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-								["Scale"] = 1.1,
+							["EnhanceQoL_Unit Frame Buffs/Debuffs"] = {
+								["SkinID"] = "Classic Enhanced",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
 										[2] = 0.8274509906768799,
 										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-									["Pushed"] = {
-										[1] = 0.6784313917160034,
-										[2] = 0.6784313917160034,
-										[3] = 0.658823549747467,
 										[4] = 1,
 									},
 								},
@@ -1269,6 +1265,7 @@ ns.Data.addons["Masque"] = {
 								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
 								["Scale"] = 1.1,
+								["Inherit"] = false,
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1283,36 +1280,8 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["Inherit"] = false,
 							},
-							["Baganator_Bag"] = {
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["Inherit"] = false,
-								["Scale"] = 1.1,
-								["UseScale"] = true,
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Cooldown Manager Tweaks"] = {
-								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-							},
-							["Blizzard Inventory_EquipmentFlyoutFrame"] = {
-								["Upgraded"] = true,
-								["UseScale"] = true,
+							["MiniCC_Trinkets"] = {
 								["SkinID"] = "Retina",
 								["Colors"] = {
 									["Normal"] = {
@@ -1330,6 +1299,38 @@ ns.Data.addons["Masque"] = {
 								},
 								["Inherit"] = false,
 							},
+							["Cooldown Manager Tweaks"] = {
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+							},
+							["Blizzard Action Bars_MultiBarBottomLeft"] = {
+								["Upgraded"] = true,
+								["UseScale"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Scale"] = 1.1,
+								["Inherit"] = false,
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+									["Pushed"] = {
+										[1] = 0.6784313917160034,
+										[2] = 0.6784313917160034,
+										[3] = 0.658823549747467,
+										[4] = 1,
+									},
+								},
+							},
 							["MiniAuras"] = {
 								["Colors"] = {
 									["Normal"] = {
@@ -1347,16 +1348,15 @@ ns.Data.addons["Masque"] = {
 								},
 								["Inherit"] = false,
 								["Scale"] = 1.1,
-								["UseScale"] = true,
 								["SkinID"] = "Serenity - Square Redux",
+								["UseScale"] = true,
 							},
 						},
-						["API_VERSION"] = 120001,
 					},
 					["NemPvP"] = {
 						["Groups"] = {
 							["MiniAuras_Important Auras"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1365,11 +1365,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_StanceBar"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1378,10 +1378,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Buffs_Debuffs"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1390,11 +1390,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_SpellFlyout"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1403,10 +1403,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Baganator"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1415,10 +1415,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Buffs"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1427,11 +1427,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_BuffBarCooldownViewer"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1440,10 +1440,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1452,10 +1452,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Baganator_Bag"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1464,10 +1464,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["MiniAuras_Alerts"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1476,10 +1476,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["MiniAuras_Healer Crowd Control"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1488,11 +1488,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_UtilityCooldownViewer"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1501,11 +1501,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_MultiBar6"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1514,11 +1514,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_MultiBar7"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1527,10 +1527,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Buffs_Buffs"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1539,11 +1539,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_MultiBar5"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1552,11 +1552,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_PetBattleFrame"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1565,10 +1565,9 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["MiniAuras"] = {
 								["Inherit"] = false,
+							},
+							["Masque"] = {
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1581,7 +1580,7 @@ ns.Data.addons["Masque"] = {
 							},
 							["Blizzard Action Bars_ActionBar"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1590,10 +1589,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Teleport Menu"] = {
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1602,11 +1601,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_BuffIconCooldownViewer"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1615,11 +1614,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_PetBar"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1628,11 +1627,10 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
-							["Blizzard Action Bars_MultiBarLeft"] = {
-								["Upgraded"] = true,
-								["Inherit"] = false,
+							["MiniAuras_Crowd Control"] = {
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1641,88 +1639,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Blizzard Action Bars_MultiBarBottomRight"] = {
-								["Upgraded"] = true,
 								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Blizzard Action Bars_PossessBar"] = {
-								["Upgraded"] = true,
-								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["MiniAuras_Personal Auras"] = {
-								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Blizzard Action Bars_ExtraAbilityContainer"] = {
-								["Upgraded"] = true,
-								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Blizzard Action Bars_EssentialCooldownViewer"] = {
-								["Upgraded"] = true,
-								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["SkinID"] = "Serenity - Square Redux",
-							},
-							["Blizzard Action Bars_MultiBarRight"] = {
-								["Upgraded"] = true,
-								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["SkinID"] = "Serenity - Square Redux",
 							},
 							["Blizzard Action Bars_OverrideActionBar"] = {
 								["Upgraded"] = true,
-								["Inherit"] = false,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1731,10 +1652,11 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
-							["MiniAuras_Crowd Control"] = {
-								["Inherit"] = false,
+							["Blizzard Action Bars_PossessBar"] = {
+								["Upgraded"] = true,
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1743,22 +1665,100 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
+								["Inherit"] = false,
+							},
+							["MiniAuras_Personal Auras"] = {
 								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+							},
+							["Blizzard Action Bars_EssentialCooldownViewer"] = {
+								["Upgraded"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+							},
+							["Blizzard Action Bars_ExtraAbilityContainer"] = {
+								["Upgraded"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+							},
+							["Blizzard Action Bars_MultiBarRight"] = {
+								["Upgraded"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+							},
+							["Blizzard Action Bars_MultiBarBottomRight"] = {
+								["Upgraded"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
+							},
+							["Blizzard Action Bars_MultiBarLeft"] = {
+								["Upgraded"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
+								["Inherit"] = false,
 							},
 							["Blizzard Action Bars_MultiBarBottomLeft"] = {
 								["Upgraded"] = true,
+								["SkinID"] = "Serenity - Square Redux",
+								["Colors"] = {
+									["Normal"] = {
+										[1] = 0.6666666865348816,
+										[2] = 0.8274509906768799,
+										[3] = 0.4470588266849518,
+										[4] = 1,
+									},
+								},
 								["Inherit"] = false,
-								["Colors"] = {
-									["Normal"] = {
-										[1] = 0.6666666865348816,
-										[2] = 0.8274509906768799,
-										[3] = 0.4470588266849518,
-										[4] = 1,
-									},
-								},
-								["SkinID"] = "Serenity - Square Redux",
 							},
-							["Masque"] = {
+							["MiniAuras"] = {
+								["SkinID"] = "Serenity - Square Redux",
 								["Colors"] = {
 									["Normal"] = {
 										[1] = 0.6666666865348816,
@@ -1767,7 +1767,7 @@ ns.Data.addons["Masque"] = {
 										[4] = 1,
 									},
 								},
-								["SkinID"] = "Serenity - Square Redux",
+								["Inherit"] = false,
 							},
 						},
 						["API_VERSION"] = 120001,

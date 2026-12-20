@@ -2,6 +2,25 @@
 
 ---
 
+## v12.1.28 — December 20, 2026
+
+### TalentLoadoutsEx Snapshot & Unified Update Notifications
+
+- **Bundled 262-loadout TalentLoadoutsEx snapshot across all 40 Retail specs.** Added curated meta talent loadouts with explicit Setup import modes (**Additive**, **Overwrite**, and **Opt Out**) and Level-1 fresh-install safety hardening.
+- **Unified optional login update toast.** Added per-addon profile content hashing (`profileVersions`) with an optional login update notification that opens `/nemsetup` pre-scoped to changed profiles in one click, never silently overwriting your setup on login.
+
+### Cross-Resolution Edit Mode Rebasing & 12.1.7 Refresh
+
+- **Rigid-group Edit Mode anchor rebasing and 12.1.7 layout refresh.** Refreshed bundled Retail Edit Mode layouts to the 59-system 12.1.7 cache and rebased anchors into rigid groups so Action Bars 1–3, Stance Bar, and CastBar stay flush across 16:10 laptops, 16:9, 21:9, and 32:9 monitors, with a re-centered PvE CastBar and edge-anchored side and corner frames.
+- **Safe layout validation, NPE tracking, and one-time migration.** Added Edit Mode parse validation, NPE-safe event-confirmed active layout tracking, and a safe one-time out-of-combat migration (also available via `/nemui migrate-editmode`) that updates untouched legacy anchors while preserving your own edits.
+
+### Fresh-Install Dependencies, APR, Myslot & 3-Group CVars
+
+- **Restored `Syndicator` and transitive dependency protection.** Restored `Syndicator` alongside `Baganator` in both `NemPvE` and `NemPvP` addon sets and added transitive required and companion dependency protection across Setup and the Addon Manager.
+- **`Azeroth Pilot Reloaded` (`APR`) profile import.** Added `APR` AceDB profile import to both `NemPvE` and `NemPvP` while excluding personal quest and route progress.
+- **Opt-in `Myslot` class-filtered keybind & macro presets.** Bundled all 80 PII-free class-filtered `Myslot` presets as an opt-in Retail Setup import with an **Open `/myslot`** helper button.
+- **Three-group Step 3 CVar presets.** Split Step 3 CVars into three independently backed-up groups: **UI & Gameplay** (including `autoLootDefault` and always-show action bars), opt-in **Hardware-Agnostic Graphics Quality Preset**, and opt-in **Sound Volume Preset**.
+
 ## v12.1.27 — December 20, 2026
 
 ### Swap Experience, Toasts & Undo

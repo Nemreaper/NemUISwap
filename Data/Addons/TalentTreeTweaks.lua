@@ -13,9 +13,9 @@ ns.Data.addons["TalentTreeTweaks"] = {
 					["ReduceTaint"] = true,
 					["ExportInspectedBuild"] = true,
 					["TooltipIds"] = true,
-					["ReduceSpam"] = true,
-					["MiscFixes"] = true,
 					["AlwaysShowGates"] = true,
+					["MiscFixes"] = true,
+					["ReduceSpam"] = true,
 					["ChangeBackground"] = true,
 					["CopyTalentButtonInfo"] = true,
 					["BulkProfessionUpgrade"] = true,
@@ -59,30 +59,30 @@ ns.Data.addons["TalentTreeTweaks"] = {
 						["unlockShareButton"] = true,
 					},
 					["MiniTreeInTooltip"] = {
-						["diffGreen"] = {
-							["r"] = 0,
-							["g"] = 1,
-							["b"] = 0,
-						},
+						["inactiveSubTreeAlpha"] = 0.5,
 						["displayStyle"] = "simple-default-diff",
-						["diffOrange"] = {
-							["r"] = 1,
-							["g"] = 1,
-							["b"] = 0,
-						},
+						["upgradedDisplayStyle"] = 1,
 						["diffRed"] = {
 							["r"] = 1,
 							["g"] = 0,
 							["b"] = 0,
 						},
 						["scale"] = 1,
-						["inactiveSubTreeAlpha"] = 0.5,
+						["diffGreen"] = {
+							["r"] = 0,
+							["g"] = 1,
+							["b"] = 0,
+						},
 						["diffYellow"] = {
 							["r"] = 1,
 							["g"] = 1,
 							["b"] = 1,
 						},
-						["upgradedDisplayStyle"] = 1,
+						["diffOrange"] = {
+							["r"] = 1,
+							["g"] = 1,
+							["b"] = 0,
+						},
 					},
 					["ReduceTaint"] = {
 						["alwaysReplaceShareButton"] = false,
@@ -112,13 +112,13 @@ ns.Data.addons["TalentTreeTweaks"] = {
 							["rowColInfo"] = false,
 						},
 					},
-					["HighlightCascadeRepurchable"] = {
-						["color"] = {
-							["a"] = 0.5,
-							["r"] = 0,
-							["g"] = 0,
-							["b"] = 1,
-						},
+					["Drive Auto Purchaser"] = {
+						["node-103882"] = 128290,
+						["node-103881"] = 128288,
+						["reportPurchases"] = true,
+						["node-104094"] = 128608,
+						["node-103879"] = 128281,
+						["node-103880"] = 128622,
 					},
 					["AlwaysShowGates"] = {
 						["shiftHeroTrees"] = false,
@@ -132,13 +132,13 @@ ns.Data.addons["TalentTreeTweaks"] = {
 					},
 					["CopyTalentButtonInfo"] = {},
 					["HeroTalents"] = {},
-					["Drive Auto Purchaser"] = {
-						["node-103882"] = 128290,
-						["node-103881"] = 128288,
-						["reportPurchases"] = true,
-						["node-104094"] = 128608,
-						["node-103879"] = 128281,
-						["node-103880"] = 128622,
+					["HighlightCascadeRepurchable"] = {
+						["color"] = {
+							["a"] = 0.5,
+							["r"] = 0,
+							["g"] = 0,
+							["b"] = 1,
+						},
 					},
 					["Skyriding Auto Purchaser"] = {
 						["reshiiWrapsEnabled"] = true,

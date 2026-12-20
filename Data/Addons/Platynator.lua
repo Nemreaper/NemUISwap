@@ -551,15 +551,15 @@ ns.Data.addons["Platynator"] = {
 										["layer"] = 2,
 										["asset"] = "MM: Blizzard Classic Level",
 										["width"] = 1,
+										["height"] = 1,
 										["anchor"] = {
 											[1] = "RIGHT",
 											[2] = 84,
 											[3] = 0,
 										},
-										["height"] = 1,
-										["sliced"] = false,
-										["scale"] = 1,
 										["kind"] = "fixed",
+										["scale"] = 1,
+										["sliced"] = false,
 									},
 								},
 								["specialBars"] = {},
@@ -653,10 +653,10 @@ ns.Data.addons["Platynator"] = {
 											["enrage"] = false,
 											["dispellable"] = true,
 											["showLongDurations"] = true,
-											["friendlyFromYou"] = true,
-											["important"] = true,
 											["magic"] = false,
+											["important"] = true,
 											["defensive"] = false,
+											["friendlyFromYou"] = true,
 										},
 										["showType"] = true,
 										["layer"] = 1,
@@ -703,10 +703,10 @@ ns.Data.addons["Platynator"] = {
 											["kind"] = "duration",
 										},
 										["direction"] = "RIGHT",
-										["showSwipe"] = true,
+										["layer"] = 1,
 										["kind"] = "crowdControl",
 										["scale"] = 1,
-										["layer"] = 1,
+										["showSwipe"] = true,
 										["showCountdown"] = true,
 										["height"] = 1,
 										["showTooltips"] = true,
@@ -825,32 +825,32 @@ ns.Data.addons["Platynator"] = {
 											},
 											[3] = {
 												["enabled"] = {
-													["warning"] = true,
 													["transition"] = true,
-													["safe"] = true,
+													["warning"] = true,
 													["offtank"] = true,
+													["safe"] = true,
 												},
 												["combatOnly"] = false,
 												["colors"] = {
-													["transition"] = {
-														["r"] = 1,
-														["g"] = 0.6274509803921569,
-														["b"] = 0,
-													},
 													["warning"] = {
 														["b"] = 0.196078431372549,
 														["g"] = 0.1921568627450981,
 														["r"] = 0.992156862745098,
 													},
-													["offtank"] = {
-														["r"] = 0.05882352941176471,
-														["g"] = 0.6666666666666666,
-														["b"] = 0.7843137254901961,
+													["transition"] = {
+														["r"] = 1,
+														["g"] = 0.6274509803921569,
+														["b"] = 0,
 													},
 													["safe"] = {
 														["r"] = 0.05882352941176471,
 														["g"] = 0.5882352941176471,
 														["b"] = 0.9019607843137256,
+													},
+													["offtank"] = {
+														["r"] = 0.05882352941176471,
+														["g"] = 0.6666666666666666,
+														["b"] = 0.7843137254901961,
 													},
 												},
 												["kind"] = "threat",
@@ -869,15 +869,15 @@ ns.Data.addons["Platynator"] = {
 														["g"] = 0.5058823529411764,
 														["b"] = 0,
 													},
-													["friendly"] = {
-														["b"] = 0.00784313725490196,
-														["g"] = 0.807843137254902,
-														["r"] = 0.05490196078431373,
-													},
 													["hostile"] = {
 														["b"] = 0.196078431372549,
 														["g"] = 0.1921568627450981,
 														["r"] = 0.992156862745098,
+													},
+													["friendly"] = {
+														["b"] = 0.00784313725490196,
+														["g"] = 0.807843137254902,
+														["r"] = 0.05490196078431373,
 													},
 												},
 												["kind"] = "reaction",
@@ -893,9 +893,8 @@ ns.Data.addons["Platynator"] = {
 											},
 											["asset"] = "MM: Absorb Wide",
 										},
-										["foreground"] = {
-											["asset"] = "MM: Fade Bottom",
-										},
+										["anchor"] = {},
+										["kind"] = "health",
 										["background"] = {
 											["color"] = {
 												["a"] = 1,
@@ -906,8 +905,9 @@ ns.Data.addons["Platynator"] = {
 											["applyColor"] = true,
 											["asset"] = "MM: Solid Grey",
 										},
-										["kind"] = "health",
-										["anchor"] = {},
+										["foreground"] = {
+											["asset"] = "MM: Fade Bottom",
+										},
 									},
 									[2] = {
 										["scale"] = 1,
@@ -988,6 +988,12 @@ ns.Data.addons["Platynator"] = {
 											["applyColor"] = true,
 											["asset"] = "MM: Glow",
 										},
+										["kind"] = "cast",
+										["anchor"] = {
+											[1] = "TOP",
+											[2] = 0,
+											[3] = -8,
+										},
 										["background"] = {
 											["color"] = {
 												["a"] = 1,
@@ -1001,12 +1007,6 @@ ns.Data.addons["Platynator"] = {
 										["foreground"] = {
 											["asset"] = "MM: Fade Bottom",
 										},
-										["kind"] = "cast",
-										["anchor"] = {
-											[1] = "TOP",
-											[2] = 0,
-											[3] = -8,
-										},
 										["interruptMarker"] = {
 											["color"] = {
 												["b"] = 1,
@@ -1019,69 +1019,69 @@ ns.Data.addons["Platynator"] = {
 								},
 								["markers"] = {
 									[1] = {
-										["scale"] = 0.9,
-										["layer"] = 3,
 										["color"] = {
 											["r"] = 1,
 											["g"] = 1,
 											["b"] = 1,
 										},
-										["kind"] = "quest",
-										["asset"] = "normal/quest-blizzard",
+										["layer"] = 3,
 										["anchor"] = {
 											[1] = "RIGHT",
 											[2] = -64,
 											[3] = 0,
 										},
+										["kind"] = "quest",
+										["asset"] = "normal/quest-blizzard",
+										["scale"] = 0.9,
 									},
 									[2] = {
-										["scale"] = 0.53,
-										["layer"] = 3,
 										["color"] = {
 											["r"] = 0.392156862745098,
 											["g"] = 0.4823529411764706,
 											["b"] = 0.4980392156862745,
 										},
-										["kind"] = "cannotInterrupt",
-										["asset"] = "normal/blizzard-shield",
+										["layer"] = 3,
 										["anchor"] = {
 											[1] = "TOPLEFT",
 											[2] = -68,
 											[3] = -10,
 										},
+										["kind"] = "cannotInterrupt",
+										["asset"] = "normal/blizzard-shield",
+										["scale"] = 0.53,
 									},
 									[3] = {
 										["openWorldOnly"] = false,
-										["scale"] = 1.25,
-										["layer"] = 3,
 										["anchor"] = {
 											[1] = "RIGHT",
 											[2] = 92,
 											[3] = 0,
 										},
-										["kind"] = "elite",
-										["asset"] = "special/blizzard-elite-around",
-										["color"] = {
-											["r"] = 1,
-											["g"] = 1,
-											["b"] = 1,
-										},
-									},
-									[4] = {
-										["scale"] = 1,
 										["layer"] = 3,
 										["color"] = {
 											["r"] = 1,
 											["g"] = 1,
 											["b"] = 1,
 										},
-										["kind"] = "raid",
-										["asset"] = "normal/blizzard-raid",
+										["kind"] = "elite",
+										["asset"] = "special/blizzard-elite-around",
+										["scale"] = 1.25,
+									},
+									[4] = {
+										["color"] = {
+											["r"] = 1,
+											["g"] = 1,
+											["b"] = 1,
+										},
+										["layer"] = 3,
 										["anchor"] = {
 											[1] = "BOTTOM",
 											[2] = 0,
 											[3] = 20,
 										},
+										["kind"] = "raid",
+										["asset"] = "normal/blizzard-raid",
+										["scale"] = 1,
 									},
 								},
 								["texts"] = {
@@ -1143,11 +1143,6 @@ ns.Data.addons["Platynator"] = {
 														["g"] = 0.75,
 														["b"] = 0.25,
 													},
-													["trivial"] = {
-														["r"] = 0.5,
-														["g"] = 0.5,
-														["b"] = 0.5,
-													},
 													["verydifficult"] = {
 														["r"] = 1,
 														["g"] = 0.5,
@@ -1158,17 +1153,22 @@ ns.Data.addons["Platynator"] = {
 														["g"] = 0.82,
 														["b"] = 0,
 													},
+													["trivial"] = {
+														["r"] = 0.5,
+														["g"] = 0.5,
+														["b"] = 0.5,
+													},
 												},
 												["kind"] = "difficulty",
 											},
 										},
-										["showModifiers"] = false,
+										["kind"] = "level",
 										["anchor"] = {
 											[1] = "RIGHT",
 											[2] = 83,
 											[3] = 0,
 										},
-										["kind"] = "level",
+										["showModifiers"] = false,
 										["scale"] = 1,
 										["color"] = {
 											["r"] = 0.874509871006012,
@@ -1185,9 +1185,9 @@ ns.Data.addons["Platynator"] = {
 										["layer"] = 0,
 										["asset"] = "MM: Glow",
 										["width"] = 0.7,
-										["kind"] = "target",
-										["anchor"] = {},
 										["sliced"] = false,
+										["anchor"] = {},
+										["kind"] = "target",
 										["height"] = 0.5,
 										["color"] = {
 											["a"] = 1,
@@ -1261,32 +1261,32 @@ ns.Data.addons["Platynator"] = {
 											},
 											[2] = {
 												["enabled"] = {
-													["warning"] = true,
 													["transition"] = true,
-													["safe"] = true,
+													["warning"] = true,
 													["offtank"] = true,
+													["safe"] = true,
 												},
 												["combatOnly"] = true,
 												["colors"] = {
-													["warning"] = {
-														["r"] = 1,
-														["g"] = 0.2352941334247589,
-														["b"] = 0.529411792755127,
-													},
 													["transition"] = {
 														["r"] = 0.9098039865493774,
 														["g"] = 0.8313726186752319,
 														["b"] = 0.207843154668808,
 													},
-													["offtank"] = {
-														["r"] = 0.501960813999176,
-														["g"] = 0.501960813999176,
-														["b"] = 1,
+													["warning"] = {
+														["r"] = 1,
+														["g"] = 0.2352941334247589,
+														["b"] = 0.529411792755127,
 													},
 													["safe"] = {
 														["r"] = 0.8196079134941101,
 														["g"] = 0.2039215862751007,
 														["b"] = 0.1215686351060867,
+													},
+													["offtank"] = {
+														["r"] = 0.501960813999176,
+														["g"] = 0.501960813999176,
+														["b"] = 1,
 													},
 												},
 												["kind"] = "threat",
@@ -1305,15 +1305,15 @@ ns.Data.addons["Platynator"] = {
 														["g"] = 0.7764706611633301,
 														["b"] = 0.062745101749897,
 													},
-													["friendly"] = {
-														["r"] = 0.05490196496248245,
-														["g"] = 0.8078432083129883,
-														["b"] = 0.007843137718737125,
-													},
 													["hostile"] = {
 														["r"] = 0.7450980544090271,
 														["g"] = 0.1843137294054031,
 														["b"] = 0.1098039299249649,
+													},
+													["friendly"] = {
+														["r"] = 0.05490196496248245,
+														["g"] = 0.8078432083129883,
+														["b"] = 0.007843137718737125,
 													},
 												},
 												["kind"] = "reaction",
@@ -1331,12 +1331,9 @@ ns.Data.addons["Platynator"] = {
 											["asset"] = "MM: Blizzard Midnight",
 											["width"] = 1,
 										},
-										["anchor"] = {
-											[1] = "TOP",
-											[2] = 0,
-											[3] = -8.5,
+										["foreground"] = {
+											["asset"] = "Wglass",
 										},
-										["kind"] = "health",
 										["background"] = {
 											["color"] = {
 												["a"] = 1,
@@ -1347,27 +1344,30 @@ ns.Data.addons["Platynator"] = {
 											["applyColor"] = true,
 											["asset"] = "Wglass",
 										},
-										["foreground"] = {
-											["asset"] = "Wglass",
+										["kind"] = "health",
+										["anchor"] = {
+											[1] = "TOP",
+											[2] = 0,
+											[3] = -8.5,
 										},
 									},
 								},
 								["markers"] = {
 									[1] = {
-										["color"] = {
-											["b"] = 1,
-											["g"] = 1,
-											["r"] = 1,
-										},
-										["layer"] = 3,
 										["anchor"] = {
 											[1] = "BOTTOM",
 											[2] = 0,
 											[3] = 15,
 										},
+										["layer"] = 3,
+										["scale"] = 1.5,
 										["kind"] = "raid",
 										["asset"] = "normal/blizzard-raid",
-										["scale"] = 1.5,
+										["color"] = {
+											["b"] = 1,
+											["g"] = 1,
+											["r"] = 1,
+										},
 									},
 								},
 								["texts"] = {
@@ -1398,15 +1398,15 @@ ns.Data.addons["Platynator"] = {
 														["g"] = 0.7764706611633301,
 														["b"] = 0.062745101749897,
 													},
-													["friendly"] = {
-														["r"] = 0.05490196496248245,
-														["g"] = 0.8078432083129883,
-														["b"] = 0.007843137718737125,
-													},
 													["hostile"] = {
 														["r"] = 0.7450980544090271,
 														["g"] = 0.1843137294054031,
 														["b"] = 0.1098039299249649,
+													},
+													["friendly"] = {
+														["r"] = 0.05490196496248245,
+														["g"] = 0.8078432083129883,
+														["b"] = 0.007843137718737125,
 													},
 												},
 												["kind"] = "reaction",
@@ -1427,9 +1427,9 @@ ns.Data.addons["Platynator"] = {
 										["layer"] = 0,
 										["asset"] = "MM: Glow",
 										["width"] = 0.5,
-										["kind"] = "target",
-										["height"] = 0.5,
 										["sliced"] = false,
+										["height"] = 0.5,
+										["kind"] = "target",
 										["anchor"] = {},
 										["color"] = {
 											["a"] = 1,
@@ -1476,20 +1476,20 @@ ns.Data.addons["Platynator"] = {
 								["bars"] = {},
 								["markers"] = {
 									[1] = {
-										["anchor"] = {
-											[1] = "BOTTOM",
-											[2] = 0,
-											[3] = 12,
-										},
-										["kind"] = "raid",
 										["color"] = {
 											["r"] = 1,
 											["g"] = 1,
 											["b"] = 1,
 										},
+										["kind"] = "raid",
+										["scale"] = 1,
 										["layer"] = 3,
 										["asset"] = "normal/blizzard-raid",
-										["scale"] = 1,
+										["anchor"] = {
+											[1] = "BOTTOM",
+											[2] = 0,
+											[3] = 12,
+										},
 									},
 								},
 								["texts"] = {
@@ -1520,15 +1520,15 @@ ns.Data.addons["Platynator"] = {
 														["g"] = 0.7764706611633301,
 														["r"] = 0.7882353663444519,
 													},
-													["friendly"] = {
-														["b"] = 0.007843137718737125,
-														["g"] = 0.8078432083129883,
-														["r"] = 0.05490196496248245,
-													},
 													["hostile"] = {
 														["b"] = 0.1098039299249649,
 														["g"] = 0.1843137294054031,
 														["r"] = 0.7450980544090271,
+													},
+													["friendly"] = {
+														["b"] = 0.007843137718737125,
+														["g"] = 0.8078432083129883,
+														["r"] = 0.05490196496248245,
 													},
 												},
 												["kind"] = "reaction",
@@ -1580,9 +1580,9 @@ ns.Data.addons["Platynator"] = {
 										["layer"] = 4,
 										["asset"] = "MM: Arrow Solid",
 										["width"] = 1.27,
-										["kind"] = "target",
-										["height"] = 1.36,
 										["sliced"] = true,
+										["height"] = 1.36,
+										["kind"] = "target",
 										["anchor"] = {},
 										["scale"] = 0.85,
 									},
@@ -1597,10 +1597,10 @@ ns.Data.addons["Platynator"] = {
 										["asset"] = "MM: Arrow Solid",
 										["width"] = 1.27,
 										["scale"] = 0.85,
-										["kind"] = "mouseover",
-										["height"] = 1.36,
 										["sliced"] = true,
 										["anchor"] = {},
+										["kind"] = "mouseover",
+										["height"] = 1.36,
 										["includeTarget"] = true,
 									},
 								},
@@ -1699,10 +1699,10 @@ ns.Data.addons["Platynator"] = {
 											["enrage"] = true,
 											["dispellable"] = true,
 											["showLongDurations"] = true,
-											["friendlyFromYou"] = true,
-											["important"] = true,
 											["magic"] = false,
+											["important"] = true,
 											["defensive"] = false,
+											["friendlyFromYou"] = true,
 										},
 										["showType"] = false,
 										["layer"] = 1,
@@ -1778,7 +1778,7 @@ ns.Data.addons["Platynator"] = {
 										},
 										["kind"] = "crowdControl",
 										["scale"] = 0.9,
-										["showSwipe"] = true,
+										["layer"] = 1,
 										["showCountdown"] = true,
 										["anchor"] = {
 											[1] = "RIGHT",
@@ -1791,7 +1791,7 @@ ns.Data.addons["Platynator"] = {
 										["textScale"] = 1,
 										["height"] = 1,
 										["padding"] = 0.1,
-										["layer"] = 1,
+										["showSwipe"] = true,
 										["filters"] = {
 											["includeExtras"] = false,
 											["fromYou"] = false,
@@ -1865,32 +1865,32 @@ ns.Data.addons["Platynator"] = {
 										["autoColors"] = {
 											[1] = {
 												["enabled"] = {
-													["warning"] = true,
 													["transition"] = true,
-													["safe"] = false,
+													["warning"] = true,
 													["offtank"] = true,
+													["safe"] = false,
 												},
 												["combatOnly"] = true,
 												["colors"] = {
-													["transition"] = {
-														["b"] = 0.207843154668808,
-														["g"] = 0.8313726186752319,
-														["r"] = 0.9098039865493774,
-													},
 													["warning"] = {
 														["b"] = 0.529411792755127,
 														["g"] = 0.2352941334247589,
 														["r"] = 1,
 													},
-													["offtank"] = {
-														["b"] = 1,
-														["g"] = 0.501960813999176,
-														["r"] = 0.501960813999176,
+													["transition"] = {
+														["b"] = 0.207843154668808,
+														["g"] = 0.8313726186752319,
+														["r"] = 0.9098039865493774,
 													},
 													["safe"] = {
 														["b"] = 0.1215686351060867,
 														["g"] = 0.2039215862751007,
 														["r"] = 0.8196079134941101,
+													},
+													["offtank"] = {
+														["b"] = 1,
+														["g"] = 0.501960813999176,
+														["r"] = 0.501960813999176,
 													},
 												},
 												["kind"] = "threat",
@@ -1972,25 +1972,26 @@ ns.Data.addons["Platynator"] = {
 														["g"] = 0.7764705882352941,
 														["r"] = 0.788235294117647,
 													},
-													["friendly"] = {
-														["b"] = 0.00784313725490196,
-														["g"] = 0.807843137254902,
-														["r"] = 0.05490196078431373,
-													},
 													["hostile"] = {
 														["b"] = 0.1098039299249649,
 														["g"] = 0.1843137294054031,
 														["r"] = 0.7450980544090271,
+													},
+													["friendly"] = {
+														["b"] = 0.00784313725490196,
+														["g"] = 0.807843137254902,
+														["r"] = 0.05490196078431373,
 													},
 												},
 												["kind"] = "reaction",
 											},
 										},
 										["relativeTo"] = 0,
-										["anchor"] = {},
 										["foreground"] = {
 											["asset"] = "Wglass",
 										},
+										["anchor"] = {},
+										["kind"] = "health",
 										["background"] = {
 											["color"] = {
 												["a"] = 1,
@@ -2001,7 +2002,6 @@ ns.Data.addons["Platynator"] = {
 											["applyColor"] = true,
 											["asset"] = "Wglass",
 										},
-										["kind"] = "health",
 										["scale"] = 1,
 									},
 									[2] = {
@@ -2093,15 +2093,14 @@ ns.Data.addons["Platynator"] = {
 											["applyColor"] = true,
 											["asset"] = "MM: Glow",
 										},
-										["foreground"] = {
-											["asset"] = "Wglass",
-										},
 										["anchor"] = {
 											[1] = "TOP",
 											[2] = 0,
 											[3] = -10,
 										},
-										["kind"] = "cast",
+										["foreground"] = {
+											["asset"] = "Wglass",
+										},
 										["background"] = {
 											["color"] = {
 												["a"] = 1,
@@ -2112,6 +2111,7 @@ ns.Data.addons["Platynator"] = {
 											["applyColor"] = true,
 											["asset"] = "Wglass",
 										},
+										["kind"] = "cast",
 										["interruptMarker"] = {
 											["color"] = {
 												["a"] = 1,
@@ -2125,32 +2125,32 @@ ns.Data.addons["Platynator"] = {
 								},
 								["markers"] = {
 									[1] = {
-										["color"] = {
-											["b"] = 0.4980392156862745,
-											["g"] = 0.4823529411764706,
-											["r"] = 0.392156862745098,
-										},
-										["layer"] = 3,
 										["anchor"] = {
 											[1] = "TOPLEFT",
 											[2] = -67.5,
 											[3] = -9.5,
 										},
+										["layer"] = 3,
+										["scale"] = 0.6,
 										["kind"] = "cannotInterrupt",
 										["asset"] = "normal/blizzard-shield",
-										["scale"] = 0.6,
+										["color"] = {
+											["b"] = 0.4980392156862745,
+											["g"] = 0.4823529411764706,
+											["r"] = 0.392156862745098,
+										},
 									},
 									[2] = {
+										["anchor"] = {},
+										["layer"] = 2,
+										["scale"] = 0.66,
+										["kind"] = "raid",
+										["asset"] = "normal/blizzard-raid",
 										["color"] = {
 											["b"] = 1,
 											["g"] = 1,
 											["r"] = 1,
 										},
-										["layer"] = 2,
-										["anchor"] = {},
-										["kind"] = "raid",
-										["asset"] = "normal/blizzard-raid",
-										["scale"] = 0.66,
 									},
 								},
 								["texts"] = {
@@ -2345,10 +2345,12 @@ ns.Data.addons["Platynator"] = {
 							[253] = {
 								["buffs"] = {
 									["include"] = {},
+									["includeAllPlayers"] = {},
 									["exclude"] = {},
 								},
 								["debuffs"] = {
 									["include"] = {},
+									["includeAllPlayers"] = {},
 									["exclude"] = {},
 								},
 							},

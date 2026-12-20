@@ -982,6 +982,23 @@ local function PopupDrop(self)
     end
 end
 
+local function EnableAddonWithDeps(name, updateActiveProfile)
+    Mgr:EnableAddOn(name)
+    if updateActiveProfile and activeProfileName then
+        Mgr:SetAddonInProfile(activeProfileName, name, true)
+    end
+    if Mgr.GetTransitiveDependencies then
+        for _, depName in ipairs(Mgr:GetTransitiveDependencies(name)) do
+            if Mgr:IsAddonInstalled(depName) and not Mgr:IsAddonHardLocked(depName) then
+                Mgr:EnableAddOn(depName)
+                if updateActiveProfile and activeProfileName then
+                    Mgr:SetAddonInProfile(activeProfileName, depName, true)
+                end
+            end
+        end
+    end
+end
+
 StaticPopupDialogs["NEMADDON_NEW_PROFILE"] = {
     text = "",
     button1 = ACCEPT, button2 = CANCEL,
@@ -1062,9 +1079,13 @@ StaticPopupDialogs["NEMADDON_CONFIRM_BULK"] = {
         local d = self.data
         if not (d and d.names) then return end
         for _, name in ipairs(d.names) do
-            if d.enable then Mgr:EnableAddOn(name) else Mgr:DisableAddOn(name) end
-            if activeProfileName then
-                Mgr:SetAddonInProfile(activeProfileName, name, d.enable)
+            if d.enable then
+                EnableAddonWithDeps(name, true)
+            else
+                Mgr:DisableAddOn(name)
+                if activeProfileName then
+                    Mgr:SetAddonInProfile(activeProfileName, name, false)
+                end
             end
         end
         Mgr:SaveAddOns()
@@ -1635,7 +1656,12 @@ local function GetProfileAddonsSubmenu(pName)
             text = (enabled and "|cffffffff" or "|cff777777") .. title .. "|r",
             func = function()
                 if GuardCombat() then return end
-                if enabled then Mgr:DisableAddOn(aName) else Mgr:EnableAddOn(aName) end
+                if Mgr:IsAddonHardLocked(aName) or Mgr:IsAddonLocked(aName) then return end
+                if enabled then
+                    Mgr:DisableAddOn(aName)
+                else
+                    EnableAddonWithDeps(aName, false)
+                end
                 UI:Refresh()
             end,
         })
@@ -1684,7 +1710,7 @@ local function GetProfileSubmenu(pName)
             func = function()
                 if GuardCombat() then return end
                 if p and p.addons then
-                    for name in pairs(p.addons) do Mgr:EnableAddOn(name) end
+                    for name in pairs(p.addons) do EnableAddonWithDeps(name, false) end
                     UI:Refresh()
                 end
             end,
@@ -1857,6 +1883,7 @@ local AM = {
     CreateFlatButton     = CreateFlatButton,
     CreateFlatScrollBar  = CreateFlatScrollBar,
     DisablePixelSnap     = DisablePixelSnap,
+    EnableAddonWithDeps  = EnableAddonWithDeps,
     FitButton            = FitButton,
     GetPalette           = GetPalette,
     MakeFlatCheckBox     = MakeFlatCheckBox,
@@ -2712,9 +2739,13 @@ function UI:CreateFrame()
             row.check:SetChecked(Mgr:IsAddOnEnabled(name))
             return
         end
-        if newState then Mgr:EnableAddOn(name) else Mgr:DisableAddOn(name) end
-        if activeProfileName then
-            Mgr:SetAddonInProfile(activeProfileName, name, newState)
+        if newState then
+            AM.EnableAddonWithDeps(name, true)
+        else
+            Mgr:DisableAddOn(name)
+            if activeProfileName then
+                Mgr:SetAddonInProfile(activeProfileName, name, false)
+            end
         end
         UI:Refresh()
     end
@@ -2936,7 +2967,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footerBar = footerBar
 
-    local vStr = tostring(ns.version or "v12.1.27")
+    local vStr = tostring(ns.version or "v12.1.28")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footerBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")

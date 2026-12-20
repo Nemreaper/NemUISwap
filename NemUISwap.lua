@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.27"
+local NUS_VERSION = "v12.1.28"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -726,11 +726,37 @@ local safeFrame = CreateFrame("Frame")
 -- fires before the post-PEW timer, and a fresh character legitimately has 0 custom layouts.
 local editModeLayoutsLoaded = false
 local editModeReadyCallback = nil
+local requestedEditModeLayout = nil
 local loginTime = nil
 local editModeLoadedAt = nil
 local editModeLoadedCount = nil
 local editModeLoadedLine = nil
 local pendingEditModeDiag = nil
+
+local function IsPlayerNPERestricted()
+    local pi = _G.C_PlayerInfo
+    if type(pi) == "table" and type(pi.IsPlayerNPERestricted) == "function" then
+        local ok, restricted = pcall(pi.IsPlayerNPERestricted)
+        return ok and restricted == true
+    end
+    return false
+end
+
+local function ConfirmRequestedEditModeLayout()
+    if type(requestedEditModeLayout) ~= "table" then return nil end
+    if not (C_EditMode and C_EditMode.GetLayouts) then return false end
+    local ok, info = pcall(C_EditMode.GetLayouts)
+    if ok and type(info) == "table" and info.activeLayout == requestedEditModeLayout.activeLayout then
+        if not requestedEditModeLayout.confirmed then
+            requestedEditModeLayout.confirmed = true
+            DiagLog("editmode", "confirmed activeLayout=%s (%s)",
+                tostring(info.activeLayout), tostring(requestedEditModeLayout.name))
+        end
+        return true
+    end
+    return false
+end
+
 -- lint:allow: sets one boolean on EDIT_MODE_LAYOUTS_UPDATED; no state discovery
 local editModeReadyFrame = CreateFrame("Frame")
 NUS.editModeReadyFrame = editModeReadyFrame
@@ -764,12 +790,110 @@ editModeReadyFrame:SetScript("OnEvent", function()
             pendingEditModeDiag = line
         end
     end
+    ConfirmRequestedEditModeLayout()
+    if NUS.TryAutoMigrateEditModeLayouts then
+        NUS:TryAutoMigrateEditModeLayouts()
+    end
     local cb = editModeReadyCallback
     if cb then
         editModeReadyCallback = nil
         cb()
     end
 end)
+
+local function IsPackInstalledForEditModeMigration(inst)
+    if type(inst) ~= "table" or type(inst.installed) ~= "table" then return false end
+    if inst.installed.account == false then return false end
+    return inst.installed.account == true or inst.installed.version ~= nil
+end
+
+function NUS:TryAutoMigrateEditModeLayouts()
+    if ns.IsForeverClient and ns.IsForeverClient() then return 0, "forever" end
+    if ns.IsSourceAccount and ns.IsSourceAccount() then return 0, "source account" end
+    local migrateFn = (ns.Installer and ns.Installer.MigrateInstalledEditModeLayouts)
+        and function() return ns.Installer:MigrateInstalledEditModeLayouts() end
+        or ns.MigrateInstalledEditModeLayouts or ns.MigrateExistingEditModeLayouts
+    if not migrateFn then return 0, "unavailable" end
+    local sv = _G.NemUISwapSV
+    local inst = ns.sv or (type(sv) == "table" and type(sv.installer) == "table" and sv.installer or nil)
+    if not IsPackInstalledForEditModeMigration(inst) then
+        return 0, "not_installed"
+    end
+    local meta = ns.Data and ns.Data.meta or nil
+    local migVer = type(meta) == "table" and (meta.editModeMigrationVersion or meta.version) or nil
+    if migVer == nil or type(meta.editModeMigrations) ~= "table" or next(meta.editModeMigrations) == nil then
+        return 0, "no_migrations"
+    end
+    if inst.editModeMigrationVersion == migVer
+        or (type(inst.installed) == "table" and inst.installed.editModeMigrationVersion == migVer) then
+        return 0, "already_migrated"
+    end
+    if not (ns.IsEditModeLayoutsReady and ns.IsEditModeLayoutsReady()) then
+        return 0, "not_ready"
+    end
+    if InCombatLockdown and InCombatLockdown() then
+        if not self._pendingEditModeMigration then
+            self._pendingEditModeMigration = true
+            self:RegisterEvent("PLAYER_REGEN_ENABLED")
+        end
+        return 0, "in_combat_deferred"
+    end
+    local changed, err = migrateFn()
+    if type(changed) == "number" and changed > 0 then
+        print(PREFIX .. string_format(
+            L["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."]
+            or "Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved).",
+            changed))
+        DiagLog("editmode", "auto-migrated %d untouched anchor(s) to %s", changed, tostring(migVer))
+    end
+    return changed, err
+end
+
+function NUS:RunManualEditModeMigration()
+    if ns.IsForeverClient and ns.IsForeverClient() then
+        print(PREFIX .. (L["Edit Mode layouts are already up to date."] or "Edit Mode layouts are already up to date."))
+        return 0, "forever"
+    end
+    if InCombatLockdown and InCombatLockdown() then
+        print(PREFIX .. (L["Leave combat first."] or "Leave combat first."))
+        return 0, "in combat"
+    end
+    if ns.IsSourceAccount and ns.IsSourceAccount() then
+        print(PREFIX .. (L["Edit Mode layouts are already up to date."] or "Edit Mode layouts are already up to date."))
+        return 0, "source account"
+    end
+    local migrateFn = (ns.Installer and ns.Installer.MigrateInstalledEditModeLayouts)
+        and function() return ns.Installer:MigrateInstalledEditModeLayouts() end
+        or ns.MigrateInstalledEditModeLayouts or ns.MigrateExistingEditModeLayouts
+    if not migrateFn then
+        print(PREFIX .. (L["Edit Mode layouts are already up to date."] or "Edit Mode layouts are already up to date."))
+        return 0, "unavailable"
+    end
+    local changed, err = migrateFn()
+    if type(changed) == "number" and changed > 0 then
+        print(PREFIX .. string_format(
+            L["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."]
+            or "Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved).",
+            changed))
+        DiagLog("editmode", "manual migration updated %d untouched anchor(s)", changed)
+    elseif err == nil or err == "already_migrated" then
+        print(PREFIX .. (L["Edit Mode layouts are already up to date."] or "Edit Mode layouts are already up to date."))
+    else
+        print(PREFIX .. tostring(err))
+    end
+    return changed, err
+end
+
+function NUS:GetEditModeConfirmationState()
+    if type(requestedEditModeLayout) ~= "table" then return nil end
+    return {
+        name = requestedEditModeLayout.name,
+        activeLayout = requestedEditModeLayout.activeLayout,
+        confirmed = requestedEditModeLayout.confirmed == true,
+        npeRestricted = requestedEditModeLayout.npeRestricted == true,
+    }
+end
+ns.GetEditModeConfirmationState = function() return NUS:GetEditModeConfirmationState() end
 
 function ns.IsEditModeLayoutsReady()
     if not (C_EditMode and C_EditMode.GetLayouts) then return false end
@@ -1282,12 +1406,47 @@ local function SetEditModeLayout(name)
     local presetCount = EditModePresetCount()
     for i, layout in ipairs(info.layouts) do
         if type(layout) == "table" and layout.layoutName == name then
-            local ok, err = pcall(C_EditMode.SetActiveLayout, i + presetCount)
-            if not ok then return false, tostring(err) end
-            return true
+            local targetIdx = i + presetCount
+            local npe = IsPlayerNPERestricted()
+            requestedEditModeLayout = {
+                name = name,
+                activeLayout = targetIdx,
+                confirmed = false,
+                npeRestricted = npe,
+            }
+            local ok, err = pcall(C_EditMode.SetActiveLayout, targetIdx)
+            if not ok then
+                requestedEditModeLayout = nil
+                return false, tostring(err)
+            end
+            DiagLog("editmode", "requested activeLayout=%d (%s) npeRestricted=%s",
+                targetIdx, name, tostring(npe))
+            return true, "requested", npe
         end
     end
     return false, "layout '" .. name .. "' not found"
+end
+
+function ns.OpenMyslotUI()
+    if InCombatLockdown and InCombatLockdown() then
+        print(PREFIX .. (L["Leave combat first."] or "Leave combat first."))
+        return false, "in combat"
+    end
+    if _G.LibStub then
+        local ok, lib = pcall(_G.LibStub, "Myslot-5.0", true)
+        if ok and type(lib) == "table" and type(lib.MainFrame) == "table"
+            and type(lib.MainFrame.Show) == "function" then
+            pcall(lib.MainFrame.Show, lib.MainFrame)
+            return true
+        end
+    end
+    if SlashCmdList and type(SlashCmdList["MYSLOT"]) == "function" then
+        pcall(SlashCmdList["MYSLOT"], "")
+        return true
+    end
+    print(PREFIX .. (L["Myslot is not loaded. Enable Myslot to import class keybinds."]
+        or "Myslot is not loaded. Enable Myslot to import class keybinds."))
+    return false, "not loaded"
 end
 
 -- Must mirror MiniAuras Core/Profiles/ProfileManager.lua M.PayloadKeys. MiniAuras exposes
@@ -1474,8 +1633,16 @@ local function ApplyTarget(t, mode)
         local ok, err = SetSamProfile(value)
         return ok, ok and string_format(L["SAM set -> %s"], tostring(value)) or err
     elseif t.type == "editmode" then
-        local ok, err = SetEditModeLayout(value)
-        return ok, ok and string_format(L["Edit Mode -> %s"], tostring(value)) or (t.label .. ": " .. tostring(err))
+        local ok, errOrStatus, npeRestricted = SetEditModeLayout(value)
+        if not ok then
+            return false, (t.label .. ": " .. tostring(errOrStatus))
+        end
+        if npeRestricted then
+            return true, string_format(
+                L["Edit Mode -> %s (requested; Edit Mode locked during Exile's Reach tutorial)"],
+                tostring(value))
+        end
+        return true, string_format(L["Edit Mode -> %s (requested)"], tostring(value))
     elseif t.type == "acedb" then
         local ok, err, reason = NUS:SetAceDBProfile(t.sv, value)
         if not ok and reason == "unloaded" then
@@ -5073,7 +5240,7 @@ function NUS:BuildOptionsPanel()
     ns.optionsCategoryID = panel.categoryID
     panel.onShow = Refresh
 
-    panel:SetButtons({
+    local footerButtons = {
         { text = L["Apply PvE"], variant = "primary", onClick = function()
             if not NUS:CanApplyMode("pve") then return end
             NUS:ApplyMode("pve", ShouldDirectReload())
@@ -5087,7 +5254,15 @@ function NUS:BuildOptionsPanel()
             if setupUI then setupUI:Toggle() end
         end },
         { text = L["Addon Manager"], onClick = function() if ns.NemAddonManagerUI then ns.NemAddonManagerUI:Toggle() end end },
-    })
+    }
+    if not (ns.IsForeverClient and ns.IsForeverClient())
+        and C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("Myslot") then
+        footerButtons[#footerButtons + 1] = {
+            text = L["Open /myslot"] or "Open /myslot",
+            onClick = function() ns.OpenMyslotUI() end,
+        }
+    end
+    panel:SetButtons(footerButtons)
     if panel.root then panel.root.buttons = panel.buttons end
     for _, button in ipairs(panel.buttons) do
         if button.GetFontString then panel:Reface(button:GetFontString()) end
@@ -6350,8 +6525,8 @@ function NUS:BuildOptionsPanel()
         restoreDesc:SetPoint("LEFT", restoreCard.body, "LEFT", 2, 0)
         restoreDesc:SetPoint("RIGHT", restoreBackupBtn, "LEFT", -12, 0)
         restoreDesc:SetJustifyH("LEFT")
-        restoreDesc:SetText(L["Revert all addon profiles, CVars, and layouts back to your pre-install state."]
-            or "Revert all addon profiles, CVars, and layouts back to your pre-install state.")
+        restoreDesc:SetText(L["Revert all addon profiles, talent loadouts, CVars, and layouts back to your pre-install state."]
+            or "Revert all addon profiles, talent loadouts, CVars, and layouts back to your pre-install state.")
         local rSec = PAL.TEXT_SECONDARY or PAL.TEXT_MUTED
         restoreDesc:SetTextColor(rSec[1], rSec[2], rSec[3], 1)
         panel:Reface(restoreDesc, 11, "")
@@ -6497,6 +6672,8 @@ function NUS:BuildOptionsPanel()
                     or "• Option A — Nem UI Setup Wizard (|cffffd100/nemsetup|r or UI Setup button below): Step-by-step guided installer that backs up your current settings first, installs curated PvE/PvP profiles, and configures your swaps automatically.",
                 L["• Option B — Your Own UI: Set your UI up how you like for |cffffd100PvE|r, open Swaps, and click Capture as PvE. Switch everything to your |cffffd100PvP|r look, then click Capture as PvP. Done."]
                     or "• Option B — Your Own UI: Set your UI up how you like for |cffffd100PvE|r, open Swaps, and click Capture as PvE. Switch everything to your |cffffd100PvP|r look, then click Capture as PvP. Done.",
+                L["• Talent Loadouts: |cffffd100/nemsetup|r includes the 40-spec TalentLoadoutsEx snapshot with Additive, Overwrite, or Opt Out modes in Step 3."]
+                    or "• Talent Loadouts: |cffffd100/nemsetup|r includes the 40-spec TalentLoadoutsEx snapshot with Additive, Overwrite, or Opt Out modes in Step 3.",
             })
 
             addGuideCard(L["Switching Modes (PvE / PvP)"] or "Switching Modes (PvE / PvP)", {
@@ -6629,6 +6806,8 @@ SlashCmdList["NEMUISWAP"] = function(msg)
         else
             print(PREFIX .. (L["Masque class-colored borders module not loaded."] or "Masque class-colored borders module not loaded."))
         end
+    elseif msg == "migrate-editmode" then
+        NUS:RunManualEditModeMigration()
     elseif msg == "status" then
         NUS:PrintStatus()
     elseif msg == "diag" then
@@ -7022,6 +7201,9 @@ local function FormatBackupSummaryMessage(summary)
     if count > 0 then
         parts[#parts + 1] = string_format(L["%d addon(s)"] or "%d addon(s)", count)
     end
+    if summary.hasTalentLoadouts then
+        parts[#parts + 1] = L["TalentLoadoutsEx loadouts"] or "TalentLoadoutsEx loadouts"
+    end
     if summary.hasCVars then
         parts[#parts + 1] = L["Account CVars"] or "Account CVars"
     end
@@ -7035,10 +7217,27 @@ local function FormatBackupSummaryMessage(summary)
         or (L["saved settings"] or "saved settings")
     local dateStr = (type(summary.timestamp) == "string" and summary.timestamp ~= "")
         and summary.timestamp or (L["unknown date"] or "unknown date")
-    return string_format(
+    local msg = string_format(
         L["Restore your original settings from backup (%s)?\n\nThis will restore: %s.\n\nThe UI will reload."]
             or "Restore your original settings from backup (%s)?\n\nThis will restore: %s.\n\nThe UI will reload.",
         dateStr, what)
+    local disabledBackedUp = ns.GetDisabledBackedUpAddons and ns.GetDisabledBackedUpAddons() or {}
+    if type(disabledBackedUp) == "table" and #disabledBackedUp > 0 then
+        local cap = 5
+        local shown = {}
+        for i = 1, math_min(cap, #disabledBackedUp) do
+            shown[i] = disabledBackedUp[i]
+        end
+        local listStr = table.concat(shown, ", ")
+        if #disabledBackedUp > cap then
+            listStr = listStr .. " " .. string_format(L["... and %d more"] or "... and %d more", #disabledBackedUp - cap)
+        end
+        msg = msg .. "\n\n|cffffaa00" .. string_format(
+            L["Warning: %d backed-up addon(s) are currently disabled and cannot save restored settings unless enabled first: %s"]
+                or "Warning: %d backed-up addon(s) are currently disabled and cannot save restored settings unless enabled first: %s",
+            #disabledBackedUp, listStr) .. "|r"
+    end
+    return msg
 end
 
 function NUS:RequestRestoreOriginalSettings()
@@ -7556,6 +7755,9 @@ NUS:SetScript("OnEvent", function(self, event, ...)
         if ns.InstallerOnLogin then
             ns.InstallerOnLogin()
         end
+        if editModeLayoutsLoaded then
+            self:TryAutoMigrateEditModeLayouts()
+        end
         loginPromptFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
     elseif event == "PLAYER_ENTERING_WORLD" then
         self:CheckInstanceSwap()
@@ -7571,6 +7773,10 @@ NUS:SetScript("OnEvent", function(self, event, ...)
         elseif self._pendingApplyInCombat then
             self._pendingApplyInCombat = false
             self:ApplyPending(editModeLayoutsLoaded)
+        end
+        if self._pendingEditModeMigration then
+            self._pendingEditModeMigration = false
+            self:TryAutoMigrateEditModeLayouts()
         end
     elseif event == "PLAYER_SPECIALIZATION_CHANGED" then
         self:HandleRoleChanged(...)

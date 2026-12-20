@@ -23,13 +23,13 @@ ns.Data.addons["!WilduTools"] = {
 						["mountIcon"] = {
 							["alpha"] = 1,
 						},
-						["targetCombat"] = {
+						["playerCombat"] = {
 							["alpha"] = 1,
 						},
 						["gcdHistory"] = {
 							["alpha"] = 1,
 						},
-						["playerCombat"] = {
+						["targetCombat"] = {
 							["alpha"] = 1,
 						},
 						["rangeMeleeIndicator"] = {

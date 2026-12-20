@@ -23,20 +23,20 @@ ns.Data.addons["Baganator"] = {
 							["default_battlepet"] = true,
 							["default_food"] = true,
 							["default_reagent"] = true,
-							["default_recipe"] = true,
+							["default_key"] = true,
 							["default_special_empty"] = true,
-							["default_gem"] = true,
-							["default_weapon"] = true,
+							["default_junk"] = true,
+							["default_miscellaneous"] = true,
 							["default_consumable"] = true,
 							["default_tradegoods"] = true,
-							["default_potion"] = true,
-							["default_keystone"] = true,
-							["default_profession"] = true,
-							["default_auto_equipment_sets"] = true,
 							["default_container"] = true,
-							["default_miscellaneous"] = true,
-							["default_junk"] = true,
-							["default_key"] = true,
+							["default_keystone"] = true,
+							["default_auto_equipment_sets"] = true,
+							["default_profession"] = true,
+							["default_potion"] = true,
+							["default_weapon"] = true,
+							["default_gem"] = true,
+							["default_recipe"] = true,
 						},
 						["show_search_box"] = true,
 						["debug_categories_search"] = false,
@@ -49,7 +49,7 @@ ns.Data.addons["Baganator"] = {
 							["spell_targets_item"] = true,
 							["item_upgrade"] = true,
 							["guild_bank"] = false,
-							["forge_of_bonds"] = false,
+							["trade_partner"] = false,
 							["auction_house"] = true,
 							["tradeskill"] = false,
 							["character_panel"] = false,
@@ -57,7 +57,7 @@ ns.Data.addons["Baganator"] = {
 							["item_interaction"] = true,
 							["mail"] = false,
 							["sockets"] = false,
-							["trade_partner"] = false,
+							["forge_of_bonds"] = false,
 							["bank"] = true,
 						},
 						["icon_corners_auto_insert_applied"] = {
@@ -65,9 +65,9 @@ ns.Data.addons["Baganator"] = {
 							["battle_pet_level"] = true,
 							["keystone_level"] = true,
 							["enhanceqol_upgrade_arrow"] = true,
-							["bag_type"] = true,
-							["keystoneloot-favorite"] = true,
 							["enhanceqol_vendor_mark"] = true,
+							["keystoneloot-favorite"] = true,
+							["bag_type"] = true,
 						},
 						["migrated_sort_method"] = true,
 						["category_hidden"] = {
@@ -186,278 +186,10 @@ ns.Data.addons["Baganator"] = {
 						["hide_special_container"] = {},
 						["bag_empty_space_at_top"] = false,
 						["category_horizontal_spacing_2"] = 0.3,
+						["buttons_migration"] = 1,
 						["category_default_import"] = 3,
 						["debug_categories"] = false,
 						["character_bank_current_tab"] = 1,
-						["currencies_tracked_imported"] = 0,
-						["currency_headers_collapsed"] = {},
-						["junk_plugin_ignored"] = {
-							["none"] = true,
-						},
-						["character_bank_view_width"] = 14,
-						["lock_frames"] = false,
-						["saved_searches"] = {},
-						["icon_text_quality_colors"] = true,
-						["category_modifications"] = {
-							["37"] = {
-								["priority"] = 1,
-							},
-							["35"] = {
-								["priority"] = 3,
-							},
-							["39"] = {
-								["addedItems"] = {
-									["i:178740"] = true,
-								},
-								["priority"] = 0,
-							},
-							["29"] = {
-								["addedItems"] = {
-									["i:111820"] = true,
-									["i:128353"] = true,
-									["i:141605"] = true,
-								},
-								["priority"] = 2,
-							},
-							["1"] = {
-								["priority"] = 0,
-							},
-							["3"] = {
-								["priority"] = 1,
-							},
-							["2"] = {
-								["priority"] = 1,
-							},
-							["5"] = {
-								["priority"] = 1,
-							},
-							["4"] = {
-								["priority"] = 0,
-							},
-							["7"] = {
-								["priority"] = 0,
-							},
-							["6"] = {
-								["priority"] = 2,
-							},
-							["9"] = {
-								["priority"] = 2,
-							},
-							["8"] = {
-								["priority"] = 2,
-							},
-							["27"] = {
-								["priority"] = 3,
-							},
-							["17"] = {
-								["addedItems"] = {
-									["i:65274"] = true,
-									["i:210494"] = true,
-									["i:188152"] = true,
-									["i:110560"] = true,
-									["i:109076"] = true,
-									["i:65360"] = true,
-									["i:140192"] = true,
-									["i:6948"] = true,
-								},
-								["priority"] = 2,
-							},
-							["13"] = {
-								["priority"] = -1,
-							},
-							["21"] = {
-								["priority"] = 0,
-							},
-							["11"] = {
-								["priority"] = 3,
-							},
-							["23"] = {
-								["priority"] = 0,
-							},
-							["40"] = {
-								["addedItems"] = {
-									["i:251162"] = true,
-								},
-								["priority"] = 4,
-							},
-							["36"] = {
-								["priority"] = 1,
-							},
-							["34"] = {
-								["priority"] = 0,
-							},
-							["28"] = {
-								["priority"] = 3,
-							},
-							["38"] = {
-								["priority"] = 2,
-							},
-							["32"] = {
-								["priority"] = 5,
-							},
-							["33"] = {
-								["priority"] = 2,
-							},
-							["30"] = {
-								["priority"] = 2,
-							},
-							["31"] = {
-								["priority"] = 2,
-							},
-							["15"] = {
-								["addedItems"] = {
-									["i:193470"] = true,
-									["i:171364"] = true,
-									["i:250411"] = true,
-									["i:132514"] = true,
-									["i:210766"] = true,
-									["i:221957"] = true,
-									["i:87216"] = true,
-									["i:221949"] = true,
-									["i:249699"] = true,
-									["i:208066"] = true,
-									["i:49040"] = true,
-									["i:202087"] = true,
-									["i:144341"] = true,
-									["i:225415"] = true,
-									["i:210767"] = true,
-									["i:208067"] = true,
-									["i:234389"] = true,
-									["i:247882"] = true,
-									["i:221945"] = true,
-									["i:221955"] = true,
-									["i:221954"] = true,
-									["i:210764"] = true,
-									["i:210755"] = true,
-									["i:109253"] = true,
-									["i:168416"] = true,
-									["i:221953"] = true,
-									["i:64670"] = true,
-									["i:208047"] = true,
-									["i:191304"] = true,
-								},
-								["priority"] = 0,
-							},
-							["18"] = {
-								["addedItems"] = {
-									["i:38682"] = true,
-									["i:241291"] = true,
-								},
-								["priority"] = 1,
-							},
-							["19"] = {
-								["showGroupPrefix"] = true,
-								["priority"] = 3,
-							},
-							["25"] = {
-								["priority"] = 1,
-							},
-							["14"] = {
-								["priority"] = 0,
-							},
-							["24"] = {
-								["priority"] = 1,
-							},
-							["16"] = {
-								["priority"] = 2,
-							},
-							["26"] = {
-								["priority"] = 3,
-							},
-							["20"] = {
-								["priority"] = 3,
-							},
-							["12"] = {
-								["priority"] = 2,
-							},
-							["22"] = {
-								["priority"] = 1,
-							},
-							["10"] = {
-								["priority"] = 2,
-							},
-						},
-						["warband_bank_view_width"] = 14,
-						["sort_ignore_slots_at_end"] = false,
-						["add_to_category_buttons_2"] = "drag",
-						["view_type"] = "unset",
-						["bank_current_tab"] = 2,
-						["currencies_tracked"] = {},
-						["bag_view_type"] = "category",
-						["icon_text_font_size"] = 14,
-						["sort_ignore_bank_slots_count"] = 0,
-						["sort_ignore_slots_count_2"] = 0,
-						["disabled_skins"] = {},
-						["bag_view_width"] = 12,
-						["category_section_toggled"] = {},
-						["character_select_position"] = {
-							[1] = "RIGHT",
-							[2] = "Baganator_CategoryViewBackpackViewFramedark",
-							[3] = "LEFT",
-							[4] = 0,
-							[5] = 0,
-						},
-						["new_items_flashing"] = true,
-						["skins"] = {
-							["blizzard"] = {
-								["no_frame_borders"] = false,
-								["view_transparency"] = 0,
-								["empty_slot_background"] = false,
-							},
-							["blizzard_black"] = {
-								["empty_slot_background"] = false,
-							},
-							["dark"] = {
-								["no_frame_borders"] = false,
-								["square_icons"] = false,
-								["view_transparency"] = 0.3,
-								["empty_slot_background"] = false,
-							},
-						},
-						["guild_view_dialog_position"] = {
-							[1] = "BOTTOM",
-							[2] = "Baganator_GuildViewFrame",
-							[3] = "TOP",
-							[4] = 0,
-							[5] = 0,
-						},
-						["auto_sort_on_open"] = false,
-						["show_buttons_on_alt"] = false,
-						["bag_view_show_bag_slots"] = true,
-						["debug_timers"] = false,
-						["category_migration"] = 5,
-						["buttons"] = {
-							["allCharacters"] = "default",
-							["guild"] = "hide",
-							["lockItems"] = "hide",
-							["toggleGrouping"] = "hide",
-							["transfer"] = "default",
-							["sort"] = "default",
-							["customise"] = "default",
-							["swap"] = "hide",
-							["bagSlots"] = "default",
-							["bank"] = "default",
-						},
-						["debug_keywords"] = false,
-						["bag_view_position"] = {
-							[1] = "BOTTOMRIGHT",
-							[2] = -192.333984375,
-							[3] = 137.6666412353516,
-						},
-						["upgrade_plugin_ignored"] = {},
-						["show_sort_button_2"] = true,
-						["setting_anchors"] = false,
-						["bag_icon_size"] = 37,
-						["currency_panel_position"] = {
-							[1] = "RIGHT",
-							[2] = "Baganator_CategoryViewBackpackViewFramedark",
-							[3] = "LEFT",
-							[4] = 0,
-							[5] = 0,
-						},
-						["icon_equipment_set_border"] = true,
-						["guild_current_tab"] = 1,
-						["category_group_empty_slots"] = true,
 						["custom_categories"] = {
 							["37"] = {
 								["name"] = "Old Gear",
@@ -555,17 +287,17 @@ ns.Data.addons["Baganator"] = {
 								["name"] = "Cloth",
 								["search"] = "#reagent & (#cloth || #tailoring)",
 							},
-							["32"] = {
-								["name"] = "Gear Sets",
-								["search"] = "#set",
+							["10"] = {
+								["name"] = "Wood / Construction",
+								["search"] = "#reagent & (Holz || lumber)",
 							},
 							["33"] = {
 								["name"] = "Cooking & Fish",
 								["search"] = "#cooking || #fish",
 							},
-							["30"] = {
-								["name"] = "Herbs & Alch",
-								["search"] = "#herb || #alchemy",
+							["12"] = {
+								["name"] = "Leather",
+								["search"] = "#reagent & (#leather || #leatherworking)",
 							},
 							["31"] = {
 								["name"] = "Ore & Engi",
@@ -607,17 +339,17 @@ ns.Data.addons["Baganator"] = {
 								["name"] = "Armor (Current)",
 								["search"] = "#armor&(#active season||#upgrade)",
 							},
-							["12"] = {
-								["name"] = "Leather",
-								["search"] = "#reagent & (#leather || #leatherworking)",
+							["30"] = {
+								["name"] = "Herbs & Alch",
+								["search"] = "#herb || #alchemy",
 							},
 							["22"] = {
 								["name"] = "Toys",
 								["search"] = "#toy",
 							},
-							["10"] = {
-								["name"] = "Wood / Construction",
-								["search"] = "#reagent & (Holz || lumber)",
+							["32"] = {
+								["name"] = "Gear Sets",
+								["search"] = "#set",
 							},
 						},
 						["icon_bottom_left_corner_array"] = {
@@ -625,6 +357,275 @@ ns.Data.addons["Baganator"] = {
 							[2] = "enhanceqol_vendor_mark",
 							[3] = "equipment_set",
 						},
+						["category_group_empty_slots"] = true,
+						["icon_equipment_set_border"] = true,
+						["guild_current_tab"] = 1,
+						["saved_searches"] = {},
+						["icon_text_quality_colors"] = true,
+						["category_modifications"] = {
+							["37"] = {
+								["priority"] = 1,
+							},
+							["35"] = {
+								["priority"] = 3,
+							},
+							["39"] = {
+								["priority"] = 0,
+								["addedItems"] = {
+									["i:178740"] = true,
+								},
+							},
+							["29"] = {
+								["priority"] = 2,
+								["addedItems"] = {
+									["i:111820"] = true,
+									["i:128353"] = true,
+									["i:141605"] = true,
+								},
+							},
+							["1"] = {
+								["priority"] = 0,
+							},
+							["3"] = {
+								["priority"] = 1,
+							},
+							["2"] = {
+								["priority"] = 1,
+							},
+							["5"] = {
+								["priority"] = 1,
+							},
+							["4"] = {
+								["priority"] = 0,
+							},
+							["7"] = {
+								["priority"] = 0,
+							},
+							["6"] = {
+								["priority"] = 2,
+							},
+							["9"] = {
+								["priority"] = 2,
+							},
+							["8"] = {
+								["priority"] = 2,
+							},
+							["27"] = {
+								["priority"] = 3,
+							},
+							["17"] = {
+								["priority"] = 2,
+								["addedItems"] = {
+									["i:65274"] = true,
+									["i:210494"] = true,
+									["i:188152"] = true,
+									["i:110560"] = true,
+									["i:6948"] = true,
+									["i:109076"] = true,
+									["i:140192"] = true,
+									["i:65360"] = true,
+								},
+							},
+							["13"] = {
+								["priority"] = -1,
+							},
+							["21"] = {
+								["priority"] = 0,
+							},
+							["11"] = {
+								["priority"] = 3,
+							},
+							["23"] = {
+								["priority"] = 0,
+							},
+							["40"] = {
+								["priority"] = 4,
+								["addedItems"] = {
+									["i:251162"] = true,
+								},
+							},
+							["36"] = {
+								["priority"] = 1,
+							},
+							["34"] = {
+								["priority"] = 0,
+							},
+							["28"] = {
+								["priority"] = 3,
+							},
+							["38"] = {
+								["priority"] = 2,
+							},
+							["10"] = {
+								["priority"] = 2,
+							},
+							["33"] = {
+								["priority"] = 2,
+							},
+							["12"] = {
+								["priority"] = 2,
+							},
+							["31"] = {
+								["priority"] = 2,
+							},
+							["15"] = {
+								["priority"] = 0,
+								["addedItems"] = {
+									["i:193470"] = true,
+									["i:171364"] = true,
+									["i:250411"] = true,
+									["i:132514"] = true,
+									["i:191304"] = true,
+									["i:221957"] = true,
+									["i:64670"] = true,
+									["i:221953"] = true,
+									["i:87216"] = true,
+									["i:225415"] = true,
+									["i:49040"] = true,
+									["i:202087"] = true,
+									["i:109253"] = true,
+									["i:208066"] = true,
+									["i:208067"] = true,
+									["i:210767"] = true,
+									["i:234389"] = true,
+									["i:247882"] = true,
+									["i:221945"] = true,
+									["i:221954"] = true,
+									["i:221955"] = true,
+									["i:210764"] = true,
+									["i:210755"] = true,
+									["i:144341"] = true,
+									["i:168416"] = true,
+									["i:221949"] = true,
+									["i:249699"] = true,
+									["i:208047"] = true,
+									["i:210766"] = true,
+								},
+							},
+							["18"] = {
+								["priority"] = 1,
+								["addedItems"] = {
+									["i:241291"] = true,
+									["i:38682"] = true,
+								},
+							},
+							["19"] = {
+								["showGroupPrefix"] = true,
+								["priority"] = 3,
+							},
+							["25"] = {
+								["priority"] = 1,
+							},
+							["14"] = {
+								["priority"] = 0,
+							},
+							["24"] = {
+								["priority"] = 1,
+							},
+							["16"] = {
+								["priority"] = 2,
+							},
+							["26"] = {
+								["priority"] = 3,
+							},
+							["20"] = {
+								["priority"] = 3,
+							},
+							["30"] = {
+								["priority"] = 2,
+							},
+							["22"] = {
+								["priority"] = 1,
+							},
+							["32"] = {
+								["priority"] = 5,
+							},
+						},
+						["warband_bank_view_width"] = 14,
+						["sort_ignore_slots_at_end"] = false,
+						["add_to_category_buttons_2"] = "drag",
+						["view_type"] = "unset",
+						["bank_current_tab"] = 2,
+						["currencies_tracked"] = {},
+						["bag_icon_size"] = 37,
+						["icon_text_font_size"] = 14,
+						["category_section_toggled"] = {},
+						["bag_view_width"] = 12,
+						["disabled_skins"] = {},
+						["sort_ignore_slots_count_2"] = 0,
+						["upgrade_plugin_ignored"] = {},
+						["bag_view_position"] = {
+							[1] = "BOTTOMRIGHT",
+							[2] = -192.333984375,
+							[3] = 137.6666412353516,
+						},
+						["buttons"] = {
+							["allCharacters"] = "default",
+							["guild"] = "hide",
+							["lockItems"] = "default",
+							["toggleGrouping"] = "hide",
+							["transfer"] = "default",
+							["sort"] = "default",
+							["customise"] = "default",
+							["swap"] = "hide",
+							["bagSlots"] = "default",
+							["bank"] = "default",
+						},
+						["skins"] = {
+							["blizzard"] = {
+								["no_frame_borders"] = false,
+								["view_transparency"] = 0,
+								["empty_slot_background"] = false,
+							},
+							["blizzard_black"] = {
+								["empty_slot_background"] = false,
+							},
+							["dark"] = {
+								["no_frame_borders"] = false,
+								["square_icons"] = false,
+								["view_transparency"] = 0.3,
+								["empty_slot_background"] = false,
+							},
+						},
+						["debug_keywords"] = false,
+						["auto_sort_on_open"] = false,
+						["category_migration"] = 5,
+						["debug_timers"] = false,
+						["bag_view_show_bag_slots"] = true,
+						["show_buttons_on_alt"] = false,
+						["guild_view_dialog_position"] = {
+							[1] = "BOTTOM",
+							[2] = "Baganator_GuildViewFrame",
+							[3] = "TOP",
+							[4] = 0,
+							[5] = 0,
+						},
+						["new_items_flashing"] = true,
+						["character_select_position"] = {
+							[1] = "RIGHT",
+							[2] = "Baganator_CategoryViewBackpackViewFramedark",
+							[3] = "LEFT",
+							[4] = 0,
+							[5] = 0,
+						},
+						["setting_anchors"] = false,
+						["show_sort_button_2"] = true,
+						["sort_ignore_bank_slots_count"] = 0,
+						["bag_view_type"] = "category",
+						["currency_panel_position"] = {
+							[1] = "RIGHT",
+							[2] = "Baganator_CategoryViewBackpackViewFramedark",
+							[3] = "LEFT",
+							[4] = 0,
+							[5] = 0,
+						},
+						["lock_frames"] = false,
+						["character_bank_view_width"] = 14,
+						["junk_plugin_ignored"] = {
+							["none"] = true,
+						},
+						["currency_headers_collapsed"] = {},
+						["currencies_tracked_imported"] = 0,
 					},
 				},
 				["CharacterSpecific"] = {},

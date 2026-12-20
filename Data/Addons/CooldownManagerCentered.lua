@@ -38,16 +38,16 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							["strata"] = "MEDIUM",
 							["y"] = 200,
 							["keybindOffsetY"] = -3,
-							["cooldownTextOffsetX"] = 0,
+							["cooldownFontEnabled"] = false,
 							["alpha"] = 1,
 							["cooldownFontName"] = "Roboto Condensed Bold",
 							["orientation"] = "Horizontal Right",
 							["keybindFontSize"] = 10,
-							["iconZoom"] = 0.3,
 							["cooldownTextOffsetY"] = 0,
+							["iconZoom"] = 0.3,
 							["keybindFontName"] = "Roboto Condensed Bold",
 							["iconPadding"] = 2,
-							["cooldownFontEnabled"] = false,
+							["cooldownTextOffsetX"] = 0,
 							["stackOffsetY"] = 1,
 						},
 						["nativeBuffIcons"] = {
@@ -112,16 +112,16 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							["strata"] = "MEDIUM",
 							["y"] = 200,
 							["keybindOffsetY"] = -3,
-							["cooldownTextOffsetX"] = 0,
+							["cooldownFontEnabled"] = false,
 							["alpha"] = 1,
 							["cooldownFontName"] = "Roboto Condensed Bold",
 							["orientation"] = "Horizontal Right",
 							["keybindFontSize"] = 10,
-							["iconZoom"] = 0.3,
 							["cooldownTextOffsetY"] = 0,
+							["iconZoom"] = 0.3,
 							["keybindFontName"] = "Roboto Condensed Bold",
 							["iconPadding"] = 2,
-							["cooldownFontEnabled"] = false,
+							["cooldownTextOffsetX"] = 0,
 							["stackOffsetY"] = 1,
 						},
 						["nativeUtility"] = {
@@ -205,13 +205,13 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[62] = {
 								["assignments"] = {},
 								["blizzardKeyVersion"] = 4,
-								["orders"] = {},
 								["count"] = 1,
+								["orders"] = {},
 							},
 							[64] = {
 								["assignments"] = {},
-								["count"] = 1,
 								["orders"] = {},
+								["count"] = 1,
 								["blizzardKeyVersion"] = 1,
 							},
 							[252] = {
@@ -232,8 +232,8 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[105] = {
 								["assignments"] = {},
 								["blizzardKeyVersion"] = 3,
-								["count"] = 1,
 								["orders"] = {},
+								["count"] = 1,
 							},
 							[1480] = {
 								["assignments"] = {},
@@ -242,8 +242,8 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							},
 							[253] = {
 								["assignments"] = {},
-								["orders"] = {},
 								["count"] = 1,
+								["orders"] = {},
 								["blizzardKeyVersion"] = 4,
 							},
 							[66] = {
@@ -251,36 +251,25 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[65] = {
+							[250] = {
 								["assignments"] = {},
-								["blizzardKeyVersion"] = 4,
-								["count"] = 1,
 								["orders"] = {},
+								["count"] = 1,
 							},
 							[254] = {
 								["assignments"] = {},
 								["blizzardKeyVersion"] = 4,
-								["count"] = 1,
 								["orders"] = {},
+								["count"] = 1,
 							},
-							[268] = {
+							[71] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[259] = {
+							[1468] = {
 								["assignments"] = {},
-								["blizzardKeyVersion"] = 4,
-								["orders"] = {
-									["c:91850"] = 2,
-									["c:105314"] = 3,
-									["c:90220"] = 6,
-									["c:31334"] = 5,
-									["c:31054"] = 1,
-									["c:91852"] = 4,
-									["c:105492"] = 5,
-									["c:31044"] = 7,
-								},
+								["orders"] = {},
 								["count"] = 1,
 							},
 							[267] = {
@@ -288,8 +277,9 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[250] = {
+							[65] = {
 								["assignments"] = {},
+								["blizzardKeyVersion"] = 4,
 								["orders"] = {},
 								["count"] = 1,
 							},
@@ -301,15 +291,10 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							[260] = {
 								["assignments"] = {},
 								["blizzardKeyVersion"] = 4,
-								["count"] = 1,
-								["orders"] = {},
-							},
-							[71] = {
-								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[104] = {
+							[268] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
@@ -319,24 +304,39 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["orders"] = {},
 								["count"] = 1,
 							},
-							[261] = {
-								["assignments"] = {},
-								["blizzardKeyVersion"] = 4,
-								["orders"] = {
-									["c:31518"] = 2,
-									["c:193713"] = 4,
-									["c:37083"] = 1,
-									["c:136690"] = 3,
-									["c:36440"] = 6,
-									["c:44087"] = 7,
-									["c:197811"] = 5,
-								},
-								["count"] = 1,
-							},
-							[1468] = {
+							[104] = {
 								["assignments"] = {},
 								["orders"] = {},
 								["count"] = 1,
+							},
+							[261] = {
+								["assignments"] = {},
+								["blizzardKeyVersion"] = 4,
+								["count"] = 1,
+								["orders"] = {
+									["c:31518"] = 2,
+									["c:37083"] = 1,
+									["c:197811"] = 5,
+									["c:136690"] = 3,
+									["c:36440"] = 6,
+									["c:44087"] = 7,
+									["c:193713"] = 4,
+								},
+							},
+							[259] = {
+								["assignments"] = {},
+								["blizzardKeyVersion"] = 4,
+								["count"] = 1,
+								["orders"] = {
+									["c:91850"] = 2,
+									["c:105314"] = 3,
+									["c:90220"] = 6,
+									["c:31334"] = 5,
+									["c:31054"] = 1,
+									["c:91852"] = 4,
+									["c:105492"] = 5,
+									["c:31044"] = 7,
+								},
 							},
 							[577] = {
 								["assignments"] = {},
@@ -355,7 +355,7 @@ ns.Data.addons["CooldownManagerCentered"] = {
 					["_bug_warning_displayed"] = 20260305,
 					["cooldownManager_stackFontName"] = "Roboto Condensed Bold",
 					["tracker"] = {
-						["showAllLearnedRanks"] = false,
+						["indexedDefaultsChecked"] = true,
 						["wildcardSlotSettings"] = {
 							["combatPotion"] = {
 								["state"] = "hidden",
@@ -374,815 +374,8 @@ ns.Data.addons["CooldownManagerCentered"] = {
 								["order"] = 2,
 							},
 						},
-						["spellItemSettings"] = {
-							[202719] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[368970] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[26297] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[68992] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[80483] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1804] = {
-								["state"] = "hidden",
-								["order"] = 18,
-							},
-							[33891] = {
-								["state"] = "hidden",
-							},
-							[25046] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[31935] = {
-								["state"] = "hidden",
-							},
-							[195645] = {
-								["state"] = "hidden",
-							},
-							[50769] = {
-								["state"] = "hidden",
-							},
-							[132469] = {
-								["state"] = "hidden",
-							},
-							[20484] = {
-								["state"] = "hidden",
-							},
-							[210053] = {
-								["state"] = "hidden",
-							},
-							[53351] = {
-								["state"] = "hidden",
-							},
-							[29166] = {
-								["state"] = "hidden",
-							},
-							[30449] = {
-								["state"] = "essential",
-								["order"] = 4.75,
-							},
-							[69041] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[121093] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[59543] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[272651] = {
-								["state"] = "hidden",
-							},
-							[61336] = {
-								["state"] = "hidden",
-							},
-							[474421] = {
-								["state"] = "hidden",
-							},
-							[33763] = {
-								["state"] = "hidden",
-							},
-							[213691] = {
-								["state"] = "hidden",
-							},
-							[96231] = {
-								["state"] = "hidden",
-							},
-							[83242] = {
-								["state"] = "hidden",
-							},
-							[59544] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[5938] = {
-								["state"] = "hidden",
-								["order"] = 19,
-							},
-							[1822] = {
-								["state"] = "hidden",
-							},
-							[20572] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[5176] = {
-								["state"] = "hidden",
-							},
-							[6197] = {
-								["state"] = "hidden",
-							},
-							[317920] = {
-								["state"] = "hidden",
-							},
-							[1044] = {
-								["state"] = "hidden",
-							},
-							[781] = {
-								["state"] = "hidden",
-							},
-							[83244] = {
-								["state"] = "hidden",
-							},
-							[114018] = {
-								["state"] = "hidden",
-								["order"] = 20,
-							},
-							[474750] = {
-								["state"] = "hidden",
-							},
-							[257044] = {
-								["state"] = "hidden",
-							},
-							[2983] = {
-								["state"] = "hidden",
-								["order"] = 44,
-							},
-							[57934] = {
-								["state"] = "hidden",
-								["order"] = 21,
-							},
-							[83243] = {
-								["state"] = "hidden",
-							},
-							[197626] = {
-								["state"] = "hidden",
-							},
-							[408] = {
-								["state"] = "hidden",
-								["order"] = 22,
-							},
-							[1943] = {
-								["state"] = "hidden",
-							},
-							[36554] = {
-								["state"] = "hidden",
-								["order"] = 41,
-							},
-							[2094] = {
-								["state"] = "hidden",
-								["order"] = 23,
-							},
-							[1543] = {
-								["state"] = "hidden",
-							},
-							[7744] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[187650] = {
-								["state"] = "hidden",
-							},
-							[127757] = {
-								["state"] = "hidden",
-							},
-							[164862] = {
-								["state"] = "hidden",
-							},
-							[31884] = {
-								["state"] = "hidden",
-							},
-							[33702] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[59542] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[883] = {
-								["state"] = "hidden",
-							},
-							[783] = {
-								["state"] = "hidden",
-							},
-							[53480] = {
-								["state"] = "hidden",
-							},
-							[197628] = {
-								["state"] = "hidden",
-							},
-							[102401] = {
-								["state"] = "hidden",
-							},
-							[6991] = {
-								["state"] = "hidden",
-							},
-							[127933] = {
-								["state"] = "hidden",
-							},
-							[8921] = {
-								["state"] = "hidden",
-							},
-							[256948] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[26573] = {
-								["state"] = "hidden",
-							},
-							[147362] = {
-								["state"] = "hidden",
-							},
-							[33917] = {
-								["state"] = "hidden",
-							},
-							[433568] = {
-								["state"] = "hidden",
-							},
-							[132158] = {
-								["state"] = "hidden",
-							},
-							[5215] = {
-								["state"] = "hidden",
-							},
-							[209997] = {
-								["state"] = "hidden",
-							},
-							[5217] = {
-								["state"] = "hidden",
-							},
-							[53600] = {
-								["state"] = "hidden",
-							},
-							[185358] = {
-								["state"] = "essential",
-								["order"] = 2.5,
-							},
-							[99] = {
-								["state"] = "hidden",
-							},
-							[5221] = {
-								["state"] = "hidden",
-							},
-							[59752] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[53385] = {
-								["state"] = "hidden",
-							},
-							[440013] = {
-								["state"] = "hidden",
-							},
-							[22812] = {
-								["state"] = "hidden",
-							},
-							[6770] = {
-								["state"] = "hidden",
-								["order"] = 26,
-							},
-							[210256] = {
-								["state"] = "hidden",
-							},
-							[59545] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[287712] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[257620] = {
-								["state"] = "hidden",
-							},
-							[85222] = {
-								["state"] = "hidden",
-							},
-							[5487] = {
-								["state"] = "hidden",
-							},
-							[20549] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[125050] = {
-								["state"] = "hidden",
-							},
-							[1766] = {
-								["state"] = "hidden",
-								["order"] = 28,
-							},
-							[982] = {
-								["state"] = "hidden",
-							},
-							[1126] = {
-								["state"] = "hidden",
-							},
-							[109304] = {
-								["state"] = "hidden",
-							},
-							[274837] = {
-								["state"] = "hidden",
-							},
-							[212040] = {
-								["state"] = "hidden",
-							},
-							[475] = {
-								["state"] = "essential",
-								["order"] = 4.5,
-							},
-							[391054] = {
-								["state"] = "hidden",
-							},
-							[20589] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[740] = {
-								["state"] = "hidden",
-							},
-							[1515] = {
-								["state"] = "hidden",
-							},
-							[440015] = {
-								["state"] = "hidden",
-							},
-							[5502] = {
-								["state"] = "hidden",
-							},
-							[8679] = {
-								["state"] = "hidden",
-							},
-							[8936] = {
-								["state"] = "hidden",
-							},
-							[1247227] = {
-								["state"] = "hidden",
-							},
-							[339] = {
-								["state"] = "hidden",
-							},
-							[260364] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1856] = {
-								["state"] = "hidden",
-								["order"] = 34,
-							},
-							[232633] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[155145] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[255647] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[33786] = {
-								["state"] = "hidden",
-							},
-							[381623] = {
-								["state"] = "hidden",
-							},
-							[50613] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1833] = {
-								["state"] = "hidden",
-								["order"] = 24,
-							},
-							[19434] = {
-								["state"] = "hidden",
-							},
-							[213764] = {
-								["state"] = "hidden",
-							},
-							[288613] = {
-								["state"] = "hidden",
-							},
-							[255937] = {
-								["state"] = "hidden",
-							},
-							[85256] = {
-								["state"] = "hidden",
-							},
-							[2641] = {
-								["state"] = "hidden",
-							},
-							[1261867] = {
-								["state"] = "hidden",
-							},
-							[115750] = {
-								["state"] = "hidden",
-							},
-							[391528] = {
-								["state"] = "hidden",
-							},
-							[3408] = {
-								["state"] = "hidden",
-							},
-							[186257] = {
-								["state"] = "hidden",
-							},
-							[312924] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[86659] = {
-								["state"] = "hidden",
-							},
-							[48438] = {
-								["state"] = "hidden",
-							},
-							[403876] = {
-								["state"] = "hidden",
-							},
-							[466904] = {
-								["state"] = "hidden",
-							},
-							[190784] = {
-								["state"] = "hidden",
-							},
-							[360194] = {
-								["state"] = "hidden",
-							},
-							[20577] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[921] = {
-								["state"] = "hidden",
-								["order"] = 42,
-							},
-							[102342] = {
-								["state"] = "hidden",
-							},
-							[34477] = {
-								["state"] = "hidden",
-							},
-							[199483] = {
-								["state"] = "hidden",
-							},
-							[356719] = {
-								["state"] = "hidden",
-							},
-							[31224] = {
-								["state"] = "hidden",
-								["order"] = 27,
-							},
-							[121471] = {
-								["state"] = "hidden",
-								["order"] = 35,
-							},
-							[357214] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[7328] = {
-								["state"] = "hidden",
-							},
-							[853] = {
-								["state"] = "hidden",
-							},
-							[2908] = {
-								["state"] = "hidden",
-							},
-							[20271] = {
-								["state"] = "hidden",
-							},
-							[59547] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[642] = {
-								["state"] = "hidden",
-							},
-							[633] = {
-								["state"] = "hidden",
-							},
-							[375576] = {
-								["state"] = "hidden",
-							},
-							[102359] = {
-								["state"] = "hidden",
-							},
-							[33697] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1232995] = {
-								["state"] = "hidden",
-							},
-							[1079] = {
-								["state"] = "hidden",
-							},
-							[1725] = {
-								["state"] = "hidden",
-								["order"] = 37,
-							},
-							[19801] = {
-								["state"] = "hidden",
-							},
-							[28730] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[280719] = {
-								["state"] = "hidden",
-								["order"] = 31,
-							},
-							[260243] = {
-								["state"] = "hidden",
-							},
-							[82326] = {
-								["state"] = "hidden",
-							},
-							[1462] = {
-								["state"] = "hidden",
-							},
-							[85673] = {
-								["state"] = "hidden",
-							},
-							[212431] = {
-								["state"] = "hidden",
-							},
-							[53563] = {
-								["state"] = "hidden",
-							},
-							[18562] = {
-								["state"] = "hidden",
-							},
-							[129597] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[255654] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[315496] = {
-								["state"] = "essential",
-								["order"] = 0.8,
-							},
-							[193753] = {
-								["state"] = "hidden",
-							},
-							[703] = {
-								["state"] = "hidden",
-							},
-							[106839] = {
-								["state"] = "hidden",
-							},
-							[31850] = {
-								["state"] = "hidden",
-							},
-							[59548] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1784] = {
-								["state"] = "hidden",
-								["order"] = 30,
-							},
-							[121183] = {
-								["state"] = "hidden",
-							},
-							[215652] = {
-								["state"] = "hidden",
-							},
-							[213644] = {
-								["state"] = "hidden",
-							},
-							[1022] = {
-								["state"] = "hidden",
-							},
-							[204018] = {
-								["state"] = "hidden",
-							},
-							[184575] = {
-								["state"] = "hidden",
-							},
-							[114282] = {
-								["state"] = "hidden",
-							},
-							[291944] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1850] = {
-								["state"] = "hidden",
-							},
-							[197835] = {
-								["state"] = "hidden",
-								["order"] = 32,
-							},
-							[106951] = {
-								["state"] = "hidden",
-							},
-							[768] = {
-								["state"] = "hidden",
-							},
-							[69179] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[35395] = {
-								["state"] = "hidden",
-							},
-							[51723] = {
-								["state"] = "hidden",
-							},
-							[186265] = {
-								["state"] = "hidden",
-							},
-							[465] = {
-								["state"] = "hidden",
-							},
-							[381637] = {
-								["state"] = "hidden",
-							},
-							[107079] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[185313] = {
-								["state"] = "hidden",
-								["order"] = 39,
-							},
-							[312411] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[20594] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[416250] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[1237885] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[109248] = {
-								["state"] = "hidden",
-							},
-							[185565] = {
-								["state"] = "hidden",
-							},
-							[22570] = {
-								["state"] = "hidden",
-							},
-							[257284] = {
-								["state"] = "hidden",
-							},
-							[1776] = {
-								["state"] = "hidden",
-							},
-							[5277] = {
-								["state"] = "hidden",
-								["order"] = 29,
-							},
-							[156910] = {
-								["state"] = "hidden",
-							},
-							[315584] = {
-								["state"] = "hidden",
-							},
-							[436344] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[185311] = {
-								["state"] = "hidden",
-								["order"] = 36,
-							},
-							[498] = {
-								["state"] = "hidden",
-							},
-							[426591] = {
-								["state"] = "hidden",
-								["order"] = 33,
-							},
-							[1277933] = {
-								["state"] = "essential",
-								["order"] = 5.5,
-							},
-							[102793] = {
-								["state"] = "hidden",
-							},
-							[19750] = {
-								["state"] = "hidden",
-							},
-							[274738] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[22842] = {
-								["state"] = "hidden",
-							},
-							[6795] = {
-								["state"] = "hidden",
-							},
-							[196819] = {
-								["state"] = "essential",
-								["order"] = 3.75,
-							},
-							[1966] = {
-								["state"] = "hidden",
-								["order"] = 43,
-							},
-							[343527] = {
-								["state"] = "hidden",
-							},
-							[31821] = {
-								["state"] = "hidden",
-							},
-							[319175] = {
-								["state"] = "hidden",
-								["order"] = 38,
-							},
-							[432459] = {
-								["state"] = "hidden",
-							},
-							[212056] = {
-								["state"] = "hidden",
-							},
-							[69070] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[83245] = {
-								["state"] = "hidden",
-							},
-							[22568] = {
-								["state"] = "hidden",
-							},
-							[32223] = {
-								["state"] = "hidden",
-							},
-							[114014] = {
-								["state"] = "hidden",
-								["order"] = 40,
-							},
-							[8676] = {
-								["state"] = "essential",
-								["order"] = 0.9,
-							},
-							[56641] = {
-								["state"] = "hidden",
-							},
-							[264735] = {
-								["state"] = "hidden",
-							},
-							[385627] = {
-								["state"] = "hidden",
-							},
-							[106898] = {
-								["state"] = "hidden",
-							},
-							[774] = {
-								["state"] = "hidden",
-							},
-							[1752] = {
-								["state"] = "hidden",
-								["order"] = 25,
-							},
-							[28880] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[77758] = {
-								["state"] = "hidden",
-							},
-							[62124] = {
-								["state"] = "hidden",
-							},
-							[5384] = {
-								["state"] = "hidden",
-							},
-							[370626] = {
-								["state"] = "tracker1",
-								["order"] = 1,
-							},
-							[6940] = {
-								["state"] = "hidden",
-							},
-						},
-						["indexedDefaultsChecked"] = true,
+						["showUnusable"] = false,
+						["showAllLearnedRanks"] = false,
 						["itemSettings"] = {
 							[249811] = {
 								["state"] = "hidden",
@@ -1332,7 +525,829 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							},
 						},
 						["retailRacialsUpdated"] = true,
-						["showUnusable"] = false,
+						["spellItemSettings"] = {
+							[202719] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[368970] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[26297] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[68992] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[80483] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[1804] = {
+								["state"] = "hidden",
+								["order"] = 18,
+							},
+							[33891] = {
+								["state"] = "hidden",
+							},
+							[25046] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[31935] = {
+								["state"] = "hidden",
+							},
+							[34026] = {
+								["state"] = "hidden",
+							},
+							[195645] = {
+								["state"] = "hidden",
+							},
+							[50769] = {
+								["state"] = "hidden",
+							},
+							[132469] = {
+								["state"] = "hidden",
+							},
+							[20484] = {
+								["state"] = "hidden",
+							},
+							[210053] = {
+								["state"] = "hidden",
+							},
+							[53351] = {
+								["state"] = "hidden",
+							},
+							[29166] = {
+								["state"] = "hidden",
+							},
+							[256948] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[30449] = {
+								["state"] = "essential",
+								["order"] = 4.75,
+							},
+							[288613] = {
+								["state"] = "hidden",
+							},
+							[69041] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[19574] = {
+								["state"] = "hidden",
+							},
+							[121093] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[1079] = {
+								["state"] = "hidden",
+							},
+							[59543] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[272651] = {
+								["state"] = "hidden",
+							},
+							[61336] = {
+								["state"] = "hidden",
+							},
+							[62124] = {
+								["state"] = "hidden",
+							},
+							[33763] = {
+								["state"] = "hidden",
+							},
+							[1044] = {
+								["state"] = "hidden",
+							},
+							[96231] = {
+								["state"] = "hidden",
+							},
+							[83242] = {
+								["state"] = "hidden",
+							},
+							[197626] = {
+								["state"] = "hidden",
+							},
+							[5938] = {
+								["state"] = "hidden",
+								["order"] = 19,
+							},
+							[36554] = {
+								["state"] = "hidden",
+								["order"] = 41,
+							},
+							[20572] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[5176] = {
+								["state"] = "hidden",
+							},
+							[6197] = {
+								["state"] = "hidden",
+							},
+							[127757] = {
+								["state"] = "hidden",
+							},
+							[22568] = {
+								["state"] = "hidden",
+							},
+							[781] = {
+								["state"] = "hidden",
+							},
+							[59542] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[114018] = {
+								["state"] = "hidden",
+								["order"] = 20,
+							},
+							[783] = {
+								["state"] = "hidden",
+							},
+							[321297] = {
+								["state"] = "hidden",
+							},
+							[2983] = {
+								["state"] = "hidden",
+								["order"] = 44,
+							},
+							[57934] = {
+								["state"] = "hidden",
+								["order"] = 21,
+							},
+							[83243] = {
+								["state"] = "hidden",
+							},
+							[213691] = {
+								["state"] = "hidden",
+							},
+							[408] = {
+								["state"] = "hidden",
+								["order"] = 22,
+							},
+							[1943] = {
+								["state"] = "hidden",
+							},
+							[1752] = {
+								["state"] = "hidden",
+								["order"] = 25,
+							},
+							[2094] = {
+								["state"] = "hidden",
+								["order"] = 23,
+							},
+							[1543] = {
+								["state"] = "hidden",
+							},
+							[7744] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[187650] = {
+								["state"] = "hidden",
+							},
+							[59544] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[474750] = {
+								["state"] = "hidden",
+							},
+							[31884] = {
+								["state"] = "hidden",
+							},
+							[257044] = {
+								["state"] = "hidden",
+							},
+							[33917] = {
+								["state"] = "hidden",
+							},
+							[209997] = {
+								["state"] = "hidden",
+							},
+							[5217] = {
+								["state"] = "hidden",
+							},
+							[53480] = {
+								["state"] = "hidden",
+							},
+							[197628] = {
+								["state"] = "hidden",
+							},
+							[102401] = {
+								["state"] = "hidden",
+							},
+							[6991] = {
+								["state"] = "hidden",
+							},
+							[127933] = {
+								["state"] = "hidden",
+							},
+							[8921] = {
+								["state"] = "hidden",
+							},
+							[385627] = {
+								["state"] = "hidden",
+							},
+							[440013] = {
+								["state"] = "hidden",
+							},
+							[147362] = {
+								["state"] = "hidden",
+							},
+							[28880] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[433568] = {
+								["state"] = "hidden",
+							},
+							[132158] = {
+								["state"] = "hidden",
+							},
+							[5215] = {
+								["state"] = "hidden",
+							},
+							[164862] = {
+								["state"] = "hidden",
+							},
+							[33702] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[53600] = {
+								["state"] = "hidden",
+							},
+							[32223] = {
+								["state"] = "hidden",
+							},
+							[99] = {
+								["state"] = "hidden",
+							},
+							[5221] = {
+								["state"] = "hidden",
+							},
+							[59752] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[53385] = {
+								["state"] = "hidden",
+							},
+							[6770] = {
+								["state"] = "hidden",
+								["order"] = 26,
+							},
+							[22812] = {
+								["state"] = "hidden",
+							},
+							[440015] = {
+								["state"] = "hidden",
+							},
+							[5502] = {
+								["state"] = "hidden",
+							},
+							[59545] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[287712] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[257620] = {
+								["state"] = "hidden",
+							},
+							[85222] = {
+								["state"] = "hidden",
+							},
+							[5487] = {
+								["state"] = "hidden",
+							},
+							[20549] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[125050] = {
+								["state"] = "hidden",
+							},
+							[210256] = {
+								["state"] = "hidden",
+							},
+							[381623] = {
+								["state"] = "hidden",
+							},
+							[1126] = {
+								["state"] = "hidden",
+							},
+							[109304] = {
+								["state"] = "hidden",
+							},
+							[274837] = {
+								["state"] = "hidden",
+							},
+							[212040] = {
+								["state"] = "hidden",
+							},
+							[475] = {
+								["state"] = "essential",
+								["order"] = 4.5,
+							},
+							[391054] = {
+								["state"] = "hidden",
+							},
+							[20589] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[740] = {
+								["state"] = "hidden",
+							},
+							[19577] = {
+								["state"] = "hidden",
+							},
+							[31821] = {
+								["state"] = "hidden",
+							},
+							[106898] = {
+								["state"] = "hidden",
+							},
+							[8679] = {
+								["state"] = "hidden",
+							},
+							[8936] = {
+								["state"] = "hidden",
+							},
+							[1247227] = {
+								["state"] = "hidden",
+							},
+							[339] = {
+								["state"] = "hidden",
+							},
+							[260364] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[1261867] = {
+								["state"] = "hidden",
+							},
+							[232633] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[155145] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[255647] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[312924] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[982] = {
+								["state"] = "hidden",
+							},
+							[50613] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[1833] = {
+								["state"] = "hidden",
+								["order"] = 24,
+							},
+							[19434] = {
+								["state"] = "hidden",
+							},
+							[213764] = {
+								["state"] = "hidden",
+							},
+							[1515] = {
+								["state"] = "hidden",
+							},
+							[315584] = {
+								["state"] = "hidden",
+							},
+							[6795] = {
+								["state"] = "hidden",
+							},
+							[2641] = {
+								["state"] = "hidden",
+							},
+							[33786] = {
+								["state"] = "hidden",
+							},
+							[115750] = {
+								["state"] = "hidden",
+							},
+							[391528] = {
+								["state"] = "hidden",
+							},
+							[3408] = {
+								["state"] = "hidden",
+							},
+							[186257] = {
+								["state"] = "hidden",
+							},
+							[1856] = {
+								["state"] = "hidden",
+								["order"] = 34,
+							},
+							[86659] = {
+								["state"] = "hidden",
+							},
+							[48438] = {
+								["state"] = "hidden",
+							},
+							[403876] = {
+								["state"] = "hidden",
+							},
+							[360194] = {
+								["state"] = "hidden",
+							},
+							[190784] = {
+								["state"] = "hidden",
+							},
+							[5277] = {
+								["state"] = "hidden",
+								["order"] = 29,
+							},
+							[102342] = {
+								["state"] = "hidden",
+							},
+							[921] = {
+								["state"] = "hidden",
+								["order"] = 42,
+							},
+							[255937] = {
+								["state"] = "hidden",
+							},
+							[1966] = {
+								["state"] = "hidden",
+								["order"] = 43,
+							},
+							[199483] = {
+								["state"] = "hidden",
+							},
+							[356719] = {
+								["state"] = "hidden",
+							},
+							[7328] = {
+								["state"] = "hidden",
+							},
+							[121471] = {
+								["state"] = "hidden",
+								["order"] = 35,
+							},
+							[1776] = {
+								["state"] = "hidden",
+							},
+							[31224] = {
+								["state"] = "hidden",
+								["order"] = 27,
+							},
+							[853] = {
+								["state"] = "hidden",
+							},
+							[2908] = {
+								["state"] = "hidden",
+							},
+							[20271] = {
+								["state"] = "hidden",
+							},
+							[22570] = {
+								["state"] = "hidden",
+							},
+							[642] = {
+								["state"] = "hidden",
+							},
+							[633] = {
+								["state"] = "hidden",
+							},
+							[375576] = {
+								["state"] = "hidden",
+							},
+							[1232995] = {
+								["state"] = "hidden",
+							},
+							[1264359] = {
+								["state"] = "hidden",
+							},
+							[102359] = {
+								["state"] = "hidden",
+							},
+							[85673] = {
+								["state"] = "hidden",
+							},
+							[1725] = {
+								["state"] = "hidden",
+								["order"] = 37,
+							},
+							[416250] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[28730] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[255654] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[260243] = {
+								["state"] = "hidden",
+							},
+							[82326] = {
+								["state"] = "hidden",
+							},
+							[1462] = {
+								["state"] = "hidden",
+							},
+							[280719] = {
+								["state"] = "hidden",
+								["order"] = 31,
+							},
+							[20594] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[53563] = {
+								["state"] = "hidden",
+							},
+							[18562] = {
+								["state"] = "hidden",
+							},
+							[129597] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[33697] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[193753] = {
+								["state"] = "hidden",
+							},
+							[381637] = {
+								["state"] = "hidden",
+							},
+							[703] = {
+								["state"] = "hidden",
+							},
+							[106839] = {
+								["state"] = "hidden",
+							},
+							[31850] = {
+								["state"] = "hidden",
+							},
+							[59548] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[1784] = {
+								["state"] = "hidden",
+								["order"] = 30,
+							},
+							[291944] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[215652] = {
+								["state"] = "hidden",
+							},
+							[213644] = {
+								["state"] = "hidden",
+							},
+							[1022] = {
+								["state"] = "hidden",
+							},
+							[204018] = {
+								["state"] = "hidden",
+							},
+							[106951] = {
+								["state"] = "hidden",
+							},
+							[114282] = {
+								["state"] = "hidden",
+							},
+							[121183] = {
+								["state"] = "hidden",
+							},
+							[69179] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[184575] = {
+								["state"] = "hidden",
+							},
+							[197835] = {
+								["state"] = "hidden",
+								["order"] = 32,
+							},
+							[768] = {
+								["state"] = "hidden",
+							},
+							[1850] = {
+								["state"] = "hidden",
+							},
+							[35395] = {
+								["state"] = "hidden",
+							},
+							[51723] = {
+								["state"] = "hidden",
+							},
+							[186265] = {
+								["state"] = "hidden",
+							},
+							[465] = {
+								["state"] = "hidden",
+							},
+							[315496] = {
+								["state"] = "essential",
+								["order"] = 0.8,
+							},
+							[107079] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[212431] = {
+								["state"] = "hidden",
+							},
+							[312411] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[19801] = {
+								["state"] = "hidden",
+							},
+							[185313] = {
+								["state"] = "hidden",
+								["order"] = 39,
+							},
+							[1237885] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[59547] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[185565] = {
+								["state"] = "hidden",
+							},
+							[109248] = {
+								["state"] = "hidden",
+							},
+							[257284] = {
+								["state"] = "hidden",
+							},
+							[357214] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[34477] = {
+								["state"] = "hidden",
+							},
+							[156910] = {
+								["state"] = "hidden",
+							},
+							[20577] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[19750] = {
+								["state"] = "hidden",
+							},
+							[274738] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[498] = {
+								["state"] = "hidden",
+							},
+							[426591] = {
+								["state"] = "hidden",
+								["order"] = 33,
+							},
+							[1277933] = {
+								["state"] = "essential",
+								["order"] = 5.5,
+							},
+							[102793] = {
+								["state"] = "hidden",
+							},
+							[436344] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[185311] = {
+								["state"] = "hidden",
+								["order"] = 36,
+							},
+							[22842] = {
+								["state"] = "hidden",
+							},
+							[85256] = {
+								["state"] = "hidden",
+							},
+							[196819] = {
+								["state"] = "essential",
+								["order"] = 3.75,
+							},
+							[466904] = {
+								["state"] = "hidden",
+							},
+							[343527] = {
+								["state"] = "hidden",
+							},
+							[1766] = {
+								["state"] = "hidden",
+								["order"] = 28,
+							},
+							[319175] = {
+								["state"] = "hidden",
+								["order"] = 38,
+							},
+							[432459] = {
+								["state"] = "hidden",
+							},
+							[212056] = {
+								["state"] = "hidden",
+							},
+							[69070] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[883] = {
+								["state"] = "hidden",
+							},
+							[185358] = {
+								["state"] = "essential",
+								["order"] = 2.5,
+							},
+							[1822] = {
+								["state"] = "hidden",
+							},
+							[114014] = {
+								["state"] = "hidden",
+								["order"] = 40,
+							},
+							[8676] = {
+								["state"] = "essential",
+								["order"] = 0.9,
+							},
+							[56641] = {
+								["state"] = "hidden",
+							},
+							[264735] = {
+								["state"] = "hidden",
+							},
+							[83244] = {
+								["state"] = "hidden",
+							},
+							[83245] = {
+								["state"] = "hidden",
+							},
+							[774] = {
+								["state"] = "hidden",
+							},
+							[26573] = {
+								["state"] = "hidden",
+							},
+							[317920] = {
+								["state"] = "hidden",
+							},
+							[77758] = {
+								["state"] = "hidden",
+							},
+							[474421] = {
+								["state"] = "hidden",
+							},
+							[5384] = {
+								["state"] = "hidden",
+							},
+							[370626] = {
+								["state"] = "tracker1",
+								["order"] = 1,
+							},
+							[6940] = {
+								["state"] = "hidden",
+							},
+						},
 					},
 					["cooldownManager_squareIconsBorder_Essential"] = 2,
 					["cooldownStyleSettings"] = {
@@ -1438,12 +1453,11 @@ ns.Data.addons["CooldownManagerCentered"] = {
 									[3] = 1,
 								},
 							},
-							[268877] = {
-								["alwaysGlow"] = true,
-								["trackedGlowColor"] = {
-									[1] = 1,
-									[2] = 0,
-									[3] = 0.1803921610116959,
+							[185313] = {
+								["barColor"] = {
+									[1] = 0,
+									[2] = 0.729411780834198,
+									[3] = 1,
 								},
 							},
 							[1268932] = {
@@ -1453,11 +1467,12 @@ ns.Data.addons["CooldownManagerCentered"] = {
 									[3] = 1,
 								},
 							},
-							[185313] = {
-								["barColor"] = {
-									[1] = 0,
-									[2] = 0.729411780834198,
-									[3] = 1,
+							[268877] = {
+								["alwaysGlow"] = true,
+								["trackedGlowColor"] = {
+									[1] = 1,
+									[2] = 0,
+									[3] = 0.1803921610116959,
 								},
 							},
 						},
@@ -1473,12 +1488,12 @@ ns.Data.addons["CooldownManagerCentered"] = {
 							["HIDE_IN_VEHICLES"] = true,
 						},
 						["CMCTracker2"] = {},
+						["CMCTracker1"] = {},
 						["UtilityCooldownViewer"] = {
 							["HIDE_WHEN_MOUNTED"] = true,
 							["ALWAYS_HIDE_WHEN_FLYING"] = true,
 							["HIDE_IN_VEHICLES"] = true,
 						},
-						["CMCTracker1"] = {},
 						["EssentialCooldownViewer"] = {
 							["HIDE_WHEN_MOUNTED"] = true,
 							["ALWAYS_HIDE_WHEN_FLYING"] = true,
@@ -1504,13 +1519,13 @@ ns.Data.addons["CooldownManagerCentered"] = {
 					["cooldownManager_cooldownFontSizeEssential"] = 16,
 				},
 				["global"] = {
-					["autoSwitchProfile3Spec3"] = "PanzaUI",
 					["autoSwitchProfile3Spec2"] = "PanzaUI",
 					["settingsWindow"] = {
 						["recent"] = {},
 					},
 					["autoSwitchProfile3Spec1"] = "PanzaUI",
 					["lastSeenWhatsNewVersion"] = "5.0.0",
+					["autoSwitchProfile3Spec3"] = "PanzaUI",
 				},
 			},
 		},
