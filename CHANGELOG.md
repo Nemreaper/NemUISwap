@@ -2,6 +2,27 @@
 
 ---
 
+## v12.1.27 — December 20, 2026
+
+### Swap Experience, Toasts & Undo
+
+- **Machined Nem Hex mode-signature swap toast.** Replaced the swap toast with a machined Nem Hex mode-signature toast and added a **Preview Toast** button in options.
+- **Pre-swap live delta tooltip and multi-swap undo.** Hovering swap controls now displays a live pre-swap delta tooltip showing what will change, and `/nemui undo` supports undoing across multiple recent swaps.
+- **Live Swaps target validation and pickers.** Added live target validation dots and interactive profile pickers directly on the Swaps tab.
+- **Dual-candidate Edit Mode layout parser.** Upgraded Edit Mode layout parsing with dual-candidate compatibility ready for upcoming patch transitions.
+
+### UI Setup, Addon Manager & Masque
+
+- **Expanded Use My Own Setup detection.** Added automatic detection for `MiniAuras`, `EnhanceQoL`, `Chattynator`, `Baganator`, `Platynator`, and existing Addon Sets during setup.
+- **Addon Manager filtering and multi-set assignment.** Added a **"Not in Active Set"** filter and multi-set right-click assignment in `/nemaddons`.
+- **Select Updates Only pack badge.** Added a **"Select Updates Only"** badge in Setup to quickly target changed profiles.
+- **Masque color swatch, Apply Now, and full localization.** Added a live Masque border color swatch, an **"Apply Now"** action, and all 19 Masque UI translations across all 10 supported non-English languages.
+- **Tactile chrome motion and header polish.** Updated shared `NemFramework` tactile chrome motion, added a built-in bounded DEFLATE profile decoder, and modernized 13 panel header sites.
+
+### Combat Safety, Secret-Value & WoW Forever Hardening
+
+- **Combat deferral and third-party-safe GameMenuFrame handling.** Deferred pending swaps safely out of combat (`ApplyPending`), hardened `GameMenuFrame` unwrapping for third-party compatibility, scoped specialization events to the player unit, skipped Step 1 auto-open when already configured, and hardened WoW Forever blank-realm character identity and `"nus"` diagnostic logging.
+
 ## v12.1.26 — December 19, 2026
 
 ### Shared Diagnostics Hardening

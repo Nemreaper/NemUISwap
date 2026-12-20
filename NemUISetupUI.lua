@@ -995,6 +995,34 @@ function UI:SelectNone()
     self:Refresh()
 end
 
+-- M7: Count and select strictly installed addons that have a newer shipped profile update.
+function UI:CountAvailableUpdates()
+    self = self or UI
+    if type(ns.HasProfileUpdate) ~= "function" then return 0 end
+    local count = 0
+    for _, addon in ipairs(self.ALL_ADDONS or {}) do
+        if Offered(addon) and ns.AddonState and ns.AddonState(addon.folder) ~= "missing"
+            and ns.HasProfileUpdate(addon.folder) then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+function UI:SelectUpdatesOnly()
+    self = self or UI
+    self:EnsureSelected()
+    if type(ns.HasProfileUpdate) ~= "function" then return end
+    for _, addon in ipairs(self.ALL_ADDONS or {}) do
+        if Offered(addon) then
+            local isInstalled = ns.AddonState and (ns.AddonState(addon.folder) ~= "missing")
+            self.selectedAddons[addon.folder] = (isInstalled and ns.HasProfileUpdate(addon.folder)) and true or false
+        end
+    end
+    self:SaveSelections()
+    self:Refresh()
+end
+
 -------------------------------------------------------------------------------
 -- In-Window Status Strip (S3: refusals & notices across all tabs)
 -------------------------------------------------------------------------------
@@ -1274,7 +1302,12 @@ function UI:DoApply()
         rogue = IsPlayerRogue() and ReadCheck(self.optRogue, true) or false,
     }
     if ns.ApplyCharacter then
-        local ok, reason = ns.ApplyCharacter(self.selectedAddons, options, self.targetMode)
+        local called, ok, reason = pcall(ns.ApplyCharacter, self.selectedAddons, options, self.targetMode)
+        if not called then
+            local err = tostring(ok)
+            if ns.Log then ns.Log("install", "apply errored: %s", err) end
+            ok, reason = false, string_format(L["Apply could not finish (%s)."] or "Apply could not finish (%s).", err)
+        end
         if ok == true then
             self.reopenParent = false
             if ns.MarkCharacterSeen then
@@ -1293,7 +1326,12 @@ function UI:DoRestore()
     self.dismissedStatusSig = nil
     ClearSharedSetupStatus()
     if ns.Restore then
-        local ok, reason = ns.Restore()
+        local called, ok, reason = pcall(ns.Restore)
+        if not called then
+            local err = tostring(ok)
+            if ns.Log then ns.Log("install", "restore errored: %s", err) end
+            ok, reason = false, string_format(L["Restore could not finish (%s)."] or "Restore could not finish (%s).", err)
+        end
         if ok == true then
             self.reopenParent = false
         end
@@ -1340,32 +1378,6 @@ end
 
 local function AskConfirm(text, onAccept, tall)
     return UI:AskConfirm(text, onAccept, tall)
-end
-
--------------------------------------------------------------------------------
--- Static Popup Dialogs Registration
--------------------------------------------------------------------------------
-if StaticPopupDialogs and type(StaticPopupDialogs) == "table" then
-    StaticPopupDialogs["NEMUI_CONFIRM_INSTALL"] = {
-        text = L["Install Nemreaper's UI? Your current settings are backed up first, and the UI reloads."],
-        button1 = YES, button2 = NO,
-        OnAccept = function() UI:DoInstall() end,
-        timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
-    }
-
-    StaticPopupDialogs["NEMUI_CONFIRM_APPLY"] = {
-        text = L["Apply the per-character settings to this character? The UI reloads."],
-        button1 = YES, button2 = NO,
-        OnAccept = function() UI:DoApply() end,
-        timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
-    }
-
-    StaticPopupDialogs["NEMUI_CONFIRM_RESTORE"] = {
-        text = L["Restore the settings you had before installing? The UI reloads."],
-        button1 = YES, button2 = NO,
-        OnAccept = function() UI:DoRestore() end,
-        timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
-    }
 end
 
 -------------------------------------------------------------------------------
@@ -1570,7 +1582,9 @@ function UI:BuildWowUpImportString(onlyMissing)
     if count == 0 then
         return nil, 0
     end
-    local jsonStr = '{"collection_name":"NemUI_Missing","client_type":"Retail","addons":['
+    local clientType = (ns.Data and ns.Data.meta and ns.Data.meta.channel == "forever")
+        and "Forever" or "Retail"
+    local jsonStr = '{"collection_name":"NemUI_Missing","client_type":"' .. clientType .. '","addons":['
         .. table.concat(entries, ",") .. "]}"
     return jsonStr, count
 end
@@ -2699,6 +2713,33 @@ function UI:BuildWelcomePage(page)
     btnRestore:SetScript("OnClick", function() UI:ConfirmRestore() end)
     self.btnRestore = btnRestore
     self:LayoutBackupCard()
+
+    -- G7: Compact escape hatch so standalone users can opt out of auto-opening on every login.
+    -- Unticked state preserves the v12.1.21 X/Exit re-open behavior.
+    local skipRow = CreateFrame("Frame", nil, page)
+    skipRow:SetHeight(22)
+    skipRow:SetPoint("TOPLEFT", backupCard, "BOTTOMLEFT", 2, -8)
+    skipRow:SetPoint("RIGHT", page, "RIGHT", -2, 0)
+    local cbSkip = MakeFlatCheckBox(skipRow, 15)
+    cbSkip:SetPoint("LEFT", skipRow, "LEFT", 0, 0)
+    cbSkip:SetScript("OnClick", function(s)
+        local checked = s:GetChecked() and true or false
+        if ns.SetSkipSetup then
+            ns.SetSkipSetup(checked)
+        else
+            local sv = _G.NemUISwapSV
+            if type(sv) == "table" then
+                sv.onboarding = sv.onboarding or {}
+                sv.onboarding.skipSetup = checked
+            end
+        end
+    end)
+    local skipLbl = MakeText(skipRow, 11)
+    skipLbl:SetPoint("LEFT", cbSkip, "RIGHT", 7, 0)
+    skipLbl:SetText(L["Don't open automatically on login"] or "Don't open automatically on login")
+    skipLbl:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+    self.cbSkipSetup = cbSkip
+    self.skipSetupRow = skipRow
 end
 
 -- R3-6: Size Step 1 Safe-to-try card tightly to its actual text lines (14px symmetric top/bottom padding)
@@ -2774,6 +2815,13 @@ function UI:BuildProfilesPage(page)
     local btnNone = CreateFlatButton(bar, 114, 24, L["Select None"], 11)
     btnNone:SetPoint("LEFT", btnAll, "RIGHT", 8, 0)
     btnNone:SetScript("OnClick", function() UI:SelectNone() end)
+    -- M7: "Select Updates Only" button (shown only when newer shipped profiles exist)
+    local btnUpdates = CreateFlatButton(bar, 156, 24, L["Select Updates Only"] or "Select Updates Only", 11)
+    btnUpdates:SetPoint("LEFT", btnNone, "RIGHT", 8, 0)
+    btnUpdates:SetScript("OnClick", function() UI:SelectUpdatesOnly() end)
+    btnUpdates:Hide()
+    self.btnSelectNone = btnNone
+    self.btnUpdatesOnly = btnUpdates
     local wowUpDivider = bar:CreateTexture(nil, "ARTWORK")
     wowUpDivider:SetSize(1, 16)
     wowUpDivider:SetColorTexture(1, 1, 1, 0.10)
@@ -3031,6 +3079,38 @@ function UI:LayoutSystemCard()
     card:SetHeight(h)
 end
 
+local function GetShippedEditModeLayouts()
+    local names = {}
+    local seen = {}
+    local meta = ns.Data and ns.Data.meta
+    local hasEditModeMeta = false
+    if type(meta) == "table" then
+        if type(meta.editMode) == "table" then
+            hasEditModeMeta = true
+            for k in pairs(meta.editMode) do
+                if type(k) == "string" and k ~= "" and not seen[k] then
+                    seen[k] = true
+                    names[#names + 1] = k
+                end
+            end
+        end
+        if #names == 0 and type(meta.editModeCandidates) == "table" and meta.channel ~= "forever" then
+            hasEditModeMeta = true
+            for k in pairs(meta.editModeCandidates) do
+                if type(k) == "string" and k ~= "" and not seen[k] then
+                    seen[k] = true
+                    names[#names + 1] = k
+                end
+            end
+        end
+    end
+    if not hasEditModeMeta then
+        return 2, { "NemPvE", "NemPvP" }
+    end
+    table.sort(names)
+    return #names, names
+end
+
 function UI:BuildSystemPage(page)
     local PAL = GetPalette()
     local hint = MakeText(page, 11.5)
@@ -3055,10 +3135,11 @@ function UI:BuildSystemPage(page)
     self.optCVars = optCVars
     self.cvarsDesc = optCVars.descFS
 
+    local emCount = GetShippedEditModeLayouts()
     local optEditMode = MakeSelectableKPITile(card, {
-        value   = "2",
+        value   = tostring(emCount),
         title   = L["Edit Mode Layouts"] or "Edit Mode Layouts",
-        checked = true,
+        checked = emCount > 0,
     })
     optEditMode:SetPoint("TOPLEFT", card, "TOP", 5, 0)
     optEditMode:SetPoint("RIGHT", card, "RIGHT", 0, 0)
@@ -3139,7 +3220,14 @@ function UI:BuildReviewText()
         Add("• " .. string_format(L["%d game settings (CVars)"], CountCVars()))
     end
     if ReadCheck(self.optEditMode, true) then
-        Add("• " .. L["Edit Mode layouts NemPvE and NemPvP"])
+        local emCount, emNames = GetShippedEditModeLayouts()
+        if emCount == 2 and emNames[1] == "NemPvE" and emNames[2] == "NemPvP" then
+            Add("• " .. L["Edit Mode layouts NemPvE and NemPvP"])
+        elseif emCount > 0 then
+            Add("• " .. string_format(
+                L["Edit Mode layouts: %s"] or "Edit Mode layouts: %s",
+                table.concat(emNames, ", ")))
+        end
     end
     if IsPlayerRogue() and ReadCheck(self.optRogue, false) then
         Add("• " .. L["Rogue Cooldown Manager layouts for this character"])
@@ -3310,9 +3398,15 @@ function UI:UpdateReviewWidgets(text, total, nDisabled, byTag, disabledList)
         end
         local te = self.reviewTiles.editmode
         if te then
-            local on = ReadCheck(self.optEditMode, true)
-            te.valFS:SetText(on and "2" or "0")
-            te.subFS:SetText(on and "NemPvE & NemPvP" or (L["Skipped"] or "Skipped"))
+            local emCount, emNames = GetShippedEditModeLayouts()
+            local on = ReadCheck(self.optEditMode, true) and emCount > 0
+            te.valFS:SetText(on and tostring(emCount) or "0")
+            if on then
+                local subLabel = (#emNames > 0) and table.concat(emNames, " & ") or "NemPvE & NemPvP"
+                te.subFS:SetText(subLabel)
+            else
+                te.subFS:SetText(L["Skipped"] or "Skipped")
+            end
         end
         local td = self.reviewTiles.disabled
         if td then
@@ -3443,9 +3537,40 @@ local function EditModeLayoutNames()
     return names
 end
 
---- One entry per thing the user can swap: Edit Mode first, then every AceDB addon that has profiles.
+local KNOWN_SAFE_OWN_PATH_DBS = {
+    CHATTYNATOR_CONFIG = "Chattynator",
+    BAGANATOR_CONFIG   = "Baganator",
+    PLATYNATOR_CONFIG  = "Platynator",
+    EnhanceQoLDB       = "EnhanceQoL",
+}
+
+local function ProfileNamesFromContainer(container)
+    local out = {}
+    if type(container) ~= "table" then return out end
+    for k in pairs(container) do
+        if type(k) == "string" and k ~= "" then
+            out[#out + 1] = k
+        end
+    end
+    table.sort(out)
+    return out
+end
+
+--- M3: Supercharged Own-Setup discovery — Addon Sets, Edit Mode, MiniAuras, known safe
+--- path-profile addons (Chattynator, Baganator, Platynator, EnhanceQoL), and AceDB addons.
 function UI:CollectOwnChoices()
     local entries = {}
+    local mgr = ns.NemAddonManager
+    if mgr and type(mgr.GetProfileList) == "function" then
+        local sets = mgr:GetProfileList()
+        if type(sets) == "table" and #sets > 0 then
+            entries[#entries + 1] = {
+                kind = "addonSet",
+                label = L["Addon Set"] or "Addon Set",
+                choices = sets,
+            }
+        end
+    end
     local layouts = EditModeLayoutNames()
     if #layouts > 0 then
         entries[#entries + 1] = { kind = "editmode", label = L["Edit Mode layout"], choices = layouts }
@@ -3457,13 +3582,46 @@ function UI:CollectOwnChoices()
             local info = owners[hit.db]
             local label = (info and (info.plainTitle or info.title)) or hit.db
             entries[#entries + 1] = { kind = "acedb", db = hit.db, label = label, choices = hit.profiles }
+        elseif hit.confidence == "adapter" and hit.targetType == "miniauras" then
+            local profiles = ProfileNamesFromContainer(hit.container)
+            if #profiles > 0 then
+                local info = owners[hit.db]
+                local label = (info and (info.plainTitle or info.title)) or "MiniAuras"
+                entries[#entries + 1] = {
+                    kind = "miniauras",
+                    db = hit.db,
+                    label = label,
+                    choices = profiles,
+                }
+            end
+        elseif hit.targetType == "global" and type(hit.path) == "string" and hit.path ~= ""
+            and KNOWN_SAFE_OWN_PATH_DBS[hit.db] then
+            local profiles = ProfileNamesFromContainer(hit.container)
+            if #profiles > 0 then
+                local info = owners[hit.db]
+                local label = (info and (info.plainTitle or info.title)) or KNOWN_SAFE_OWN_PATH_DBS[hit.db]
+                entries[#entries + 1] = {
+                    kind = "global",
+                    db = hit.db,
+                    path = hit.path,
+                    label = label,
+                    choices = profiles,
+                }
+            end
         end
     end
     -- Pre-fill from swaps the user already has.
     local targets = ns.NUS and ns.NUS.GetTargets and ns.NUS:GetTargets()
     for _, e in ipairs(entries) do
         for _, t in ipairs(type(targets) == "table" and targets or {}) do
-            if type(t) == "table" and t.type == e.kind and (e.kind == "editmode" or t.sv == e.db) then
+            local matches = type(t) == "table" and t.type == e.kind and (
+                e.kind == "editmode"
+                or e.kind == "addonSet"
+                or e.kind == "miniauras"
+                or (e.kind == "acedb" and t.sv == e.db)
+                or (e.kind == "global" and t.path == e.path)
+            )
+            if matches then
                 if t.enabled ~= false then
                     e.pve = (t.pve ~= "" and t.pve) or nil
                     e.pvp = (t.pvp ~= "" and t.pvp) or nil
@@ -3495,8 +3653,40 @@ function UI:BuildOwnPage(page)
     hint:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
     hint:SetText(L["Pick which of your own profiles each addon uses in PvE and in PvP. Nothing changes in your addons now: a swap only switches between profiles you already have. Other addons and game settings can be added later in /nemui, Add Swap."])
 
+    -- M3: Quick 1-click addon-set snapshot toolbar for Own Setup users
+    local snapBar = CreateFrame("Frame", nil, page)
+    snapBar:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, -8)
+    snapBar:SetPoint("RIGHT", page, "RIGHT", 0, 0)
+    snapBar:SetHeight(24)
+    local btnSnapPvE = CreateFlatButton(snapBar, 210, 22,
+        L["Snapshot current addons as PvE"] or "Snapshot current addons as PvE", 10.5)
+    btnSnapPvE:SetPoint("LEFT", snapBar, "LEFT", 0, 0)
+    btnSnapPvE:SetScript("OnClick", function()
+        if ns.NemAddonManager and ns.NemAddonManager.SnapshotCurrentAddons then
+            ns.NemAddonManager:SnapshotCurrentAddons("MyPvE")
+            UI:PopulateOwnPage()
+            for _, e in ipairs(UI.ownEntries or {}) do
+                if e.kind == "addonSet" then e.pve = "MyPvE"; break end
+            end
+        end
+    end)
+    local btnSnapPvP = CreateFlatButton(snapBar, 210, 22,
+        L["Snapshot current addons as PvP"] or "Snapshot current addons as PvP", 10.5)
+    btnSnapPvP:SetPoint("LEFT", btnSnapPvE, "RIGHT", 8, 0)
+    btnSnapPvP:SetScript("OnClick", function()
+        if ns.NemAddonManager and ns.NemAddonManager.SnapshotCurrentAddons then
+            ns.NemAddonManager:SnapshotCurrentAddons("MyPvP")
+            UI:PopulateOwnPage()
+            for _, e in ipairs(UI.ownEntries or {}) do
+                if e.kind == "addonSet" then e.pvp = "MyPvP"; break end
+            end
+        end
+    end)
+    self.btnOwnSnapPvE = btnSnapPvE
+    self.btnOwnSnapPvP = btnSnapPvP
+
     local head = CreateFrame("Frame", nil, page)
-    head:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, -10)
+    head:SetPoint("TOPLEFT", snapBar, "BOTTOMLEFT", 0, -8)
     head:SetPoint("RIGHT", page, "RIGHT", 0, 0)
     head:SetHeight(18)
     local hName = MakeText(head, 10, "")
@@ -3582,7 +3772,14 @@ function UI:SaveOwnSetup()
     for _, e in ipairs(self.ownEntries or {}) do
         local found
         for _, t in ipairs(targets) do
-            if type(t) == "table" and t.type == e.kind and (e.kind == "editmode" or t.sv == e.db) then
+            local matches = type(t) == "table" and t.type == e.kind and (
+                e.kind == "editmode"
+                or e.kind == "addonSet"
+                or e.kind == "miniauras"
+                or (e.kind == "acedb" and t.sv == e.db)
+                or (e.kind == "global" and t.path == e.path)
+            )
+            if matches then
                 found = t
                 break
             end
@@ -3592,7 +3789,11 @@ function UI:SaveOwnSetup()
         else
             if not found then
                 found = { type = e.kind, label = e.label }
-                if e.kind == "acedb" then found.sv = e.db end
+                if e.kind == "acedb" then
+                    found.sv = e.db
+                elseif e.kind == "global" then
+                    found.path = e.path
+                end
                 targets[#targets + 1] = found
             end
             found.enabled = true
@@ -4136,7 +4337,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footer = footer
 
-    local vStr = tostring(ns.version or "v12.1.26")
+    local vStr = tostring(ns.version or "v12.1.27")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -4310,7 +4511,16 @@ function UI:GoToStep(step)
     self.step = step
     local f = self.frame
     if not f then return end
-    for key, page in pairs(f.pages) do page:SetShown(key == step) end
+    local activePage
+    for key, page in pairs(f.pages) do
+        local show = (key == step)
+        page:SetShown(show)
+        if show then activePage = page end
+    end
+    -- Designer Spec: 0.16s pure C++ RiseFrame fade when stepping across wizard pages
+    if activePage and ns.UI and type(ns.UI.RiseFrame) == "function" then
+        ns.UI.RiseFrame(activePage, { fromAlpha = 0.20, toAlpha = 1.0, duration = 0.16, smoothing = "OUT" })
+    end
     -- O1: Keep laser-etched setup watermark always on behind 100% opaque S2 cards across all steps
     if f.watermarkShadowTex then f.watermarkShadowTex:SetShown(true) end
     if f.watermarkRimTex then f.watermarkRimTex:SetShown(true) end
@@ -4387,9 +4597,24 @@ function UI:Refresh()
     self:UpdateWowUpImportButton()
     local f = self.frame
 
-    local name = (UnitName and UnitName("player")) or "Player"
-    local realm = (GetRealmName and GetRealmName()) or "Realm"
-    local className = (UnitClass and UnitClass("player")) or "Class"
+    local function SafePlain(fn, ...)
+        if type(fn) ~= "function" then return nil end
+        local ok, a, b = pcall(fn, ...)
+        if not ok then return nil end
+        local isSec = _G.issecretvalue
+        if isSec and (isSec(a) or isSec(b)) then
+            if isSec(a) then a = nil end
+            if isSec(b) then b = nil end
+        end
+        return (type(a) == "string" and a ~= "" and a) or nil, (type(b) == "string" and b ~= "" and b) or nil
+    end
+
+    local name, surname = SafePlain(_G.UnitNameUnmodified or UnitName, "player")
+    if not name then
+        name, surname = SafePlain(UnitName, "player")
+    end
+    local realm = SafePlain(GetRealmName)
+    local className = SafePlain(UnitClass, "player") or "Class"
     local isRogue = IsPlayerRogue()
     local isSource = (ns.IsSourceAccount and ns.IsSourceAccount())
     local inCombat = (InCombatLockdown and InCombatLockdown())
@@ -4403,7 +4628,18 @@ function UI:Refresh()
             math_floor(t.accentText[1] * 255),
             math_floor(t.accentText[2] * 255),
             math_floor(t.accentText[3] * 255))
-        self.identTitle:SetText(string_format("%s - %s  (|cff%s%s|r)", name, realm, hex, className))
+        -- G4: Avoid trailing "Name - " on blank-realm regional Forever servers; guard secret values.
+        local charLabel
+        if name and realm then
+            charLabel = string_format("%s - %s", name, realm)
+        elseif name and surname then
+            charLabel = string_format("%s %s", name, surname)
+        elseif name then
+            charLabel = name
+        else
+            charLabel = "Player"
+        end
+        self.identTitle:SetText(string_format("%s  (|cff%s%s|r)", charLabel, hex, className))
     end
     if self.identSub then
         local snapVer = (ns.Data and ns.Data.meta and ns.Data.meta.version) or "?"
@@ -4448,6 +4684,25 @@ function UI:Refresh()
         self.verifyStatus:SetText(type(v) == "table" and VerifyLine(v) or "")
     end
     self:LayoutBackupCard()
+    if self.cbSkipSetup then
+        local skipVal = (ns.GetSkipSetup and ns.GetSkipSetup())
+            or (_G.NemUISwapSV and _G.NemUISwapSV.onboarding and _G.NemUISwapSV.onboarding.skipSetup == true)
+            or false
+        self.cbSkipSetup:SetChecked(skipVal and true or false)
+    end
+    if self.btnUpdatesOnly then
+        local updCount = self:CountAvailableUpdates()
+        local showUpd = updCount > 0
+        self.btnUpdatesOnly:SetShown(showUpd)
+        if showUpd then
+            self.btnUpdatesOnly:SetText(string_format(
+                L["Select Updates Only (%d)"] or "Select Updates Only (%d)", updCount))
+        end
+        if self.wowUpDivider then
+            self.wowUpDivider:ClearAllPoints()
+            self.wowUpDivider:SetPoint("LEFT", showUpd and self.btnUpdatesOnly or self.btnSelectNone, "RIGHT", 10, 0)
+        end
+    end
     if self.modeCard then self.modeCard:SetShown(self.path ~= "own") end
     if self.pathRadios then
         for p, btn in pairs(self.pathRadios) do btn:SetChecked(p == (self.path or "nem")) end
@@ -4456,6 +4711,18 @@ function UI:Refresh()
     -- System page (E4 selectable KPI tiles: sync dynamic count + descriptions)
     if self.optCVars and self.optCVars.valFS then
         self.optCVars.valFS:SetText(tostring(CountCVars()))
+    end
+    local emCount, emNames = GetShippedEditModeLayouts()
+    if self.optEditMode then
+        if self.optEditMode.valFS then
+            self.optEditMode.valFS:SetText(tostring(emCount))
+        end
+        if emCount == 0 then
+            self.optEditMode:SetChecked(false)
+            self.optEditMode:SetEnabled(false)
+        else
+            self.optEditMode:SetEnabled(true)
+        end
     end
     if self.optRogue then
         self.optRogue:SetEnabled(isRogue)
@@ -4468,8 +4735,19 @@ function UI:Refresh()
             L["%d account settings, such as UI scale, nameplates and chat."], CountCVars()))
     end
     if self.editModeDesc then
-        local desc = L["Adds two Edit Mode layouts. Your own layouts are kept."]
-        if not EditModeReady() then
+        local desc
+        if emCount == 0 then
+            desc = L["No compatible Edit Mode layouts are available for this client."]
+                or "No compatible Edit Mode layouts are available for this client."
+        elseif emCount == 2 then
+            desc = L["Adds two Edit Mode layouts. Your own layouts are kept."]
+        else
+            desc = string_format(
+                L["Adds %d Edit Mode layout(s) (%s). Your own layouts are kept."]
+                    or "Adds %d Edit Mode layout(s) (%s). Your own layouts are kept.",
+                emCount, table.concat(emNames, ", "))
+        end
+        if emCount > 0 and not EditModeReady() then
             desc = desc .. "\n|cffffaa00" .. L["Edit Mode is still loading. Install waits for it."] .. "|r"
         end
         self.editModeDesc:SetText(desc)
@@ -4611,6 +4889,11 @@ function UI:Open(isFirstTimeOnboarding)
         self = UI
     end
     self = self or UI
+    -- G3: Never open fullscreen modal scrim over combat lockdown.
+    if InCombatLockdown and InCombatLockdown() then
+        print((ns.prefix or "|cff26d1ffNem: UI Swap|r: ") .. (L["Leave combat first."] or "Leave combat first."))
+        return false
+    end
     if isFirstTimeOnboarding ~= nil then
         self.isFirstTimeOnboarding = isFirstTimeOnboarding and true or false
     end

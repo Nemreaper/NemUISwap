@@ -28,9 +28,20 @@ local tinsert = table.insert
 local tsort = table.sort
 local pcall = pcall
 
--- DiagLog helper (delegates to NemDiagnostics if loaded)
+-- G9: DiagLog helper (routes through ns.DiagLog / "nus" source tag so /nemdiag only nus captures it)
 local function DiagLog(category, fmt, ...)
+    if ns and type(ns.DiagLog) == "function" then
+        ns.DiagLog(category, fmt, ...)
+        return
+    end
     local diag = _G.NemDiagnostics
+    if diag and type(diag.GetLogger) == "function" then
+        local logger = diag:GetLogger("nus")
+        if logger and type(logger.Log) == "function" then
+            logger:Log(category, fmt, ...)
+            return
+        end
+    end
     if diag and diag.Log then
         diag:Log(category, fmt, ...)
     end
@@ -343,11 +354,86 @@ function NemAddonManager:CreateProfile(name, addonsTable)
     return true
 end
 
+local function DeepCopyTable(src)
+    if type(src) ~= "table" then return src end
+    local dst = {}
+    for k, v in pairs(src) do
+        dst[k] = DeepCopyTable(v)
+    end
+    return dst
+end
+
+-- G5: Keep NemUISwapSV.profiles[*].targets (and healerOverride) in sync when an addon set is renamed or deleted.
+local function SyncAddonSetReferences(sv, oldName, newName)
+    if type(sv) ~= "table" or type(oldName) ~= "string" or oldName == "" then return 0 end
+    local replacement = (type(newName) == "string") and newName or ""
+    local updated = 0
+
+    local function syncTargetList(targets)
+        if type(targets) ~= "table" then return end
+        for _, t in ipairs(targets) do
+            if type(t) == "table" and (t.type == "addonSet" or t.type == "sam") then
+                if t.pve == oldName then
+                    t.pve = replacement
+                    updated = updated + 1
+                end
+                if t.pvp == oldName then
+                    t.pvp = replacement
+                    updated = updated + 1
+                end
+                if type(t.healerOverride) == "table" then
+                    if t.healerOverride.pve == oldName then
+                        t.healerOverride.pve = replacement
+                        updated = updated + 1
+                    end
+                    if t.healerOverride.pvp == oldName then
+                        t.healerOverride.pvp = replacement
+                        updated = updated + 1
+                    end
+                end
+            end
+        end
+    end
+
+    if type(sv.profiles) == "table" then
+        for _, prof in pairs(sv.profiles) do
+            if type(prof) == "table" then
+                syncTargetList(prof.targets)
+            end
+        end
+    end
+    if type(sv.chars) == "table" then
+        for _, ch in pairs(sv.chars) do
+            if type(ch) == "table" then
+                syncTargetList(ch.targets)
+            end
+        end
+    end
+    if updated > 0 and _G.NemUISwap and type(_G.NemUISwap.RefreshOptions) == "function" then
+        pcall(_G.NemUISwap.RefreshOptions, _G.NemUISwap)
+    end
+    return updated
+end
+
+function NemAddonManager:SnapshotProfiles()
+    local sv = EnsureSV()
+    return DeepCopyTable(sv.addonProfiles)
+end
+
+function NemAddonManager:RestoreProfilesSnapshot(snapshot)
+    if type(snapshot) ~= "table" then return false end
+    local sv = EnsureSV()
+    sv.addonProfiles = DeepCopyTable(snapshot)
+    DiagLog("addon_mgr", "Restored addonProfiles session snapshot")
+    return true
+end
+
 function NemAddonManager:DeleteProfile(name)
     local sv = EnsureSV()
     if not sv.addonProfiles[name] then return false, "profile not found" end
     sv.addonProfiles[name] = nil
-    DiagLog("addon_mgr", "Deleted profile: %s", name)
+    local synced = SyncAddonSetReferences(sv, name, nil)
+    DiagLog("addon_mgr", "Deleted profile: %s (cleared %d target refs)", name, synced)
     return true
 end
 
@@ -359,7 +445,8 @@ function NemAddonManager:RenameProfile(oldName, newName)
 
     sv.addonProfiles[newName] = sv.addonProfiles[oldName]
     sv.addonProfiles[oldName] = nil
-    DiagLog("addon_mgr", "Renamed profile '%s' -> '%s'", oldName, newName)
+    local synced = SyncAddonSetReferences(sv, oldName, newName)
+    DiagLog("addon_mgr", "Renamed profile '%s' -> '%s' (synced %d target refs)", oldName, newName, synced)
     return true
 end
 

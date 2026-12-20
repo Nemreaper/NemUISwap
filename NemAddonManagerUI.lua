@@ -113,7 +113,7 @@ local categoryRows = {}
 local rowPool = {}
 local catRowPool = {}
 
-local PREFIX = "|cff33ff99Nem: UI Swap|r: "
+local PREFIX = "|cff26d1ffNem: UI Swap|r: "
 
 local function GetPalette()
     return (ns.UI and ns.UI.PALETTE) or FALLBACK_PALETTE
@@ -735,9 +735,20 @@ end
 -- 1b. Addon CPU telemetry
 -------------------------------------------------------------------------------
 
--- DiagLog helper (delegates to NemDiagnostics if loaded)
+-- G9: DiagLog helper (routes through ns.DiagLog / "nus" source tag so /nemdiag only nus captures it)
 local function DiagLog(category, fmt, ...)
+    if ns and type(ns.DiagLog) == "function" then
+        ns.DiagLog(category, fmt, ...)
+        return
+    end
     local diag = _G.NemDiagnostics
+    if diag and type(diag.GetLogger) == "function" then
+        local logger = diag:GetLogger("nus")
+        if logger and type(logger.Log) == "function" then
+            logger:Log(category, fmt, ...)
+            return
+        end
+    end
     if diag and diag.Log then
         diag:Log(category, fmt, ...)
     end
@@ -1080,13 +1091,9 @@ StaticPopupDialogs["NEMADDON_CONFIRM_IMPORT"] = {
     end,
     OnCancel = function(self)
         local d = self.data
-        if not (d and d.sets) then return end
-        local added, skipped = Mgr:ApplyProfileString(d.sets, nil)
-        if d.box then
-            d.box.status:SetText(string_format("|cffffaa00" ..
-                L["Imported %d sets, skipped %d that already existed."] .. "|r", added, skipped))
+        if d and d.box and d.box.status then
+            d.box.status:SetText("|cff94a3b8" .. (L["Import cancelled."] or "Import cancelled.") .. "|r")
         end
-        UI:Refresh()
     end,
     OnShow = PopupLift, OnHide = PopupDrop,
     timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
@@ -1158,9 +1165,9 @@ function ns.LocalizeAddonManagerPopups()
     StaticPopupDialogs["NEMADDON_DUPLICATE_PROFILE"].text = L["Name for the copy of '%s':"] or "Name for the copy of '%s':"
     StaticPopupDialogs["NEMADDON_CONFIRM_DELETE"].text = L["Delete the addon set '%s'? This cannot be undone."] or "Delete the addon set '%s'? This cannot be undone."
     StaticPopupDialogs["NEMADDON_CONFIRM_SNAPSHOT"].text = L["Overwrite '%s' with the addons enabled right now?"]
-    StaticPopupDialogs["NEMADDON_CONFIRM_BULK"].text = "|cff33ff99Nem: UI Swap|r\n\n"
+    StaticPopupDialogs["NEMADDON_CONFIRM_BULK"].text = "|cff26d1ffNem: UI Swap|r\n\n"
         .. L["Change %s addons in the current view, and update the set '%s'?\n\nThis takes effect after a reload."]
-    StaticPopupDialogs["NEMADDON_CONFIRM_IMPORT"].text = "|cff33ff99Nem: UI Swap|r\n\n"
+    StaticPopupDialogs["NEMADDON_CONFIRM_IMPORT"].text = "|cff26d1ffNem: UI Swap|r\n\n"
         .. L["These sets already exist:\n\n%s\n\nOverwrite them?"]
     StaticPopupDialogs["NEMADDON_CONFIRM_APPLY"].text = L["Apply addon set '%s' and reload the UI?"]
     StaticPopupDialogs["NEMADDON_CONFIRM_APPLY_FORCE"].text = L["Some required dependencies are missing. Apply anyway and reload?"]
@@ -1200,6 +1207,7 @@ function UI:ApplyProfile(profileName, force)
             table.concat(report.missingOptional, ", ")))
     end
     self.reopenParent = false
+    self._sessionProfilesSnapshot = nil
     Mgr:SaveAddOns()
     Say(msg .. " " .. L["Reloading UI..."])
     ReloadUI()
@@ -2367,11 +2375,25 @@ function UI:CreateFrame()
             for fk in pairs(AM.SMART_FILTER_KEYS) do selected[fk] = nil end
             for fk in pairs(AM.HIDDEN_FIXED_KEYS) do selected[fk] = nil end
             if filterKey then selected[filterKey] = true end
+            UI.filterNotInSet = false
             UI:Refresh()
         end)
 
         f.filterSegs[i] = { button = seg, bg = bg, glow = glow, indicator = indicator, label = fs, key = filterKey }
     end
+
+    -- M6: Dedicated "Not in set" quick-filter pill beside the 4-segment bar
+    local notInSetBtn = AM.CreateFlatButton(f, 84, 24, L["Not in set"] or "Not in set", 10.5, "", "default")
+    notInSetBtn:SetPoint("LEFT", filterBar, "RIGHT", 6, 0)
+    if notInSetBtn.SetFrameLevel then notInSetBtn:SetFrameLevel(baseLvl + 2) end
+    notInSetBtn:SetScript("OnClick", function()
+        UI.filterNotInSet = not UI.filterNotInSet
+        UI:Refresh()
+    end)
+    AM.AddTip(notInSetBtn, L["Not in set"] or "Not in set",
+        L["Show enabled addons that are not included in the currently selected addon set."]
+            or "Show enabled addons that are not included in the currently selected addon set.")
+    f.notInSetFilterBtn = notInSetBtn
 
     ---------------------------------------------------------------------------
     -- Category Sidebar (E1/E3: 1.00-opaque S2 #141D2E card + 1px catchlight + 6px shadow + 28px machined header w/ class bleed)
@@ -2743,6 +2765,20 @@ function UI:CreateFrame()
         lodBadge:Hide()
         row.lodBadge = lodBadge
 
+        -- M6: Subtle amber "Not in set" pill on enabled rows missing from the active set
+        local notInSetBadge = CreateFrame("Frame", nil, row, "BackdropTemplate")
+        notInSetBadge:SetSize(64, 16)
+        notInSetBadge:SetPoint("RIGHT", row, "RIGHT", -120, 0)
+        AM.ApplyBackdrop(notInSetBadge, { 0.24, 0.16, 0.05, 0.90 }, 1.0, 0.72, 0.20, 0.50)
+        local nisFS = notInSetBadge:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        nisFS:SetPoint("CENTER", notInSetBadge, "CENTER", 0, 0)
+        nisFS:SetText(L["Not in set"] or "Not in set")
+        nisFS:SetTextColor(1.0, 0.80, 0.32, 1)
+        AM.Reface(nisFS, 9.0, "")
+        notInSetBadge.label = nisFS
+        notInSetBadge:Hide()
+        row.notInSetBadge = notInSetBadge
+
         row.status = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         row.status:SetWidth(110)
         row.status:SetJustifyH("RIGHT")
@@ -2900,7 +2936,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footerBar = footerBar
 
-    local vStr = tostring(ns.version or "v12.1.26")
+    local vStr = tostring(ns.version or "v12.1.27")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footerBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -2954,9 +2990,11 @@ function UI:CreateFrame()
         if Mgr:GetCategoryCount("*changing") > 0 then
             if GuardCombat() then return end
             UI.reopenParent = false
+            UI._sessionProfilesSnapshot = nil
             Mgr:SaveAddOns()
             ReloadUI()
         else
+            UI._sessionProfilesSnapshot = nil
             UI:Toggle()
         end
     end)
@@ -2970,6 +3008,10 @@ function UI:CreateFrame()
     btnClose:SetScript("OnClick", function()
         if GuardCombat() then return end
         Mgr:ResetAddOns()
+        if UI._sessionProfilesSnapshot then
+            Mgr:RestoreProfilesSnapshot(UI._sessionProfilesSnapshot)
+            UI._sessionProfilesSnapshot = nil
+        end
         UI:Toggle()
     end)
     f.btnClose = btnClose
@@ -3118,6 +3160,9 @@ function UI:ShowOptionsMenu(anchor)
             checked = opts.hookGameMenu and true or false,
             func = function()
                 opts.hookGameMenu = not opts.hookGameMenu
+                if not opts.hookGameMenu and UI.RestoreGameMenuButtons then
+                    UI:RestoreGameMenuButtons()
+                end
             end,
         },
         {
@@ -3161,6 +3206,42 @@ function UI:ShowAddonMenu(row)
             UI:Refresh()
         end,
     })
+
+    -- M6: Right-click "Sets" submenu for one-click multi-set assignment
+    local setsList = Mgr:GetProfileList()
+    if #setsList > 0 and not Mgr:IsAddonHardLocked(addon) then
+        tinsert(entries, {
+            text = L["Sets"] or "Sets",
+            submenuFunc = function()
+                local sub = {}
+                for _, setName in ipairs(Mgr:GetProfileList()) do
+                    local sn = setName
+                    local prof = Mgr:GetProfile(sn)
+                    local inSet = prof and prof.addons and prof.addons[addon] and true or false
+                    tinsert(sub, {
+                        text = sn,
+                        checked = inSet,
+                        func = function()
+                            Mgr:SetAddonInProfile(sn, addon, not inSet)
+                            UI:Refresh()
+                        end,
+                    })
+                end
+                tinsert(sub, { isSeparator = true })
+                tinsert(sub, {
+                    text = L["Add to all swap sets"] or "Add to all swap sets",
+                    func = function()
+                        for _, sn in ipairs(Mgr:GetProfileList()) do
+                            Mgr:SetAddonInProfile(sn, addon, true)
+                        end
+                        UI:Refresh()
+                    end,
+                })
+                return sub
+            end,
+        })
+    end
+
     tinsert(entries, { isSeparator = true })
 
     local user = Mgr:GetUserCategories()
@@ -3230,6 +3311,9 @@ function UI:PaintFilterSegments()
         end
     end
     self.activeSmartFilter = activeSmart
+    if f.notInSetFilterBtn and f.notInSetFilterBtn.SetActive then
+        f.notInSetFilterBtn:SetActive(self.filterNotInSet and true or false)
+    end
 end
 
 function UI:RefreshCategories()
@@ -3307,20 +3391,25 @@ function UI:RefreshList()
         local name = Mgr:GetAddOnName(i)
         local info = name and Mgr:IsAddonVisible(name) and Mgr:GetAddOnInfo(name)
         if info and inSelection(name) and MatchesSearch(info) then
-            tinsert(filteredAddons, {
-                name = name,
-                title = info.plainTitle,
-                displayTitle = info.title,
-                icon = Mgr:GetAddOnMetadata(name, "IconTexture"),
-                iconAtlas = Mgr:GetAddOnMetadata(name, "IconAtlas"),
-                version = Mgr:GetAddOnMetadata(name, "Version"),
-                isLoD = info.isLoD,
-                isLoaded = info.isLoaded,
-                enabled = Mgr:IsAddOnEnabled(name),
-                locked = Mgr:IsAddonLocked(name),
-                hardLocked = Mgr:IsAddonHardLocked(name),
-                inProfile = profileAddons[name] and true or false,
-            })
+            local enabled = Mgr:IsAddOnEnabled(name)
+            local hardLocked = Mgr:IsAddonHardLocked(name)
+            local inProf = profileAddons[name] and true or false
+            if (not self.filterNotInSet) or (enabled and not inProf and not hardLocked) then
+                tinsert(filteredAddons, {
+                    name = name,
+                    title = info.plainTitle,
+                    displayTitle = info.title,
+                    icon = Mgr:GetAddOnMetadata(name, "IconTexture"),
+                    iconAtlas = Mgr:GetAddOnMetadata(name, "IconAtlas"),
+                    version = Mgr:GetAddOnMetadata(name, "Version"),
+                    isLoD = info.isLoD,
+                    isLoaded = info.isLoaded,
+                    enabled = enabled,
+                    locked = Mgr:IsAddonLocked(name),
+                    hardLocked = hardLocked,
+                    inProfile = inProf,
+                })
+            end
         end
     end
 
@@ -3369,6 +3458,11 @@ function UI:UpdateRowContent(offset)
                 if row.title.SetAlpha then row.title:SetAlpha(0.78) end
             end
             row.setBar:SetShown(data.inProfile and true or false)
+            if row.notInSetBadge then
+                local showNotInSet = data.enabled and (not data.inProfile) and (not data.hardLocked)
+                    and activeProfileName ~= nil
+                row.notInSetBadge:SetShown(showNotInSet)
+            end
 
             local statusStr = ""
             row.cpuOwned = false
@@ -3397,6 +3491,7 @@ function UI:UpdateRowContent(offset)
             row.addonName = nil
             row.cpuOwned = false
             if row.lodBadge then row.lodBadge:Hide() end
+            if row.notInSetBadge then row.notInSetBadge:Hide() end
             row:Hide()
         end
     end
@@ -3591,7 +3686,12 @@ function UI:Refresh()
 end
 
 function UI:Open()
+    if InCombatLockdown() then
+        Say("|cffff5555" .. (L["Cannot modify addons or reload in combat."] or "Cannot modify addons or reload in combat.") .. "|r")
+        return false
+    end
     local f = self:CreateFrame()
+    self._sessionProfilesSnapshot = Mgr:SnapshotProfiles()
     -- R3-1: Temporarily hide parent /nemui panel while /nemaddons modal is open
     local parentFrame = GetNemUIParentFrame()
     if parentFrame and parentFrame ~= f and parentFrame.IsShown and parentFrame:IsShown() then
@@ -3667,6 +3767,10 @@ local function OnGameMenuAddonsClick(button, ...)
     -- The pool can hand this same button to a different entry later, so re-check what it
     -- says now instead of trusting that it is still the AddOns one.
     if IsAddonsButton(button) and Mgr.EnsureSV().managerOptions.hookGameMenu then
+        if InCombatLockdown() then
+            Say("|cffff5555" .. (L["Cannot modify addons or reload in combat."] or "Cannot modify addons or reload in combat.") .. "|r")
+            return
+        end
         PlaySound(SOUNDKIT.IG_MAINMENU_OPTION)
         HideUIPanel(GameMenuFrame)
         UI:Open()
@@ -3676,21 +3780,45 @@ local function OnGameMenuAddonsClick(button, ...)
     if original then return original(button, ...) end
 end
 
+-- G3 / F2: Cleanly restore Blizzard's original GameMenuFrame button OnClick scripts when unhooked,
+-- only when our wrapper is still the active handler (never clobbering a third-party handler).
+function UI:RestoreGameMenuButtons()
+    if InCombatLockdown() then return false end
+    for button, original in pairs(menuOriginalClick) do
+        if type(button) == "table"
+            and type(button.GetScript) == "function"
+            and type(button.SetScript) == "function"
+            and button:GetScript("OnClick") == OnGameMenuAddonsClick then
+            if original == false then
+                button:SetScript("OnClick", nil)
+            elseif type(original) == "function" then
+                button:SetScript("OnClick", original)
+            end
+        end
+        menuOriginalClick[button] = nil
+    end
+    return true
+end
+
 function UI:HookGameMenu()
     if self.gameMenuHooked or not GameMenuFrame then return end
     self.gameMenuHooked = true
 
     GameMenuFrame:HookScript("OnShow", function()
-        if not Mgr.EnsureSV().managerOptions.hookGameMenu then return end
+        if not Mgr.EnsureSV().managerOptions.hookGameMenu then
+            UI:RestoreGameMenuButtons()
+            return
+        end
         if not GameMenuFrame.buttonPool then return end
         for button in GameMenuFrame.buttonPool:EnumerateActive() do
             if IsAddonsButton(button) then
                 -- Assigning the same function every show is deliberate: wrapping the
                 -- current handler instead would nest one wrapper per menu open.
-                if menuOriginalClick[button] == nil then
-                    menuOriginalClick[button] = button:GetScript("OnClick") or false
+                local currentClick = button:GetScript("OnClick")
+                if currentClick ~= OnGameMenuAddonsClick then
+                    menuOriginalClick[button] = currentClick or false
+                    button:SetScript("OnClick", OnGameMenuAddonsClick)
                 end
-                button:SetScript("OnClick", OnGameMenuAddonsClick)
                 break
             end
         end

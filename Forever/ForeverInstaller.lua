@@ -189,6 +189,23 @@ if type(ns.CharDash) == "function" then
     local retailCharDash = ns.CharDash
     ns.CharDash = function() return CharDash(retailCharDash) end
 end
+-- G4: Override ns.DashKey so blank-realm regional Forever servers key per-character SV/backups
+-- by "First-Surname" (or nil when unreadable) instead of collapsing onto "First-?".
+if type(ns.DashKey) == "function" then
+    local retailDashKey = ns.DashKey
+    ns.DashKey = function()
+        local regional = RegionalNames()
+        if regional == nil then return nil end
+        if regional then
+            local realm = PlainOrEmpty((SafeCall(GetRealmName)))
+            if realm == nil then return nil end
+            if realm == "" then
+                return CharDash(retailDashKey)
+            end
+        end
+        return retailDashKey()
+    end
+end
 H.CharDash = function() return ns.CharDash and ns.CharDash() end
 
 -- 2. AceDB addons: the stored key and profile, plus what the live AceDB object really reads.

@@ -23,7 +23,7 @@ function ns.Log(cat, fmt, ...)
 end
 
 function ns.Print(fmt, ...)
-    print("|cff33ff99Nem: UI Swap|r " .. string.format(fmt, ...))
+    print("|cff26d1ffNem: UI Swap|r " .. string.format(fmt, ...))
 end
 
 -- ============================================================
@@ -353,13 +353,15 @@ function ns.GetAddonStatus(folder, dbName)
         return "unconfigured"
     end
 
+    local savedSelected = (v and v.selected) or (sv and sv.selected and sv.selected[key])
+    local savedOptions = v and v.options
     local hasData, hasUnknown = false, false
     for _, scope in ipairs({ "account", "character" }) do
         for var, entry in pairs(payload[scope] or {}) do
             local w = ns.Writers and ns.Writers[entry.model]
             if w and w.expect and entry.verify ~= false then
                 if not _G[var] then return "unconfigured" end
-                local ok, expected, actual, isUnknown = pcall(w.expect, var, ns.Materialize(entry.data))
+                local ok, expected, actual, isUnknown = pcall(w.expect, var, ns.Materialize(entry.data), savedSelected, savedOptions)
                 if not ok or isUnknown or expected == nil then
                     hasUnknown = true
                 else
@@ -412,18 +414,86 @@ local function EditModePresetCount()
 end
 local MAX_LAYOUTS = (_G.Constants and _G.Constants.EditModeConsts and _G.Constants.EditModeConsts.EditModeMaxLayoutsPerType) or 5
 
-local function ImportableLayouts()
-    local out = {}
-    for name, str in pairs((ns.Data.meta and ns.Data.meta.editMode) or {}) do
-        local ok, info = pcall(C_EditMode.ConvertStringToLayoutInfo, str)
-        if not ok or type(info) ~= "table" then
-            return nil, string.format((ns.L and ns.L["Edit Mode layout %s could not be read."] or "Edit Mode layout %s could not be read."), name)
-        end
-        info.layoutName = name
-        info.layoutType = LAYOUT_ACCOUNT
-        out[name] = info
+-- M2: Dual-candidate Edit Mode layout parser (shared by Retail 12.1.7/12.2 and Forever).
+-- Tries each candidate string in order via C_EditMode.ConvertStringToLayoutInfo and accepts
+-- the first one whose parsed systems count matches candidate.n (when specified).
+local function AcceptEditModeCandidate(candidate)
+    if type(candidate) == "string" then
+        candidate = { s = candidate }
     end
-    return out
+    if type(candidate) ~= "table" or type(candidate.s) ~= "string" then return nil, nil end
+    local ok, info = pcall(C_EditMode.ConvertStringToLayoutInfo, candidate.s)
+    if not ok or type(info) ~= "table" then return nil, nil end
+    if candidate.n ~= nil then
+        if type(info.systems) ~= "table" or #info.systems ~= candidate.n then
+            return nil, type(info.systems) == "table" and #info.systems or nil
+        end
+    elseif type(info.systems) == "table" and #info.systems == 0 then
+        return nil, 0
+    end
+    return info, type(info.systems) == "table" and #info.systems or nil
+end
+
+function ns.ResolveEditModeCandidates(candidatesMap, fallbackMap)
+    local out = {}
+    local resolved = {}
+    if type(candidatesMap) == "table" then
+        local names = {}
+        for name in pairs(candidatesMap) do
+            if type(name) == "string" then names[#names + 1] = name end
+        end
+        table.sort(names)
+        for _, name in ipairs(names) do
+            local list = candidatesMap[name]
+            local chosenInfo, chosenIdx
+            if type(list) == "table" then
+                for i, c in ipairs(list) do
+                    local info, count = AcceptEditModeCandidate(c)
+                    ns.Log("install", "edit mode %s candidate %d %s: systems=%s expected=%s",
+                        name, i, info and "accepted" or "rejected",
+                        tostring(count), tostring(type(c) == "table" and c.n or nil))
+                    if info then
+                        chosenInfo = info
+                        chosenIdx = i
+                        break
+                    end
+                end
+            end
+            if not chosenInfo then
+                return nil, string.format(
+                    (ns.L and ns.L["Edit Mode layout %s could not be read."] or "Edit Mode layout %s could not be read."),
+                    name)
+            end
+            chosenInfo.layoutName = name
+            chosenInfo.layoutType = LAYOUT_ACCOUNT
+            out[name] = chosenInfo
+            resolved[name] = chosenIdx
+        end
+    end
+    for name, str in pairs(fallbackMap or {}) do
+        if not resolved[name] then
+            local ok, info = pcall(C_EditMode.ConvertStringToLayoutInfo, str)
+            if not ok or type(info) ~= "table" then
+                return nil, string.format(
+                    (ns.L and ns.L["Edit Mode layout %s could not be read."] or "Edit Mode layout %s could not be read."),
+                    name)
+            end
+            info.layoutName = name
+            info.layoutType = LAYOUT_ACCOUNT
+            out[name] = info
+        end
+    end
+    return out, nil, resolved
+end
+
+local function ImportableLayouts()
+    local meta = ns.Data and ns.Data.meta or {}
+    -- ForeverInstaller resolves meta.editModeCandidates into meta.editMode at login and drops
+    -- unparseable layouts so install still runs with any surviving layouts; only run shared
+    -- dual-candidate resolution when not on Forever's pre-resolved channel.
+    local candidates = (meta.channel ~= "forever") and meta.editModeCandidates or nil
+    local out, err = ns.ResolveEditModeCandidates(candidates, meta.editMode)
+    return out, err
 end
 
 local function CheckEditModeRoom(incoming)
@@ -531,7 +601,9 @@ end
 
 -- savedTypes holds each saved layout's original layoutType. Backups written before it existed
 -- have none, and those layouts restore as Account, as they always did.
-local function RestoreEditMode(saved, activeName, activePreset, savedTypes)
+-- addedNames records layouts newly created by the installer (zero collision with user layouts)
+-- so Restore cleanly frees those Account slots without ever touching user-owned layouts.
+local function RestoreEditMode(saved, activeName, activePreset, savedTypes, addedNames)
     -- Before EDIT_MODE_LAYOUTS_UPDATED, GetLayouts can return an empty list; saving that back
     -- would drop every custom layout the user has.
     if ns.IsEditModeLayoutsReady and not ns.IsEditModeLayoutsReady() then
@@ -543,22 +615,52 @@ local function RestoreEditMode(saved, activeName, activePreset, savedTypes)
         ns.Log("install", "restore edit mode skipped: layouts not loaded")
         return false, "not loaded"
     end
+
+    local removeAdded = {}
+    if type(addedNames) == "table" then
+        for k, v in pairs(addedNames) do
+            if type(k) == "string" and v then
+                removeAdded[k] = true
+            elseif type(k) == "number" and type(v) == "string" and v ~= "" then
+                removeAdded[v] = true
+            end
+        end
+    end
+    if type(saved) == "table" then
+        for name in pairs(saved) do
+            removeAdded[name] = nil
+        end
+    end
+
     if type(saved) ~= "table" or next(saved) == nil then
-        if activeName ~= nil or activePreset ~= nil then
-            local targetActive = ResolveActiveEditModeLayout(current.layouts, activeName, activePreset)
-            if current.activeLayout ~= targetActive then
-                current.activeLayout = targetActive
-                local saveOk, saveErr = pcall(C_EditMode.SaveLayouts, current)
-                if not saveOk then
-                    ns.Log("install", "restore edit mode SaveLayouts failed: %s", tostring(saveErr))
-                    return false, "save failed"
+        local removedAny = false
+        local kept = {}
+        if next(removeAdded) ~= nil then
+            for _, l in ipairs(current.layouts) do
+                if type(l) == "table" and removeAdded[l.layoutName] then
+                    removedAny = true
+                else
+                    kept[#kept + 1] = l
                 end
-                ns.Log("install", "restore edit mode activeLayout -> %s (no saved layouts)", tostring(targetActive))
-            else
-                ns.Log("install", "restore edit mode skipped: no saved layouts (activeLayout unchanged)")
             end
         else
-            ns.Log("install", "restore edit mode skipped: no saved layouts")
+            kept = current.layouts
+        end
+        local targetActive = (activeName ~= nil or activePreset ~= nil)
+            and ResolveActiveEditModeLayout(kept, activeName, activePreset)
+            or current.activeLayout
+        if removedAny or current.activeLayout ~= targetActive then
+            current.layouts = kept
+            current.activeLayout = targetActive
+            local saveOk, saveErr = pcall(C_EditMode.SaveLayouts, current)
+            if not saveOk then
+                ns.Log("install", "restore edit mode SaveLayouts failed: %s", tostring(saveErr))
+                return false, "save failed"
+            end
+            ns.Log("install", "restore edit mode removedAdded=%s activeLayout -> %s",
+                tostring(removedAny), tostring(targetActive))
+        else
+            ns.Log("install", "restore edit mode skipped: no saved layouts (activeLayout unchanged)")
         end
         return true
     end
@@ -585,7 +687,7 @@ local function RestoreEditMode(saved, activeName, activePreset, savedTypes)
     table.sort(restoredNames)
     local kept = {}
     for _, l in ipairs(current.layouts) do
-        if not restoredByName[l.layoutName] then
+        if not restoredByName[l.layoutName] and not removeAdded[l.layoutName] then
             kept[#kept + 1] = l
         end
     end
@@ -743,6 +845,12 @@ function ns.BackupAccount(incoming, selectedAddons)
                     b.editModeTypes = b.editModeTypes or {}
                     b.editModeTypes[name] = emTypes[name]
                 end
+            end
+        end
+        for name in pairs(incoming) do
+            if b.editMode[name] == nil and emBackup[name] == nil then
+                b.editModeAdded = b.editModeAdded or {}
+                b.editModeAdded[name] = true
             end
         end
         if b.editModeActive == nil then
@@ -1467,9 +1575,11 @@ function ns.Restore()
             if value ~= false then pcall(C_CVar.SetCVar, name, value) end
         end
         local emRestored = true
-        if next((ns.Data.meta and ns.Data.meta.editMode) or {}) then
+        if next((ns.Data.meta and ns.Data.meta.editMode) or {})
+            or next((ns.Data.meta and ns.Data.meta.editModeCandidates) or {})
+            or (type(b.account.editModeAdded) == "table" and next(b.account.editModeAdded) ~= nil) then
             emRestored = RestoreEditMode(b.account.editMode, b.account.editModeActive,
-                b.account.editModePreset, b.account.editModeTypes)
+                b.account.editModePreset, b.account.editModeTypes, b.account.editModeAdded)
         end
         if emRestored then
             b.account = nil
@@ -1483,6 +1593,7 @@ function ns.Restore()
                 cvars = {},
                 editMode = b.account.editMode,
                 editModeTypes = b.account.editModeTypes,
+                editModeAdded = b.account.editModeAdded,
                 editModeActive = b.account.editModeActive,
                 editModePreset = b.account.editModePreset,
             }

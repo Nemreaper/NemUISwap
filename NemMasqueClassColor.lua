@@ -39,7 +39,7 @@ local function LText(key)
 end
 
 local function Prefix()
-    return ns.prefix or "|cff33ff99Nem: UI Swap|r: "
+    return ns.prefix or "|cff26d1ffNem: UI Swap|r: "
 end
 
 local function DiagLog(cat, fmt, ...)
@@ -193,13 +193,17 @@ local function ColorsMatch(col, r, g, b, a)
     return col[1] == r and col[2] == g and col[3] == b and (col[4] == a)
 end
 
-local function ApplyToGroupDB(db, r, g, b, resetColors)
+local function ApplyToGroupDB(db, r, g, b, resetColors, skipUnchanged)
     if type(db) ~= "table" or db.Disabled == true then
         return false
     end
 
     if type(db.Colors) ~= "table" then
         db.Colors = {}
+    end
+
+    if skipUnchanged and not resetColors and ColorsMatch(db.Colors.Normal, r, g, b, 1) then
+        return false
     end
 
     if resetColors then
@@ -212,7 +216,7 @@ local function ApplyToGroupDB(db, r, g, b, resetColors)
     return true
 end
 
-local function ApplyToLiveGroup(grp, r, g, b, resetColors)
+local function ApplyToLiveGroup(grp, r, g, b, resetColors, skipUnchanged)
     if type(grp) ~= "table" then return false, false end
     if IsGroupOrAncestorDisabled(grp) then
         return false, true
@@ -222,7 +226,12 @@ local function ApplyToLiveGroup(grp, r, g, b, resetColors)
         return false, false
     end
 
-    local ok = ApplyToGroupDB(db, r, g, b, resetColors)
+    if skipUnchanged and not resetColors and type(db.Colors) == "table"
+        and ColorsMatch(db.Colors.Normal, r, g, b, 1) then
+        return false, false
+    end
+
+    local ok = ApplyToGroupDB(db, r, g, b, resetColors, skipUnchanged)
     if ok and type(grp.ReSkin) == "function" then
         pcall(grp.ReSkin, grp)
     end
@@ -387,6 +396,7 @@ local function ExecuteApply(opts)
     opts = opts or {}
     local resetColors = opts.reset == true
     local silent = opts.silent == true
+    local skipUnchanged = (opts.skipUnchanged == true) and (not resetColors)
 
     local msq = GetMasque()
     if not msq then
@@ -450,7 +460,7 @@ local function ExecuteApply(opts)
             return
         end
 
-        local changed = ApplyToLiveGroup(grp, r, g, b, resetColors)
+        local changed = ApplyToLiveGroup(grp, r, g, b, resetColors, skipUnchanged)
         if changed then
             applied = applied + 1
         end
@@ -487,14 +497,16 @@ local function ExecuteApply(opts)
                     walk(liveGrp)
                 elseif IsSavedGroupDisabled(dbGroups, groupID, entry) then
                     skippedDisabled = skippedDisabled + 1
-                elseif ApplyToGroupDB(entry, r, g, b, resetColors) then
+                elseif ApplyToGroupDB(entry, r, g, b, resetColors, skipUnchanged) then
                     applied = applied + 1
                 end
             end
         end
     end
 
-    NotifyMasqueUI()
+    if applied > 0 or not skipUnchanged then
+        NotifyMasqueUI()
+    end
 
     local hex = FormatHex(r, g, b)
     local globalSkin = GetGlobalSkinName(msq, globalGroup)
@@ -710,6 +722,9 @@ function MCC:GetStatusSummary()
         globalSkin = globalSkin,
         hasBlizzardActionBars = hasBlizzBars,
         classFile = classFile,
+        r = r,
+        g = g,
+        b = b,
         hex = hex,
         enabledGroups = enabledCount,
         disabledGroups = disabledCount,
@@ -719,7 +734,7 @@ end
 
 function MCC:PrintStatus()
     local st = self:GetStatusSummary()
-    local stateStr = st.enabled and ("|cff33ff99" .. LText("on") .. "|r") or ("|cffaaaaaa" .. LText("off") .. "|r")
+    local stateStr = st.enabled and ("|cff4ade80" .. LText("on") .. "|r") or ("|cffaaaaaa" .. LText("off") .. "|r")
     if not st.masqueLoaded then
         print(Prefix() .. string_format(
             LText("Masque class-colored borders: %s (Masque not loaded)."),
@@ -756,7 +771,8 @@ function MCC:OnLogin()
     self:InstallHook()
     if not self:IsEnabled() then return end
 
-    self:Apply({ silent = true })
+    -- G11: Skip redundant ReSkin when live group Normal borders already match class color.
+    self:Apply({ silent = true, skipUnchanged = true })
 
     if not postLoginScheduled and C_Timer and type(C_Timer.After) == "function" then
         postLoginScheduled = true
@@ -765,7 +781,7 @@ function MCC:OnLogin()
             postLoginScheduled = false
             if MCC:IsEnabled() then
                 MCC:InstallHook()
-                MCC:Apply({ silent = true })
+                MCC:Apply({ silent = true, skipUnchanged = true })
             end
         end)
     end

@@ -2,7 +2,7 @@
 
 One-click PvE and PvP UI swapper for addons, profiles, CVars, and Edit Mode with a built-in Addon Manager (Retail and WoW Forever).
 
-[Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download GitHub ZIP (v12.1.26)](https://github.com/Nemreaper/NemUISwap/releases/latest) · [Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P)
+[Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download GitHub ZIP (v12.1.27)](https://github.com/Nemreaper/NemUISwap/releases/latest) · [Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P)
 
 ![Nem: UI Swap](images/cover.png)
 
@@ -17,7 +17,7 @@ One-click PvE and PvP UI swapper for addons, profiles, CVars, and Edit Mode with
 
 ## Download and install
 
-Latest release: **v12.1.26** (see [CHANGELOG.md](CHANGELOG.md)).
+Latest release: **v12.1.27** (see [CHANGELOG.md](CHANGELOG.md)).
 
 - **CurseForge (recommended):** Install from [CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap).
 - **Manual ZIP:** Download the latest `.zip` from [GitHub Releases](https://github.com/Nemreaper/NemUISwap/releases/latest) and extract `NemUISwap` into your `Interface/AddOns/` folder.
@@ -25,7 +25,7 @@ Latest release: **v12.1.26** (see [CHANGELOG.md](CHANGELOG.md)).
 
 ### Supported game versions
 
-- **World of Warcraft Retail:** Interface `120105, 120200, 120107, 120100, 120007, 120005, 120001` (`NemUISwap.toc`)
+- **World of Warcraft Retail:** Interface `120200, 120107, 120105, 120100, 120007, 120005, 120001` (`NemUISwap.toc`)
 - **WoW Forever (Camelot):** Interface `16001` (`NemUISwap_Camelot.toc`)
 
 ## Usage

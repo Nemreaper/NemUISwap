@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.26"
+local NUS_VERSION = "v12.1.27"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -22,7 +22,7 @@ local ReloadUI                = ReloadUI
 local CreateFrame             = CreateFrame
 local SlashCmdList            = SlashCmdList
 
-local PREFIX        = "|cff33ff99Nem: UI Swap|r: "
+local PREFIX        = "|cff26d1ffNem: UI Swap|r: "
 local MINIMAP_BORDER_OVERLAP = 6
 local function EditModePresetCount()
     local meta = Enum and Enum.EditModePresetLayoutsMeta
@@ -279,9 +279,14 @@ local function DeepCopy(src)
 end
 
 local function IsHealerRole()
-    if not (GetSpecialization and GetSpecializationRole) then return false end
-    local spec = GetSpecialization()
-    return spec and GetSpecializationRole(spec) == "HEALER" or false
+    local specFn = (C_SpecializationInfo and C_SpecializationInfo.GetSpecialization) or GetSpecialization
+    local roleFn = GetSpecializationRole
+    if type(specFn) ~= "function" or type(roleFn) ~= "function" then return false end
+    local okSpec, spec = pcall(specFn)
+    if not okSpec or spec == nil or IsSecretValue(spec) then return false end
+    local okRole, role = pcall(roleFn, spec)
+    if not okRole or type(role) ~= "string" or IsSecretValue(role) then return false end
+    return role == "HEALER"
 end
 
 -- Migrations
@@ -1136,7 +1141,11 @@ local function ExpandPath(path)
         path = path:gsub("{char}", function() return key end)
     end
     if path:find("{guid}", 1, true) then
-        local guid = UnitGUID("player") or "?"
+        if type(UnitGUID) ~= "function" then return nil, "player GUID unavailable" end
+        local ok, guid = pcall(UnitGUID, "player")
+        if not ok or IsSecretValue(guid) or type(guid) ~= "string" or guid == "" then
+            return nil, "player GUID unavailable"
+        end
         path = path:gsub("{guid}", function() return guid end)
     end
     return path
@@ -1181,7 +1190,11 @@ local function SetPath(path, value, target)
     if path:find("^%.") or path:find("%.$") or path:find("%.%.", 1, true) then
         return false, "incomplete path"
     end
-    path = ExpandPath(path)
+    local expanded, expErr = ExpandPath(path)
+    if not expanded then
+        return false, expErr or "path unavailable"
+    end
+    path = expanded
     if path == "MiniAurasDB.ActiveProfile" or path == "MiniCCDB.ActiveProfile" then
         -- MiniAuras keeps the live settings at the top level of its database and only
         -- copies them into Profiles[name] on switch, so moving the pointer alone
@@ -1218,7 +1231,9 @@ end
 
 local function GetPath(path)
     if type(path) ~= "string" or path == "" then return nil end
-    path = ExpandPath(path)
+    local expanded = ExpandPath(path)
+    if not expanded then return nil end
+    path = expanded
     local parts = { strsplit(".", path) }
     local tbl = _G
     for i = 1, #parts - 1 do
@@ -1521,16 +1536,107 @@ function NUS:ShouldDirectReload()
     return ShouldDirectReload()
 end
 
-function NUS:CancelPendingApply()
+function NUS:CancelPendingApply(keepBaseline)
     if not self.db then return false end
     local hadPending = self.db.pendingApply ~= nil
     self.db.pendingSwapToast = nil
+    self.db.pendingSwapSummary = nil
+    self._pendingApplyInCombat = false
+    if not keepBaseline then
+        self._stagedUndo = nil
+        self._stagedMode = nil
+        self._stagedAddonBaseline = nil
+    end
     if not hadPending then return false end
     self.db.pendingApply = nil
     pendingToken, completedDeferred = nil, nil
     self:UnregisterEvent("EDIT_MODE_LAYOUTS_UPDATED")
     StaticPopup_Hide("NEMUISWAP_RELOAD")
     return true
+end
+
+function NUS._CaptureAddonBaseline()
+    local mgr = ns.NemAddonManager
+    if not (mgr and mgr.GetNumAddOns and mgr.GetAddOnName and mgr.IsAddOnEnabled) then return nil end
+    local snap = {}
+    for i = 1, mgr:GetNumAddOns() do
+        local name = mgr:GetAddOnName(i)
+        if type(name) == "string" and name ~= ""
+            and not (mgr.IsAddonHardLocked and mgr:IsAddonHardLocked(name)) then
+            snap[name] = mgr:IsAddOnEnabled(name) and true or false
+        end
+    end
+    return snap
+end
+
+function NUS._RestoreAddonBaseline(snap)
+    local mgr = ns.NemAddonManager
+    if not mgr then return end
+    if mgr.ResetAddOns then pcall(mgr.ResetAddOns, mgr) end
+    if type(snap) == "table" and mgr.EnableAddOn and mgr.DisableAddOn then
+        for name, wasEnabled in pairs(snap) do
+            if not (mgr.IsAddonHardLocked and mgr:IsAddonHardLocked(name)) then
+                if wasEnabled then
+                    pcall(mgr.EnableAddOn, mgr, name)
+                else
+                    pcall(mgr.DisableAddOn, mgr, name)
+                end
+            end
+        end
+        if mgr.SaveAddOns then pcall(mgr.SaveAddOns, mgr) end
+    end
+end
+
+function NUS:HasStagedSwap()
+    return (self.db and self.db.pendingApply ~= nil)
+        or (type(self._stagedUndo) == "table" and #self._stagedUndo > 0)
+        or self._stagedAddonBaseline ~= nil
+end
+
+function NUS:UndoStagedSwap()
+    if InCombatLockdown() then
+        print(PREFIX .. (L["Leave combat first."] or "Leave combat first."))
+        return false
+    end
+    local hasPending = self.db and self.db.pendingApply ~= nil
+    local undo = self._stagedUndo
+    local addonBaseline = self._stagedAddonBaseline
+    local stagedMode = self._stagedMode
+        or (type(self.db and self.db.pendingApply) == "table" and self.db.pendingApply.mode)
+        or (type(self.db and self.db.pendingApply) == "string" and self.db.pendingApply)
+    if not hasPending and (type(undo) ~= "table" or #undo == 0) and addonBaseline == nil then
+        print(PREFIX .. (L["No staged swap to undo."] or "No staged swap to undo."))
+        return false
+    end
+
+    NUS._RestoreAddonBaseline(addonBaseline)
+    local reverted = true
+    if type(undo) == "table" then
+        for i = #undo, 1, -1 do
+            local called, undone = pcall(undo[i])
+            if not called or undone == false then reverted = false end
+        end
+    end
+    self:CancelPendingApply()
+    configurationDirty = true
+    self:RefreshApplyButtons()
+    self:UpdateMinimap()
+    if self.RefreshOptions then self:RefreshOptions() end
+
+    local modeLabel = stagedMode and stagedMode:upper() or "UI"
+    DiagLog("swap", "UndoStagedSwap(%s) reverted=%s", modeLabel, tostring(reverted))
+    if reverted then
+        print(PREFIX .. string_format(
+            L["Undid staged |cffffd100%s|r swap; current mode unchanged."]
+                or "Undid staged |cffffd100%s|r swap; current mode unchanged.",
+            modeLabel))
+    else
+        print(PREFIX .. string_format(
+            L["Cancelled staged |cffffd100%s|r swap; some changes could not be undone."]
+                or "Cancelled staged |cffffd100%s|r swap; some changes could not be undone.",
+            modeLabel))
+    end
+    return reverted
 end
 
 function NUS:MarkConfigurationDirty()
@@ -1611,7 +1717,9 @@ StaticPopupDialogs["NEMUISWAP_RELOAD"] = {
     text = "",
     button1 = "",
     button2 = "",
+    button3 = "",
     OnAccept = function() ReloadUI() end,   -- Tainted swaps require a hardware-event reload.
+    OnAlt = function() NUS:UndoStagedSwap() end,
     timeout = 0,
     whileDead = true,
     hideOnEscape = true,
@@ -1620,7 +1728,7 @@ StaticPopupDialogs["NEMUISWAP_RELOAD"] = {
 
 local roleChangedMode
 StaticPopupDialogs["NEMUISWAP_ROLE_CHANGED"] = {
-    text = "|cff33ff99Nem: UI Swap|r\n\n%s",
+    text = "|cff26d1ffNem: UI Swap|r\n\n%s",
     button1 = "",
     button2 = "",
     OnAccept = function(self)
@@ -1653,8 +1761,14 @@ StaticPopupDialogs["NEMUISWAP_INSTANCE_SWAP"] = {
     button2 = "",
     OnAccept = function(self)
         local targetMode = self and self.data
+        NUS._snoozedInstanceKey = nil
         if targetMode == "pve" or targetMode == "pvp" then
             NUS:ApplyMode(targetMode, true)
+        end
+    end,
+    OnCancel = function()
+        if NUS._lastPromptedInstanceKey then
+            NUS._snoozedInstanceKey = NUS._lastPromptedInstanceKey
         end
     end,
     OnShow = function(self)
@@ -1700,7 +1814,9 @@ local function HasEnabledHealerOverride(targets)
 end
 
 function NUS:HandleRoleChanged(unit)
-    if unit and unit ~= "player" then return end
+    if unit ~= nil then
+        if IsSecretValue(unit) or unit ~= "player" then return end
+    end
     if not self.db then return end
 
     local isHealer = IsHealerRole()
@@ -1741,34 +1857,117 @@ function NUS:CheckInstanceSwap()
     if InCombatLockdown() then return end
 
     local cm = _G.C_ChallengeMode
-    if cm and cm.IsChallengeModeActive and cm.IsChallengeModeActive() then return end
+    if cm and type(cm.IsChallengeModeActive) == "function" then
+        local okCm, active = pcall(cm.IsChallengeModeActive)
+        if not okCm or IsSecretValue(active) or active then return end
+    end
     local pvp = _G.C_PvP
-    if pvp and pvp.IsMatchActive and pvp.IsMatchActive() then return end
+    if pvp and type(pvp.IsMatchActive) == "function" then
+        local okPvp, active = pcall(pvp.IsMatchActive)
+        if not okPvp or IsSecretValue(active) or active then return end
+    end
 
     local isInInstance = _G.IsInInstance
-    if not isInInstance then return end
-    local inInstance, instanceType = isInInstance()
-    if not inInstance then return end
+    if type(isInInstance) ~= "function" then return end
+    local okInst, inInstance, instanceType = pcall(isInInstance)
+    if not okInst or IsSecretValue(inInstance) or IsSecretValue(instanceType) then return end
+    if not inInstance then
+        self._snoozedInstanceKey = nil
+        self._lastPromptedInstanceKey = nil
+        return
+    end
+
+    local instKey = instanceType
+    local getInstanceInfo = _G.GetInstanceInfo
+    if type(getInstanceInfo) == "function" then
+        local okInfo, instName, _, _, _, _, _, _, instanceID = pcall(getInstanceInfo)
+        if okInfo then
+            if type(instanceID) == "number" and not IsSecretValue(instanceID) and instanceID > 0 then
+                instKey = tostring(instanceType) .. ":" .. tostring(instanceID)
+            elseif type(instName) == "string" and not IsSecretValue(instName) and instName ~= "" then
+                instKey = tostring(instanceType) .. ":" .. instName
+            end
+        end
+    end
+
+    if self._snoozedInstanceKey ~= nil and self._snoozedInstanceKey ~= instKey then
+        self._snoozedInstanceKey = nil
+    end
+    if self._snoozedInstanceKey == instKey then return end
 
     local expected
     if instanceType == "arena" or instanceType == "pvp" then
         expected = "pvp"
-    elseif instanceType == "party" or instanceType == "raid" then
+    elseif instanceType == "party" or instanceType == "raid" or instanceType == "scenario" then
         expected = "pve"
     end
     if not expected or expected == cur then return end
 
+    self._lastPromptedInstanceKey = instKey
     StaticPopup_Show("NEMUISWAP_INSTANCE_SWAP", expected:upper(), cur:upper(), expected)
 end
 
--- Post-reload visual HUD toast animated purely via WoW AnimationGroup (zero OnUpdate polling).
+-- Post-reload Machined "Nem Hex" Mode-Signature Toast (pure C++ AnimationGroup, zero polling).
 local swapToast
+local TOAST_BASE_W = 296
+local TOAST_BASE_H = 54
+local TOAST_MODE_ACCENT = {
+    pve = { 0.149, 0.820, 1.000 }, -- #26D1FF Nem Cyan
+    pvp = { 1.000, 0.416, 0.000 }, -- #FF6A00 Nem Orange
+}
+local TOAST_MODE_SOUND = {
+    pve = "IG_CHARACTER_INFO_TAB",
+    pvp = "IG_MAINMENU_OPTION_CHECKBOX_ON",
+}
+
+local function PlayToastChime(mode)
+    local kitKey = TOAST_MODE_SOUND[mode]
+    if not kitKey then return false end
+    local ui = ns.UI
+    if ui and type(ui.PlayChromeSound) == "function" then
+        return ui.PlayChromeSound(kitKey)
+    end
+    local playSound = rawget(_G, "PlaySound")
+    local sk = rawget(_G, "SOUNDKIT")
+    if type(playSound) == "function" and type(sk) == "table" and sk[kitKey] then
+        local ok = pcall(playSound, sk[kitKey], "SFX")
+        return ok and true or false
+    end
+    return false
+end
+
+local function FormatSwapSummary(summary)
+    if type(summary) == "string" and summary ~= "" then
+        return summary
+    end
+    if type(summary) ~= "table" then return "" end
+    local applied = tonumber(summary.applied) or 0
+    local skipped = tonumber(summary.skipped) or 0
+    local layout = type(summary.layout) == "string" and summary.layout ~= "" and summary.layout or nil
+    if applied > 0 and layout then
+        return string_format(
+            L["%d targets applied · %s"] or "%d targets applied · %s",
+            applied, layout)
+    elseif applied > 0 and skipped > 0 then
+        return string_format(
+            L["%d applied · %d skipped"] or "%d applied · %d skipped",
+            applied, skipped)
+    elseif applied > 0 then
+        return string_format(
+            L["%d targets applied"] or "%d targets applied",
+            applied)
+    elseif layout then
+        return layout
+    end
+    return ""
+end
+
 local function EnsureSwapToast()
     if swapToast then return swapToast end
     if not CreateFrame then return nil end
 
     local f = CreateFrame("Frame", "NemUISwapToastFrame", UIParent, "BackdropTemplate")
-    f:SetSize(272, 48)
+    f:SetSize(TOAST_BASE_W, TOAST_BASE_H)
     f:SetPoint("TOP", UIParent, "TOP", 0, -90)
     f:SetFrameStrata("DIALOG")
     if f.SetBackdrop then
@@ -1777,21 +1976,44 @@ local function EnsureSwapToast()
             edgeFile = "Interface\\Buttons\\WHITE8x8",
             edgeSize = 1,
         })
-        f:SetBackdropColor(0.06, 0.08, 0.12, 0.94)
+        -- Machined #101724 @ 0.96 dark slate
+        f:SetBackdropColor(0.063, 0.090, 0.141, 0.96)
+        f:SetBackdropBorderColor(1, 1, 1, 0.12)
     end
+
+    -- 3px left mode-signature accent rail (#26D1FF PvE / #FF6A00 PvP)
+    local leftRail = f:CreateTexture(nil, "OVERLAY")
+    leftRail:SetWidth(3)
+    leftRail:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
+    leftRail:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 0, 0)
+    leftRail:SetColorTexture(0.149, 0.820, 1.000, 1)
+    f.leftRail = leftRail
+
+    -- Subtle additive entrance bloom behind the icon/rail
+    local bloom = f:CreateTexture(nil, "BACKGROUND")
+    bloom:SetSize(84, 54)
+    bloom:SetPoint("LEFT", f, "LEFT", 0, 0)
+    bloom:SetTexture("Interface\\AddOns\\NemUISwap\\Media\\nem-glow", nil, nil, "TRILINEAR")
+    if bloom.SetBlendMode then bloom:SetBlendMode("ADD") end
+    if bloom.SetAlpha then bloom:SetAlpha(0.24) end
+    f.bloom = bloom
 
     local logo = f:CreateTexture(nil, "ARTWORK")
     logo:SetSize(28, 28)
-    logo:SetPoint("LEFT", f, "LEFT", 12, 0)
+    logo:SetPoint("LEFT", f, "LEFT", 14, 0)
     logo:SetTexture("Interface\\AddOns\\NemUISwap\\Media\\logo", nil, nil, "TRILINEAR")
     if logo.SetSnapToPixelGrid then logo:SetSnapToPixelGrid(false) end
     if logo.SetTexelSnappingBias then logo:SetTexelSnappingBias(0) end
     f.logo = logo
 
+    local font = (NUS.GetLocaleUIFont and NUS.GetLocaleUIFont())
+        or "Interface\\AddOns\\NemUISwap\\Fonts\\Prototype.ttf"
+
     local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    title:SetPoint("TOPLEFT", f, "TOPLEFT", 50, -8)
+    title:SetPoint("TOPLEFT", f, "TOPLEFT", 52, -7)
     title:SetText("Nem: UI Swap")
-    title:SetTextColor(0.70, 0.76, 0.84)
+    title:SetTextColor(0.58, 0.65, 0.76)
+    if font and title.SetFont then NUS.ApplyFont(title, font, 9.5, "") end
     f.title = title
 
     local sub = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -1799,13 +2021,25 @@ local function EnsureSwapToast()
     sub:SetPoint("RIGHT", f, "RIGHT", -12, 0)
     sub:SetJustifyH("LEFT")
     sub:SetWordWrap(true)
+    if font and sub.SetFont then NUS.ApplyFont(sub, font, 12.5, "") end
     f.sub = sub
+
+    local summary = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    summary:SetPoint("TOPLEFT", sub, "BOTTOMLEFT", 0, -2)
+    summary:SetPoint("RIGHT", f, "RIGHT", -12, 0)
+    summary:SetJustifyH("LEFT")
+    summary:SetWordWrap(true)
+    summary:SetTextColor(0.76, 0.82, 0.90)
+    if font and summary.SetFont then NUS.ApplyFont(summary, font, 10, "") end
+    summary:Hide()
+    f.summary = summary
 
     local verifyText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     verifyText:SetPoint("TOPLEFT", sub, "BOTTOMLEFT", 0, -3)
     verifyText:SetPoint("RIGHT", f, "RIGHT", -12, 0)
     verifyText:SetJustifyH("LEFT")
     verifyText:SetWordWrap(true)
+    if font and verifyText.SetFont then NUS.ApplyFont(verifyText, font, 10, "") end
     verifyText:Hide()
     f.verifyText = verifyText
 
@@ -1813,8 +2047,18 @@ local function EnsureSwapToast()
     local fadeIn = ag:CreateAnimation("Alpha")
     fadeIn:SetFromAlpha(0)
     fadeIn:SetToAlpha(1)
-    fadeIn:SetDuration(0.25)
+    fadeIn:SetDuration(0.22)
+    if fadeIn.SetSmoothing then fadeIn:SetSmoothing("OUT") end
     fadeIn:SetOrder(1)
+
+    local okTrans, slideIn = pcall(ag.CreateAnimation, ag, "Translation")
+    if okTrans and slideIn and slideIn.SetOffset then
+        slideIn:SetOffset(0, -10)
+        slideIn:SetDuration(0.22)
+        if slideIn.SetSmoothing then slideIn:SetSmoothing("OUT") end
+        slideIn:SetOrder(1)
+        f.slideAnim = slideIn
+    end
 
     local hold = ag:CreateAnimation("Alpha")
     hold:SetFromAlpha(1)
@@ -1825,8 +2069,25 @@ local function EnsureSwapToast()
     local fadeOut = ag:CreateAnimation("Alpha")
     fadeOut:SetFromAlpha(1)
     fadeOut:SetToAlpha(0)
-    fadeOut:SetDuration(0.5)
+    fadeOut:SetDuration(0.45)
+    if fadeOut.SetSmoothing then fadeOut:SetSmoothing("IN") end
     fadeOut:SetOrder(3)
+
+    if bloom.CreateAnimationGroup then
+        local bag = bloom:CreateAnimationGroup()
+        local bIn = bag:CreateAnimation("Alpha")
+        bIn:SetFromAlpha(0)
+        bIn:SetToAlpha(0.32)
+        bIn:SetDuration(0.22)
+        if bIn.SetSmoothing then bIn:SetSmoothing("OUT") end
+        bIn:SetOrder(1)
+        local bOut = bag:CreateAnimation("Alpha")
+        bOut:SetFromAlpha(0.32)
+        bOut:SetToAlpha(0.14)
+        bOut:SetDuration(0.60)
+        bOut:SetOrder(2)
+        f.bloomAnim = bag
+    end
 
     ag:SetScript("OnFinished", function()
         f.swapMode = nil
@@ -1835,26 +2096,68 @@ local function EnsureSwapToast()
         f.verifyColor = nil
         f.verifyText:SetText("")
         f.verifyText:Hide()
+        f.summary:SetText("")
+        f.summary:Hide()
         f:Hide()
     end)
     f.anim = ag
+    f.fadeInAnim = fadeIn
     f.holdAnim = hold
     f:Hide()
     swapToast = f
     return f
 end
 
-function NUS:ShowSwapToast(mode)
+local function LayoutToastHeight(f, hasSummary, hasVerify)
+    local h = TOAST_BASE_H
+    local w = hasVerify and 340 or TOAST_BASE_W
+    if hasSummary and hasVerify then
+        f.verifyText:ClearAllPoints()
+        f.verifyText:SetPoint("TOPLEFT", f.summary, "BOTTOMLEFT", 0, -2)
+        f.verifyText:SetPoint("RIGHT", f, "RIGHT", -12, 0)
+        h = 78
+    elseif hasVerify then
+        f.verifyText:ClearAllPoints()
+        f.verifyText:SetPoint("TOPLEFT", f.sub, "BOTTOMLEFT", 0, -3)
+        f.verifyText:SetPoint("RIGHT", f, "RIGHT", -12, 0)
+        h = 68
+    elseif hasSummary then
+        local sumH = (f.summary.GetStringHeight and f.summary:GetStringHeight())
+        if type(sumH) ~= "number" then sumH = 12 end
+        h = math_max(TOAST_BASE_H, 42 + math.ceil(sumH))
+    end
+    f:SetSize(w, h)
+    if f.bloom then f.bloom:SetHeight(h) end
+end
+
+function NUS:ShowSwapToast(mode, summary, opts)
     if mode ~= "pve" and mode ~= "pvp" then return end
     local f = EnsureSwapToast()
     if not f then return end
 
     local isPvP = (mode == "pvp")
-    local r, g, b = isPvP and 1.0 or 0.20, isPvP and 0.80 or 0.92, isPvP and 0.20 or 0.52
+    local accent = TOAST_MODE_ACCENT[mode] or TOAST_MODE_ACCENT.pve
+    local r, g, b = accent[1], accent[2], accent[3]
     local keepVerify = f:IsShown() and (f.verifyText:IsShown() or (type(f.verifyMessage) == "string" and f.verifyMessage ~= ""))
+    local summaryText = FormatSwapSummary(summary)
+    local hasSummary = summaryText ~= ""
+
+    if f.leftRail then
+        f.leftRail:SetColorTexture(r, g, b, 1)
+    end
+    if f.bloom then
+        f.bloom:SetVertexColor(r, g, b, 0.24)
+    end
+
+    if hasSummary then
+        f.summary:SetText(summaryText)
+        f.summary:Show()
+    else
+        f.summary:SetText("")
+        f.summary:Hide()
+    end
 
     if keepVerify then
-        f:SetSize(340, 68)
         if not f.verifyText:IsShown() and type(f.verifyMessage) == "string" and f.verifyMessage ~= "" then
             f.verifyText:SetText(f.verifyMessage)
             if f.verifyColor then
@@ -1864,16 +2167,15 @@ function NUS:ShowSwapToast(mode)
         end
         if f.SetBackdropBorderColor then
             if f.verifyState ~= "ok" and f.verifyColor then
-                f:SetBackdropBorderColor(f.verifyColor[1], f.verifyColor[2], f.verifyColor[3], 0.90)
+                f:SetBackdropBorderColor(f.verifyColor[1], f.verifyColor[2], f.verifyColor[3], 0.85)
             else
-                f:SetBackdropBorderColor(r, g, b, 0.85)
+                f:SetBackdropBorderColor(r, g, b, 0.35)
             end
         end
         f.holdAnim:SetDuration(3.25)
     else
-        f:SetSize(272, 48)
         if f.SetBackdropBorderColor then
-            f:SetBackdropBorderColor(r, g, b, 0.85)
+            f:SetBackdropBorderColor(r, g, b, 0.35)
         end
         f.verifyText:SetText("")
         f.verifyText:Hide()
@@ -1883,16 +2185,24 @@ function NUS:ShowSwapToast(mode)
         f.holdAnim:SetDuration(2.75)
     end
 
+    LayoutToastHeight(f, hasSummary, keepVerify)
+
     local atlas = isPvP and "|A:countdown-swords:14:14|a " or "|A:Dungeon:16:16|a "
     local label = isPvP and (L["PvP Active"] or "PvP Active") or (L["PvE Active"] or "PvE Active")
     f.sub:SetText(atlas .. label)
     f.sub:SetTextColor(r, g, b)
     f.swapMode = mode
 
+    if not (type(opts) == "table" and opts.silent == true) then
+        PlayToastChime(mode)
+    end
+
     if f.anim:IsPlaying() then f.anim:Stop() end
+    if f.bloomAnim and f.bloomAnim.IsPlaying and f.bloomAnim:IsPlaying() then f.bloomAnim:Stop() end
     f:SetAlpha(1)
     f:Show()
     f.anim:Play()
+    if f.bloomAnim and f.bloomAnim.Play then f.bloomAnim:Play() end
 end
 
 local VERIFY_TOAST_COLORS = {
@@ -1917,16 +2227,20 @@ function NUS:ShowVerifyToast(state, text)
     local r, g, b = col[1], col[2], col[3]
 
     if f:IsShown() and f.swapMode then
-        f:SetSize(340, 68)
+        local hasSummary = f.summary and f.summary:IsShown() and (f.summary:GetText() or "") ~= ""
         f.verifyText:SetText(text)
         f.verifyText:SetTextColor(r, g, b)
         f.verifyText:Show()
+        LayoutToastHeight(f, hasSummary, true)
         if normState ~= "ok" and f.SetBackdropBorderColor then
             f:SetBackdropBorderColor(r, g, b, 0.90)
         end
     else
         f.swapMode = nil
+        f.summary:SetText("")
+        f.summary:Hide()
         f:SetSize(340, 56)
+        if f.leftRail then f.leftRail:SetColorTexture(r, g, b, 1) end
         if f.SetBackdropBorderColor then
             f:SetBackdropBorderColor(r, g, b, 0.90)
         end
@@ -1940,7 +2254,7 @@ function NUS:ShowVerifyToast(state, text)
     f.verifyMessage = text
     f.verifyColor = { r, g, b }
 
-    -- 0.25s fade-in + 3.25s hold + 0.50s fade-out = 4.0s native AnimationGroup toast.
+    -- 0.22s fade-in + 3.25s hold + 0.45s fade-out native AnimationGroup toast.
     f.holdAnim:SetDuration(3.25)
     if f.anim:IsPlaying() then f.anim:Stop() end
     f:SetAlpha(1)
@@ -1970,14 +2284,23 @@ function NUS:ApplyMode(mode, reloadNow)
         return
     end
 
-    self:CancelPendingApply()
+    -- F3: Preserve the original pre-staged baseline across consecutive staged swaps before reload.
+    local priorUndo = type(self._stagedUndo) == "table" and self._stagedUndo or nil
+    local addonBaseline = self._stagedAddonBaseline or NUS._CaptureAddonBaseline()
+    self:CancelPendingApply(true)
 
     local targets = self:GetTargets()
     if type(targets) ~= "table" then return false end
 
     local lines, warnings, hasWork, hasDeferred = {}, {}, false, false
     local immediateSucceeded, immediateFailed, anySkipped = false, false, false
+    local immediateAppliedCount, immediateSkippedCount = 0, 0
     local undo = {}
+    if priorUndo then
+        for i = 1, #priorUndo do
+            undo[i] = priorUndo[i]
+        end
+    end
     for _, t in ipairs(targets) do
         if type(t) == "table" and t.enabled then
             hasWork = true
@@ -1985,6 +2308,7 @@ function NUS:ApplyMode(mode, reloadNow)
                 local deferredVal = ResolveValue(t, mode)
                 if deferredVal == nil or deferredVal == "" then
                     anySkipped = true
+                    immediateSkippedCount = immediateSkippedCount + 1
                     local modeLabel = (mode == "pvp") and "PvP" or "PvE"
                     local skipMsg = string_format(L["[skip] %s: not set for %s"] or "[skip] %s: not set for %s",
                         tostring(t.label or t.type), modeLabel)
@@ -2001,11 +2325,15 @@ function NUS:ApplyMode(mode, reloadNow)
                 local ok, msg, isWarning, skipped = ApplyTargetSafely(t, mode)
                 if skipped then
                     anySkipped = true
+                    immediateSkippedCount = immediateSkippedCount + 1
                 else
                     immediateSucceeded = immediateSucceeded or ok
                     immediateFailed = immediateFailed or not ok
-                    if ok and captured and type(revert) == "function" then
-                        undo[#undo + 1] = revert
+                    if ok then
+                        immediateAppliedCount = immediateAppliedCount + 1
+                        if captured and type(revert) == "function" then
+                            undo[#undo + 1] = revert
+                        end
                     end
                 end
                 local formatted = ok and ("  " .. msg) or ("  |cffff5555[skip]|r " .. tostring(msg))
@@ -2025,12 +2353,9 @@ function NUS:ApplyMode(mode, reloadNow)
     end
 
     if immediateFailed then
-        self.db.pendingApply = nil
-        self.db.pendingSwapToast = nil
+        self:CancelPendingApply()
         configurationDirty = true
-        if ns.NemAddonManager then
-            ns.NemAddonManager:ResetAddOns()
-        end
+        NUS._RestoreAddonBaseline(addonBaseline)
         -- Put back, newest first, every immediate write that succeeded before the failure,
         -- so "current mode was not changed" is true.
         local reverted = true
@@ -2055,9 +2380,14 @@ function NUS:ApplyMode(mode, reloadNow)
 
     local needsReload = hasDeferred or immediateSucceeded
     DiagLog("swap", "phase1 done needsReload=%s", tostring(needsReload))
-    self.db.pendingApply = needsReload and { mode = mode } or nil
+    local swapSummary = { applied = immediateAppliedCount, skipped = immediateSkippedCount, layout = nil }
+    self.db.pendingApply = needsReload and { mode = mode, summary = swapSummary } or nil
     if needsReload then
         self.db.pendingSwapToast = mode
+        self.db.pendingSwapSummary = swapSummary
+        self._stagedUndo = undo
+        self._stagedMode = mode
+        self._stagedAddonBaseline = addonBaseline
         ns.MarkCharacterSeen()
         if ns.GetOnboardingState() == "unseen" then
             ns.SetOnboardingState("swapper")
@@ -2123,6 +2453,19 @@ function NUS:ApplyPending(editModeUpdated)
         return false
     end
 
+    -- G2: Never invoke protected Edit Mode / CVar writes during combat lockdown; defer to PLAYER_REGEN_ENABLED.
+    if InCombatLockdown() then
+        self._pendingApplyInCombat = true
+        self:RegisterEvent("PLAYER_REGEN_ENABLED")
+        DiagLog("swap", "ApplyPending(%s) deferred until combat ends", tostring(pending.mode))
+        return nil, "in combat"
+    end
+    self._pendingApplyInCombat = false
+
+    if type(pending.summary) ~= "table" then
+        pending.summary = { applied = 0, skipped = 0, layout = nil }
+    end
+
     if pendingToken ~= pending then
         pendingToken = pending
         completedDeferred = {}
@@ -2144,10 +2487,17 @@ function NUS:ApplyPending(editModeUpdated)
                     and not editModeUpdated then
                     waitForLayouts = true
                 else
-                    local ok, message = ApplyTargetSafely(t, pending.mode)
+                    local ok, message, _, skipped = ApplyTargetSafely(t, pending.mode)
                     completedDeferred[t] = true
                     DiagLog("swap", "phase2 %s [%s] ok=%s %s", tostring(t.label), tostring(t.type), tostring(ok), tostring(message))
-                    if not ok then
+                    if ok and not skipped then
+                        pending.summary.applied = (pending.summary.applied or 0) + 1
+                        if t.type == "editmode" and type(deferredVal) == "string" and deferredVal ~= "" then
+                            pending.summary.layout = deferredVal
+                        end
+                    elseif skipped then
+                        pending.summary.skipped = (pending.summary.skipped or 0) + 1
+                    else
                         pending.deferredFailed = true
                         print(PREFIX .. "|cffff5555[skip]|r " .. tostring(message))
                     end
@@ -2160,21 +2510,27 @@ function NUS:ApplyPending(editModeUpdated)
         DiagLog("swap", "phase2 waiting for EDIT_MODE_LAYOUTS_UPDATED")
         self:RegisterEvent("EDIT_MODE_LAYOUTS_UPDATED")
     else
+        local summary = pending.summary
         self.db.pendingApply = nil
+        self._stagedUndo = nil
+        self._stagedMode = nil
+        self._stagedAddonBaseline = nil
         pendingToken, completedDeferred = nil, nil
         local succeeded = not pending.immediateFailed and not pending.deferredFailed
         DiagLog("swap", "ApplyPending(%s) finished succeeded=%s", tostring(pending.mode), tostring(succeeded))
         if succeeded then
             self.db.currentMode = pending.mode
             self.db.pendingSwapToast = nil
+            self.db.pendingSwapSummary = nil
             self.db.profileDirty = nil
             configurationDirty = false
             if not ns.GetPrefs().quietSwapChat then
                 print(PREFIX .. string_format(L["completed |cffffd100%s|r swap."], pending.mode:upper()))
             end
-            self:ShowSwapToast(pending.mode)
+            self:ShowSwapToast(pending.mode, summary)
         else
             self.db.pendingSwapToast = nil
+            self.db.pendingSwapSummary = nil
             configurationDirty = true
             print(PREFIX .. string_format(
                 L["swap to |cffffd100%s|r is incomplete; current mode was not changed."], pending.mode:upper()))
@@ -2432,19 +2788,26 @@ local function PopulateLauncherTooltip(tooltip, _includeDrag)
         cr, cg, cb = ns.GetClassTheme()
     end
     local cur = NUS.db and NUS.db.currentMode
+    local nextMode = (cur == "pve") and "pvp" or (cur == "pvp" and "pve" or nil)
+    local healerActive = IsHealerRole() and HasEnabledHealerOverride(NUS:GetTargets())
     local addDouble = tooltip.AddDoubleLine
     if addDouble then
         if cur == "pve" then
-            addDouble(tooltip, "Nem: UI Swap", "PvE", cr, cg, cb, 1, 1, 1)
+            addDouble(tooltip, "Nem: UI Swap", "PvE", cr, cg, cb, 0.149, 0.820, 1.0)
             addDouble(tooltip, L["Left-Click"] or "Left-Click", L["Swap to PvP"] or "Swap to PvP", 1, 0.82, 0, 0.33, 0.92, 0.45)
             addDouble(tooltip, L["Right-Click"] or "Right-Click", L["Options"] or "Options", 1, 0.82, 0, 0.33, 0.92, 0.45)
         elseif cur == "pvp" then
-            addDouble(tooltip, "Nem: UI Swap", "PvP", cr, cg, cb, 1, 1, 1)
+            addDouble(tooltip, "Nem: UI Swap", "PvP", cr, cg, cb, 1.0, 0.416, 0.0)
             addDouble(tooltip, L["Left-Click"] or "Left-Click", L["Swap to PvE"] or "Swap to PvE", 1, 0.82, 0, 0.33, 0.92, 0.45)
             addDouble(tooltip, L["Right-Click"] or "Right-Click", L["Options"] or "Options", 1, 0.82, 0, 0.33, 0.92, 0.45)
         else
             addDouble(tooltip, "Nem: UI Swap", L["Not configured"] or "Not configured", cr, cg, cb, 1, 0.60, 0)
             addDouble(tooltip, L["Click"] or "Click", L["Open Options"] or "Open Options", 1, 0.82, 0, 0.33, 0.92, 0.45)
+        end
+        addDouble(tooltip, L["Shift+Left-Click"] or "Shift+Left-Click", L["Addon Manager"] or "Addon Manager", 0.72, 0.80, 0.90, 0.85, 0.90, 0.96)
+        addDouble(tooltip, L["Shift+Right-Click"] or "Shift+Right-Click", L["UI Setup"] or "UI Setup", 0.72, 0.80, 0.90, 0.85, 0.90, 0.96)
+        if healerActive then
+            addDouble(tooltip, L["Healer Override"] or "Healer Override", L["Active"] or "Active", 0.35, 0.90, 0.60, 0.35, 0.90, 0.60)
         end
     else
         tooltip:AddLine("Nem: UI Swap", cr, cg, cb)
@@ -2458,6 +2821,14 @@ local function PopulateLauncherTooltip(tooltip, _includeDrag)
             tooltip:AddLine(L["Not configured"] or "Not configured", 1, 0.60, 0)
             tooltip:AddLine(L["Open Options"] or "Open Options", 0.33, 0.92, 0.45)
         end
+        tooltip:AddLine((L["Shift+Left-Click"] or "Shift+Left-Click") .. ": " .. (L["Addon Manager"] or "Addon Manager"), 0.72, 0.80, 0.90)
+        tooltip:AddLine((L["Shift+Right-Click"] or "Shift+Right-Click") .. ": " .. (L["UI Setup"] or "UI Setup"), 0.72, 0.80, 0.90)
+        if healerActive then
+            tooltip:AddLine((L["Healer Override"] or "Healer Override") .. ": " .. (L["Active"] or "Active"), 0.35, 0.90, 0.60)
+        end
+    end
+    if nextMode and not InCombatLockdown() and NUS.PopulateSwapDeltaTooltip then
+        NUS:PopulateSwapDeltaTooltip(tooltip, nextMode, true)
     end
 end
 
@@ -2507,6 +2878,15 @@ local function CreateMinimapButton()
     minimap:RegisterForClicks("AnyUp")
     minimap:RegisterForDrag("LeftButton")
 
+    local glow = minimap:CreateTexture(nil, "BACKGROUND")
+    glow:SetSize(48, 48)
+    glow:SetPoint("CENTER", 0, 0)
+    glow:SetTexture("Interface\\AddOns\\NemUISwap\\Media\\nem-glow", nil, nil, "TRILINEAR")
+    if glow.SetBlendMode then glow:SetBlendMode("ADD") end
+    glow:SetAlpha(0)
+    glow:Hide()
+    minimap.hoverGlow = glow
+
     local icon = minimap:CreateTexture(nil, "ARTWORK")
     icon:SetSize(36, 36)
     icon:SetPoint("CENTER", 0, 0)
@@ -2527,6 +2907,7 @@ local function CreateMinimapButton()
         local d = math.max(w or 32, h or 32)
         local iconSize = d * (36 / 32)
         icon:SetSize(iconSize, iconSize)
+        glow:SetSize(d * (48 / 32), d * (48 / 32))
         NUS:UpdateMinimap()
     end)
 
@@ -2551,11 +2932,25 @@ local function CreateMinimapButton()
     end)
 
     minimap:SetScript("OnEnter", function(self)
+        local cur = NUS.db and NUS.db.currentMode
+        local acc = TOAST_MODE_ACCENT[cur]
+        if acc then
+            glow:SetVertexColor(acc[1], acc[2], acc[3], 0.42)
+        elseif ns.GetClassTheme then
+            local cr, cg, cb = ns.GetClassTheme()
+            glow:SetVertexColor(cr, cg, cb, 0.38)
+        end
+        glow:SetAlpha(0.45)
+        glow:Show()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         PopulateLauncherTooltip(GameTooltip, true)
         GameTooltip:Show()
     end)
-    minimap:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    minimap:SetScript("OnLeave", function()
+        glow:SetAlpha(0)
+        glow:Hide()
+        GameTooltip:Hide()
+    end)
 
     MinimapUpdatePosition()
 end
@@ -2596,6 +2991,7 @@ local function LocaleUIFont()
     if font == false then return nil end
     return font or NUS_UI_FONT
 end
+NUS.GetLocaleUIFont = LocaleUIFont
 
 -- NemFramework's UI.ApplyFont adds the per-alphabet fallback, so non-Latin character names
 -- and addon titles do not render as boxes. Plain SetFont only when the framework is absent.
@@ -2606,85 +3002,44 @@ function NUS.ApplyFont(fs, path, size, flags)
     return fs
 end
 
+local EXPORT_ENCODE_OPTS = {
+    maxEncodedLength = MAX_EXPORT_LENGTH,
+}
+local EXPORT_DECODE_OPTS = {
+    maxEncodedLength = MAX_EXPORT_LENGTH,
+    maxDecompressedLength = MAX_DECOMPRESSED_LENGTH,
+    maxDeserializeReads = MAX_DESERIALIZE_READS,
+}
+
 function NUS:ExportTargets()
     local rawTargets = self:GetTargets()
     if not (rawTargets and UI and UI.HasSerializer()) then return nil, "serializer unavailable" end
     local targets, err = self:ValidateTargets(rawTargets)
     if not targets then return nil, err end
     if #targets == 0 then return nil, "no targets to export" end
-    local encoded = UI.Encode({ addon = ADDON_NAME, schema = EXPORT_SCHEMA, targets = targets })
-    if not encoded then return nil, "encode failed" end
+    local encoded, encErr = UI.Encode(
+        { addon = ADDON_NAME, schema = EXPORT_SCHEMA, targets = targets },
+        EXPORT_ENCODE_OPTS)
+    if not encoded then return nil, encErr or "encode failed" end
     return encoded, nil
 end
 
-local function DecodeBounded(encoded)
-    local serializer = LibStub and LibStub:GetLibrary("LibSerialize", true)
-    local deflate = LibStub and LibStub:GetLibrary("LibDeflate-NemUISwap", true)
-    if not (serializer and deflate and deflate.DecompressDeflateWithLimit) then
-        return nil, "serializer unavailable"
-    end
-    local printable = encoded:gsub("%s", "")
-    if printable == "" then return nil, "empty export" end
-    local called, compressed = pcall(deflate.DecodeForPrint, deflate, printable)
-    if not called or not compressed then return nil, "decode failed" end
-    local inflated, serialized, status = pcall(
-        deflate.DecompressDeflateWithLimit, deflate, compressed, MAX_DECOMPRESSED_LENGTH)
-    if not inflated then return nil, "decompress failed" end
-    if not serialized then
-        return nil, status == -18 and "decompressed export is too large" or "decompress failed"
-    end
-    local reads = 0
-    local function CheckReadBudget()
-        reads = reads + 1
-        if reads > MAX_DESERIALIZE_READS then error("deserialize object budget exceeded") end
-        return false
-    end
-    local created, handler = pcall(serializer.DeserializeAsync, serializer, serialized, {
-        async = true,
-        yieldCheck = CheckReadBudget,
-    })
-    if not created or type(handler) ~= "function" then return nil, "deserialize failed" end
-    local executed, done, ok, result = pcall(handler)
-    if not executed or not done then return nil, "deserialize failed" end
-    if not ok then
-        local reason = tostring(result)
-        return nil, reason:find("object budget exceeded", 1, true)
-            and "export contains too many values" or "deserialize failed"
-    end
-    if type(result) ~= "table" then return nil, "deserialize failed" end
-    return result
-end
-
--- Wrap ns.UI.Encode / ns.UI.Decode locally to refuse nil/non-table exports (N4) and
--- preserve bounded DoS limits on imports, with zero edits to byte-identical NemFramework.lua.
-if UI and type(UI.Encode) == "function" then
-    local origEncode = UI.Encode
-    UI.Encode = function(tbl)
-        if type(tbl) ~= "table" then return nil end
-        return origEncode(tbl)
-    end
-end
-
-if UI and type(UI.Decode) == "function" then
-    local origDecode = UI.Decode
-    UI.Decode = function(str)
-        if type(str) ~= "string" then return nil, "empty" end
-        if #str > MAX_EXPORT_LENGTH then return nil, "export is too large" end
-        local deflate = LibStub and LibStub:GetLibrary("LibDeflate-NemUISwap", true)
-        if deflate and deflate.DecompressDeflateWithLimit then
-            return DecodeBounded(str)
-        end
-        return origDecode(str)
-    end
-end
+local DECODE_ERR_MAP = {
+    empty = "empty export",
+    decode = "decode failed",
+    decompress = "decompress failed",
+    deserialize = "deserialize failed",
+}
 
 function NUS:DecodeTargets(encoded)
     if type(encoded) ~= "string" or encoded == "" then return nil, "empty export" end
     if #encoded > MAX_EXPORT_LENGTH then return nil, "export is too large" end
-    if not (UI and UI.HasSerializer()) then return nil, "serializer unavailable" end
+    if not (UI and UI.HasSerializer() and type(UI.Decode) == "function") then
+        return nil, "serializer unavailable"
+    end
 
-    local decoded, err = DecodeBounded(encoded)
-    if not decoded then return nil, err or "decode failed" end
+    local decoded, err = UI.Decode(encoded, EXPORT_DECODE_OPTS)
+    if not decoded then return nil, DECODE_ERR_MAP[err] or err or "decode failed" end
 
     local targets = decoded
     if decoded.addon ~= nil or decoded.schema ~= nil or decoded.targets ~= nil then
@@ -2857,7 +3212,7 @@ function OPT.ApplyHealerIcon(tex)
     if tex.SetSnapToPixelGrid then tex:SetSnapToPixelGrid(false) end
     if tex.SetTexelSnappingBias then tex:SetTexelSnappingBias(0) end
     if tex.SetTexture then
-        tex:SetTexture("Interface\\AddOns\\NemUISwap\\Media\\healer-icon")
+        tex:SetTexture("Interface\\AddOns\\NemUISwap\\Media\\healer-icon", nil, nil, "TRILINEAR")
     end
     if tex.SetTexCoord then
         tex:SetTexCoord(0, 1, 0, 1)
@@ -2998,6 +3353,19 @@ function NUS:RefreshApplyButtons()
     updateModeBtn(panel.buttons[1], "pve", canPve, L["Apply PvE"], L["Re-apply PvE"] or "Re-apply PvE")
     updateModeBtn(panel.buttons[2], "pvp", canPvp, L["Apply PvP"], L["Re-apply PvP"] or "Re-apply PvP")
 
+    -- M7: Quiet "UI Setup (N updates)" footer badge when newer shipped pack profiles exist.
+    local setupBtn = panel.buttons[3]
+    if setupBtn and setupBtn.SetText then
+        local updCount = OPT.CountPackUpdates and OPT.CountPackUpdates() or 0
+        local setupLabel = updCount > 0
+            and string_format(L["UI Setup (%d updates)"] or "UI Setup (%d updates)", updCount)
+            or (L["UI Setup"] or "UI Setup")
+        if not setupBtn.GetText or setupBtn:GetText() ~= setupLabel then
+            setupBtn:SetText(setupLabel)
+            textChanged = true
+        end
+    end
+
     if textChanged and panel.LayoutButtons then
         panel:LayoutButtons()
     end
@@ -3066,23 +3434,24 @@ LocalizeBindings()
 -- Called once the locale is chosen; StaticPopupDialogs are built before that happens.
 function ns.LocalizePopups()
     local reload = StaticPopupDialogs["NEMUISWAP_RELOAD"]
-    reload.text    = "|cff33ff99Nem: UI Swap|r\n\n" .. L["Staged the |cffffd100%s|r swap. Reload your UI to apply it."]
+    reload.text    = "|cff26d1ffNem: UI Swap|r\n\n" .. L["Staged the |cffffd100%s|r swap. Reload your UI to apply it."]
     reload.button1 = L["Reload Now"]
     reload.button2 = L["Later"]
+    reload.button3 = L["Undo Swap"] or "Undo Swap"
 
     local role = StaticPopupDialogs["NEMUISWAP_ROLE_CHANGED"]
     role.button1 = L["Reload Now"]
     role.button2 = L["Later"]
 
     local inst = StaticPopupDialogs["NEMUISWAP_INSTANCE_SWAP"]
-    inst.text    = "|cff33ff99Nem: UI Swap|r\n\n"
+    inst.text    = "|cff26d1ffNem: UI Swap|r\n\n"
         .. (L["You entered |cffffd100%s|r content, but your active mode is |cffffd100%s|r. Swap and reload now?"]
             or "You entered |cffffd100%s|r content, but your active mode is |cffffd100%s|r. Swap and reload now?")
     inst.button1 = L["Swap & Reload"] or "Swap & Reload"
     inst.button2 = L["Later"]
 
     local lang = StaticPopupDialogs["NEMUISWAP_LANG_RELOAD"]
-    lang.text    = "|cff33ff99Nem: UI Swap|r\n\n"
+    lang.text    = "|cff26d1ffNem: UI Swap|r\n\n"
         .. (L["Switch language to |cffffd100%s|r and reload the UI?"]
             or "Switch language to |cffffd100%s|r and reload the UI?")
     lang.button1 = L["Reload Now"]
@@ -3093,12 +3462,12 @@ function ns.LocalizePopups()
     restore.button2 = L["Cancel"] or "Cancel"
 
     local nemFirst = StaticPopupDialogs["NEMUISWAP_INSTALL_NEMUI_FIRST"]
-    nemFirst.text    = "|cff33ff99Nem: UI Swap|r\n\n" .. (L["Install Nem UI first"] or "Install Nem UI first")
+    nemFirst.text    = "|cff26d1ffNem: UI Swap|r\n\n" .. (L["Install Nem UI first"] or "Install Nem UI first")
     nemFirst.button1 = L["Open UI Setup"] or "Open UI Setup"
     nemFirst.button2 = L["Cancel"] or "Cancel"
 
     local nemDel = StaticPopupDialogs["NEMUISWAP_NEMUI_DELETED"]
-    nemDel.text    = "|cff33ff99Nem: UI Swap|r\n\n"
+    nemDel.text    = "|cff26d1ffNem: UI Swap|r\n\n"
         .. (L["NemUI profile was deleted. Open UI Setup to recreate it."]
             or "NemUI profile was deleted. Open UI Setup to recreate it.")
     nemDel.button1 = L["Open UI Setup"] or "Open UI Setup"
@@ -3112,17 +3481,29 @@ end
 
 local function GetClassTheme()
     local class
-    if UnitClass then
-        local _, c = UnitClass("player")
-        class = c
+    if type(UnitClass) == "function" then
+        local ok, _, c = pcall(UnitClass, "player")
+        if ok and type(c) == "string" and c ~= "" and not IsSecretValue(c) then
+            class = c
+        end
     end
     if class then
-        if C_ClassColor and C_ClassColor.GetClassColor then
-            local col = C_ClassColor.GetClassColor(class)
-            if col then return col.r, col.g, col.b end
+        if C_ClassColor and type(C_ClassColor.GetClassColor) == "function" then
+            local ok, col = pcall(C_ClassColor.GetClassColor, class)
+            if ok and type(col) == "table"
+                and type(col.r) == "number" and not IsSecretValue(col.r)
+                and type(col.g) == "number" and not IsSecretValue(col.g)
+                and type(col.b) == "number" and not IsSecretValue(col.b) then
+                return col.r, col.g, col.b
+            end
         end
         local rcc = _G.RAID_CLASS_COLORS and _G.RAID_CLASS_COLORS[class]
-        if rcc then return rcc.r, rcc.g, rcc.b end
+        if type(rcc) == "table"
+            and type(rcc.r) == "number" and not IsSecretValue(rcc.r)
+            and type(rcc.g) == "number" and not IsSecretValue(rcc.g)
+            and type(rcc.b) == "number" and not IsSecretValue(rcc.b) then
+            return rcc.r, rcc.g, rcc.b
+        end
     end
     return 1, 1, 1
 end
@@ -3181,6 +3562,239 @@ local function CaptureCurrent(ttype, key)
         return CaptureSam()
     end
     return nil
+end
+
+-- M4: List valid existing targets/profiles for quick-pick value menus (out-of-combat read-only).
+function OPT.GetTargetValueChoices(t)
+    if type(t) ~= "table" then return nil end
+    if t.type == "addonSet" then
+        local mgr = ns.NemAddonManager
+        if mgr and type(mgr.GetProfileList) == "function" then
+            return mgr:GetProfileList()
+        end
+        return {}
+    elseif t.type == "editmode" then
+        local out = {}
+        if C_EditMode and type(C_EditMode.GetLayouts) == "function" then
+            local ok, info = pcall(C_EditMode.GetLayouts)
+            if ok and type(info) == "table" and type(info.layouts) == "table" then
+                for _, layout in ipairs(info.layouts) do
+                    if type(layout) == "table" and type(layout.layoutName) == "string" and layout.layoutName ~= "" then
+                        out[#out + 1] = layout.layoutName
+                    end
+                end
+            end
+        end
+        table.sort(out)
+        return out
+    elseif t.type == "acedb" then
+        local db = FindAceDB(t.sv)
+        return db and AceDBProfiles(db) or {}
+    elseif t.type == "miniauras" then
+        local out = {}
+        local db = _G.MiniAurasDB
+        if type(db) == "table" and type(db.Profiles) == "table" then
+            for k in pairs(db.Profiles) do
+                if type(k) == "string" and k ~= "" then out[#out + 1] = k end
+            end
+            table.sort(out)
+        end
+        return out
+    elseif t.type == "global" and type(t.path) == "string" then
+        local aceSV = t.path:match("^([%w_]+)%.profileKeys%.{char}$")
+                   or t.path:match("^([%w_]+)%.profileKeys%.{guid}$")
+        if aceSV then
+            local db = FindAceDB(aceSV)
+            if db then return AceDBProfiles(db) end
+        end
+    end
+    return nil
+end
+
+local function TargetValueExists(t, val)
+    if type(val) ~= "string" or val == "" then return true, nil end
+    if t.type == "addonSet" then
+        local mgr = ns.NemAddonManager
+        if not mgr or type(mgr.GetProfile) ~= "function" then return true, nil end
+        if mgr:GetProfile(val) then return true, nil end
+        return false, string_format(L["Addon set '%s' not found"] or "Addon set '%s' not found", val)
+    elseif t.type == "editmode" then
+        if not (C_EditMode and type(C_EditMode.GetLayouts) == "function") then return true, nil end
+        local ok, info = pcall(C_EditMode.GetLayouts)
+        if not ok or type(info) ~= "table" or type(info.layouts) ~= "table" then return true, nil end
+        for _, layout in ipairs(info.layouts) do
+            if type(layout) == "table" and layout.layoutName == val then return true, nil end
+        end
+        return false, string_format(L["Layout '%s' not found"] or "Layout '%s' not found", val)
+    elseif t.type == "acedb" then
+        local db = FindAceDB(t.sv)
+        if not db then return true, nil end
+        for _, p in ipairs(AceDBProfiles(db)) do
+            if p == val then return true, nil end
+        end
+        return false, string_format(L["Profile '%s' not found"] or "Profile '%s' not found", val)
+    elseif t.type == "miniauras" then
+        local db = _G.MiniAurasDB
+        if type(db) ~= "table" or type(db.Profiles) ~= "table" then return true, nil end
+        if type(db.Profiles[val]) == "table" then return true, nil end
+        return false, string_format(L["MiniAuras profile '%s' not found"] or "MiniAuras profile '%s' not found", val)
+    elseif t.type == "sam" then
+        local SAM = _G.SimpleAddonManager
+        if not (SAM and SAM.GetDb) then return true, nil end
+        local db = SAM:GetDb()
+        if db and db.sets and db.sets[val] then return true, nil end
+        return false, string_format(L["SAM set '%s' not found"] or "SAM set '%s' not found", val)
+    end
+    return true, nil
+end
+
+-- M4: Out-of-combat per-row validation (ok = green, drift = amber, missing = red, neutral = gray).
+function OPT.EvaluateTargetHealth(t)
+    if type(t) ~= "table" or not t.enabled or InCombatLockdown() then
+        return "neutral", nil
+    end
+    local missing = {}
+    local function checkVal(modeTag, val)
+        local ok, reason = TargetValueExists(t, val)
+        if not ok and reason then
+            missing[#missing + 1] = modeTag .. ": " .. reason
+        end
+    end
+    checkVal("PvE", t.pve)
+    checkVal("PvP", t.pvp)
+    if t.healerOverride and t.healerOverride.enabled then
+        checkVal("Healer PvE", t.healerOverride.pve)
+        checkVal("Healer PvP", t.healerOverride.pvp)
+    end
+    if #missing > 0 then
+        return "missing", table.concat(missing, "\n")
+    end
+
+    local curMode = NUS.db and NUS.db.currentMode
+    if curMode == "pve" or curMode == "pvp" then
+        local expected = ResolveValue(t, curMode)
+        if type(expected) == "string" and expected ~= "" then
+            local key = (t.type == "cvar" and t.cvar) or (t.type == "acedb" and t.sv) or t.path
+            local live = CaptureCurrent(t.type, key)
+            if live ~= nil and tostring(live) ~= tostring(expected) then
+                return "drift", string_format(
+                    L["Live value '%s' differs from active %s target '%s'"]
+                        or "Live value '%s' differs from active %s target '%s'",
+                    tostring(live), curMode:upper(), tostring(expected))
+            end
+        end
+    end
+    return "ok", L["Valid and matches active mode"] or "Valid and matches active mode"
+end
+
+-- M1: Pre-swap live delta preview (out-of-combat only; zero polling, zero mutation).
+function NUS:ComputeSwapDelta(mode)
+    if (mode ~= "pve" and mode ~= "pvp") or not self.db or InCombatLockdown() then
+        return nil
+    end
+    local targets = self:GetTargets()
+    if type(targets) ~= "table" then return nil end
+    local changes, missing, unchanged = {}, {}, 0
+    for _, t in ipairs(targets) do
+        if type(t) == "table" and t.enabled then
+            local desired = ResolveValue(t, mode)
+            if type(desired) == "string" and desired ~= "" then
+                local label = (t.label and L[t.label]) or tostring(t.label or t.type)
+                local exists, missReason = TargetValueExists(t, desired)
+                if not exists then
+                    missing[#missing + 1] = string_format("! %s: %s", label, tostring(missReason))
+                elseif t.type == "addonSet" and ns.NemAddonManager and ns.NemAddonManager.ResolveEffectiveAddons then
+                    local mgr = ns.NemAddonManager
+                    local effective = mgr:ResolveEffectiveAddons(desired)
+                    if type(effective) == "table" then
+                        local toEnable, toDisable = 0, 0
+                        for i = 1, mgr:GetNumAddOns() do
+                            local name = mgr:GetAddOnName(i)
+                            if name and not mgr:IsAddonHardLocked(name) then
+                                local liveOn = mgr:IsAddOnEnabled(name) and true or false
+                                local wantOn = effective[name] and true or false
+                                if wantOn and not liveOn then
+                                    toEnable = toEnable + 1
+                                elseif not wantOn and liveOn then
+                                    toDisable = toDisable + 1
+                                end
+                            end
+                        end
+                        if toEnable > 0 or toDisable > 0 then
+                            changes[#changes + 1] = string_format(
+                                L["%s: +%d on, -%d off (%s)"] or "%s: +%d on, -%d off (%s)",
+                                label, toEnable, toDisable, desired)
+                        else
+                            unchanged = unchanged + 1
+                        end
+                    end
+                else
+                    local key = (t.type == "cvar" and t.cvar) or (t.type == "acedb" and t.sv) or t.path
+                    local live = CaptureCurrent(t.type, key)
+                    if live == nil then
+                        changes[#changes + 1] = string_format("%s: -> %s", label, tostring(desired))
+                    elseif tostring(live) ~= tostring(desired) then
+                        changes[#changes + 1] = string_format("%s: %s -> %s", label, tostring(live), tostring(desired))
+                    else
+                        unchanged = unchanged + 1
+                    end
+                end
+            end
+        end
+    end
+    return {
+        mode = mode,
+        changes = changes,
+        missing = missing,
+        unchanged = unchanged,
+    }
+end
+
+function NUS:PopulateSwapDeltaTooltip(tooltip, mode, compact)
+    if not tooltip or InCombatLockdown() then return end
+    local delta = self:ComputeSwapDelta(mode)
+    if not delta then return end
+    local maxLines = compact and 4 or 10
+    if not compact then
+        tooltip:SetText(string_format(
+            L["Preview %s Swap"] or "Preview %s Swap", mode:upper()), 1, 1, 1)
+    elseif #delta.changes > 0 or #delta.missing > 0 then
+        tooltip:AddLine(" ")
+        tooltip:AddLine(string_format(
+            L["Next %s swap changes:"] or "Next %s swap changes:", mode:upper()), 0.58, 0.65, 0.76)
+    end
+    local shown = 0
+    for _, line in ipairs(delta.changes) do
+        if shown >= maxLines then
+            tooltip:AddLine(string_format(
+                L["...and %d more"] or "...and %d more", #delta.changes - shown), 0.60, 0.66, 0.76)
+            break
+        end
+        tooltip:AddLine("• " .. line, 0.88, 0.92, 0.98, true)
+        shown = shown + 1
+    end
+    for _, warn in ipairs(delta.missing) do
+        tooltip:AddLine(warn, 1.0, 0.42, 0.35, true)
+    end
+    if not compact and #delta.changes == 0 and #delta.missing == 0 then
+        tooltip:AddLine(
+            L["All enabled targets already match this mode."] or "All enabled targets already match this mode.",
+            0.35, 0.90, 0.60, true)
+    end
+end
+
+-- M7: Count installed pack addons that have a newer shipped profile version available.
+function OPT.CountPackUpdates()
+    if type(ns.HasProfileUpdate) ~= "function" or type(ns.Data) ~= "table" then return 0 end
+    local meta = ns.Data.meta
+    if type(meta) ~= "table" or type(meta.addons) ~= "table" then return 0 end
+    local count = 0
+    for _, a in ipairs(meta.addons) do
+        if type(a) == "table" and a.folder and ns.HasProfileUpdate(a.folder) then
+            count = count + 1
+        end
+    end
+    return count
 end
 
 local function DefaultAddonSetName(mode)
@@ -3608,8 +4222,15 @@ function OPT.LayoutRow(row, layout, healerEnabled)
     end
 
     row.label:ClearAllPoints()
-    row.label:SetPoint("TOPLEFT", row, "TOPLEFT", layout.colTarget, -8)
-    row.label:SetWidth(math_max(60, layout.targetW))
+    if row.statusHit then
+        row.statusHit:ClearAllPoints()
+        row.statusHit:SetPoint("TOPLEFT", row, "TOPLEFT", layout.colTarget, -8)
+        row.label:SetPoint("TOPLEFT", row, "TOPLEFT", layout.colTarget + 12, -8)
+        row.label:SetWidth(math_max(48, layout.targetW - 12))
+    else
+        row.label:SetPoint("TOPLEFT", row, "TOPLEFT", layout.colTarget, -8)
+        row.label:SetWidth(math_max(60, layout.targetW))
+    end
 
     row.pve:SetWidth(layout.valW)
     row.pve:ClearAllPoints()
@@ -3832,6 +4453,28 @@ local function GetRow(tabKey, i)
         GameTooltip:Hide()
     end)
 
+    -- M4: 6px live target validation status dot (green = ok, amber = drift, red = missing)
+    local statusHit = CreateFrame("Frame", nil, row)
+    statusHit:SetSize(10, 14)
+    statusHit:EnableMouse(true)
+    local statusDot = statusHit:CreateTexture(nil, "OVERLAY")
+    statusDot:SetSize(6, 6)
+    statusDot:SetPoint("CENTER", statusHit, "CENTER", 0, 0)
+    statusDot:SetColorTexture(0.40, 0.46, 0.56, 0.45)
+    statusHit:SetScript("OnEnter", function(self)
+        local detail = self._healthDetail
+        if not detail or detail == "" then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(self._healthTitle or (L["Target Status"] or "Target Status"), 1, 1, 1)
+        GameTooltip:AddLine(detail, 0.88, 0.92, 0.96, true)
+        GameTooltip:Show()
+    end)
+    statusHit:SetScript("OnLeave", function()
+        if GameTooltip then GameTooltip:Hide() end
+    end)
+    row.statusHit = statusHit
+    row.statusDot = statusDot
+
     row.label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     row.label:SetJustifyH("LEFT")
     row.label:SetWordWrap(false)
@@ -3952,6 +4595,145 @@ function OPT.TargetMatchesFilter(t, query)
     return false
 end
 
+-- M4: Lightweight machined quick-pick menu for Swaps value boxes (right-click or chevron).
+function OPT.ShowValueQuickPicker(anchor, choices, onPick)
+    if not (anchor and type(choices) == "table" and #choices > 0 and CreateFrame) then return end
+    local menu = OPT._quickPickMenu
+    local PAL = OPT.GetPalette()
+    if not menu then
+        menu = CreateFrame("Frame", "NemUISwapQuickPickMenu", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+        menu:SetFrameStrata("FULLSCREEN_DIALOG")
+        menu:SetClampedToScreen(true)
+        menu:EnableMouse(true)
+        OPT.ApplyFlatBox(menu, PAL.BG_CHROME or { 0.063, 0.090, 0.141, 0.98 }, 1, 1, 1, 0.16)
+        menu.items = {}
+        menu:SetScript("OnHide", function(self)
+            if self.catcher then self.catcher:Hide() end
+        end)
+        local catcher = CreateFrame("Button", nil, UIParent)
+        catcher:SetAllPoints(UIParent)
+        catcher:SetFrameStrata("DIALOG")
+        catcher:SetScript("OnClick", function() menu:Hide() end)
+        catcher:Hide()
+        menu.catcher = catcher
+        OPT._quickPickMenu = menu
+    end
+    for _, b in ipairs(menu.items) do b:Hide() end
+
+    local cr, cg, cb = GetClassTheme()
+    local rowH = 22
+    local maxShown = math_min(#choices, 14)
+    local w = math_max(148, (anchor.GetWidth and anchor:GetWidth() or 120) + 18)
+    menu:SetSize(w, maxShown * rowH + 8)
+    menu:ClearAllPoints()
+    menu:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -2)
+
+    for i = 1, maxShown do
+        local choice = choices[i]
+        local b = menu.items[i]
+        if not b then
+            b = CreateFrame("Button", nil, menu)
+            b:SetHeight(rowH)
+            local hl = b:CreateTexture(nil, "HIGHLIGHT")
+            hl:SetAllPoints(b)
+            hl:SetColorTexture(1, 1, 1, 0.10)
+            b.hl = hl
+            local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            fs:SetPoint("LEFT", b, "LEFT", 8, 0)
+            fs:SetPoint("RIGHT", b, "RIGHT", -8, 0)
+            fs:SetJustifyH("LEFT")
+            fs:SetWordWrap(false)
+            if panel and panel.Reface then panel:Reface(fs, 11, "") end
+            b.label = fs
+            menu.items[i] = b
+        end
+        b.hl:SetColorTexture(cr, cg, cb, 0.22)
+        b:ClearAllPoints()
+        b:SetPoint("TOPLEFT", menu, "TOPLEFT", 4, -4 - (i - 1) * rowH)
+        b:SetPoint("TOPRIGHT", menu, "TOPRIGHT", -4, -4 - (i - 1) * rowH)
+        b.label:SetText(tostring(choice))
+        b:SetScript("OnClick", function()
+            menu:Hide()
+            if onPick then onPick(choice) end
+        end)
+        b:Show()
+    end
+    if menu.catcher then menu.catcher:Show() end
+    menu:Show()
+end
+
+local HEALTH_DOT_COLORS = {
+    ok      = { 0.20, 0.90, 0.50, 0.95 },
+    drift   = { 1.00, 0.72, 0.20, 0.95 },
+    missing = { 1.00, 0.35, 0.35, 0.95 },
+    neutral = { 0.40, 0.46, 0.56, 0.45 },
+}
+
+local function PaintRowHealth(row, t)
+    if not (row and row.statusDot and row.statusHit) then return end
+    local status, detail = OPT.EvaluateTargetHealth(t)
+    local c = HEALTH_DOT_COLORS[status] or HEALTH_DOT_COLORS.neutral
+    row.statusDot:SetColorTexture(c[1], c[2], c[3], c[4])
+    row.statusHit._healthStatus = status
+    row.statusHit._healthDetail = detail
+    if status == "missing" then
+        row.statusHit._healthTitle = L["Missing Target"] or "Missing Target"
+    elseif status == "drift" then
+        row.statusHit._healthTitle = L["Drifted From Active Mode"] or "Drifted From Active Mode"
+    else
+        row.statusHit._healthTitle = L["Target Valid"] or "Target Valid"
+    end
+end
+
+local function WireQuickPickBox(box, row, t, setter)
+    if not box then return end
+    local choices = OPT.GetTargetValueChoices(t)
+    local hasChoices = type(choices) == "table" and #choices > 0
+    if box.SetScript then
+        box:SetScript("OnMouseUp", function(self, btn)
+            if btn ~= "RightButton" then return end
+            local list = OPT.GetTargetValueChoices(t)
+            if type(list) == "table" and #list > 0 then
+                OPT.ShowValueQuickPicker(self, list, function(val)
+                    RepaintValue(self, val)
+                    setter(val)
+                    NUS:MarkConfigurationDirty()
+                    PaintRowHealth(row, t)
+                end)
+            end
+        end)
+    end
+    local pickBtn = rawget(box, "_pickBtn")
+    if not pickBtn and CreateFrame then
+        local pb = CreateFrame("Button", nil, box)
+        pb:SetSize(14, 16)
+        pb:SetPoint("RIGHT", box, "RIGHT", -2, 0)
+        local pfs = pb:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        pfs:SetPoint("CENTER", pb, "CENTER", 0, 0)
+        pfs:SetText("v")
+        pfs:SetTextColor(0.62, 0.70, 0.80, 0.85)
+        pb.label = pfs
+        box._pickBtn = pb
+        pickBtn = pb
+    end
+    if type(pickBtn) == "table" then
+        pickBtn:SetShown(hasChoices)
+        if hasChoices then
+            pickBtn:SetScript("OnClick", function()
+                local list = OPT.GetTargetValueChoices(t)
+                if type(list) == "table" and #list > 0 then
+                    OPT.ShowValueQuickPicker(box, list, function(val)
+                        RepaintValue(box, val)
+                        setter(val)
+                        NUS:MarkConfigurationDirty()
+                        PaintRowHealth(row, t)
+                    end)
+                end
+            end)
+        end
+    end
+end
+
 local function WireRow(row, t, layout, isAlt)
     local PAL = OPT.GetPalette()
     local baseBg = isAlt and (PAL.BG_ROW_ALT or PAL.BG_RAISED or PAL.BG_ROW) or (PAL.BG_RAISED or PAL.BG_ROW)
@@ -4008,7 +4790,9 @@ local function WireRow(row, t, layout, isAlt)
         if val == tostring(t.pve or "") then return end
         t.pve = val
         NUS:MarkConfigurationDirty()
+        PaintRowHealth(row, t)
     end)
+    WireQuickPickBox(row.pve, row, t, function(v) t.pve = v end)
 
     row.pvp:SetScript("OnTextChanged", nil)
     RepaintValue(row.pvp, t.pvp)
@@ -4018,7 +4802,9 @@ local function WireRow(row, t, layout, isAlt)
         if val == tostring(t.pvp or "") then return end
         t.pvp = val
         NUS:MarkConfigurationDirty()
+        PaintRowHealth(row, t)
     end)
+    WireQuickPickBox(row.pvp, row, t, function(v) t.pvp = v end)
 
     row.healerPve:SetScript("OnTextChanged", nil)
     row.healerPvp:SetScript("OnTextChanged", nil)
@@ -4031,6 +4817,7 @@ local function WireRow(row, t, layout, isAlt)
             if val == tostring(t.healerOverride.pve or "") then return end
             t.healerOverride.pve = val
             NUS:MarkConfigurationDirty()
+            PaintRowHealth(row, t)
         end)
         row.healerPvp:SetScript("OnTextChanged", function(self, userInput)
             if userInput == false then return end
@@ -4038,11 +4825,15 @@ local function WireRow(row, t, layout, isAlt)
             if val == tostring(t.healerOverride.pvp or "") then return end
             t.healerOverride.pvp = val
             NUS:MarkConfigurationDirty()
+            PaintRowHealth(row, t)
         end)
+        WireQuickPickBox(row.healerPve, row, t, function(v) t.healerOverride.pve = v end)
+        WireQuickPickBox(row.healerPvp, row, t, function(v) t.healerOverride.pvp = v end)
     else
         RepaintValue(row.healerPve, "")
         RepaintValue(row.healerPvp, "")
     end
+    PaintRowHealth(row, t)
     if row.healerDiv then row.healerDiv:SetShown(healerEnabled) end
     if row.healerSubIcon then row.healerSubIcon:SetShown(healerEnabled) end
     row.healerLabel:SetShown(healerEnabled)
@@ -4301,6 +5092,21 @@ function NUS:BuildOptionsPanel()
     for _, button in ipairs(panel.buttons) do
         if button.GetFontString then panel:Reface(button:GetFontString()) end
     end
+    -- M1: Pre-swap live delta tooltips on Apply PvE / Apply PvP footer buttons (out of combat only).
+    local function AttachDeltaHover(btn, mode)
+        if not (btn and btn.HookScript) then return end
+        btn:HookScript("OnEnter", function(self)
+            if not GameTooltip or InCombatLockdown() then return end
+            GameTooltip:SetOwner(self, "ANCHOR_TOP")
+            NUS:PopulateSwapDeltaTooltip(GameTooltip, mode, false)
+            GameTooltip:Show()
+        end)
+        btn:HookScript("OnLeave", function()
+            if GameTooltip then GameTooltip:Hide() end
+        end)
+    end
+    AttachDeltaHover(panel.buttons[1], "pve")
+    AttachDeltaHover(panel.buttons[2], "pvp")
     -- Subtle vertical divider separating mode apply CTAs (1-2) from utility actions (3-4)
     if panel.floating and panel.footerBar and panel.LayoutButtons and #panel.buttons >= 3 then
         local footerSep = panel.footerBar:CreateTexture(nil, "ARTWORK")
@@ -4416,8 +5222,8 @@ function NUS:BuildOptionsPanel()
         }
 
         local rowStep = 30
-        local bodyH = (#entries * rowStep) - 2
-        -- P1: Full-width card body so all 5 preference rows stretch cleanly to card right inset (-16px)
+        local bodyH = (#entries * rowStep) + 32
+        -- P1: Full-width card body so all 5 preference rows + Preview Toast action stretch cleanly
         local card = OPT.MakeFlatOrLegacyCard(content, {
             title  = L["Preferences"] or "Preferences",
             height = 38 + bodyH + 14,
@@ -4478,6 +5284,54 @@ function NUS:BuildOptionsPanel()
             py = py - rowStep
         end
 
+        -- Designer Spec: Preview Toast button inside Settings -> Preferences
+        local previewRow = CreateFrame("Frame", nil, body)
+        previewRow:SetHeight(28)
+        previewRow:SetPoint("TOPLEFT", body, "TOPLEFT", 4, py - 2)
+        previewRow:SetPoint("TOPRIGHT", body, "TOPRIGHT", -4, py - 2)
+
+        local previewToastBtn = OPT.MakeFlatOrLegacyButton(previewRow, {
+            text     = L["Preview Toast"] or "Preview Toast",
+            width    = 136,
+            height   = 24,
+            fontSize = 11,
+            tooltip  = L["Preview the post-reload mode confirmation toast and chime."]
+                or "Preview the post-reload mode confirmation toast and chime.",
+            onClick  = function()
+                OPT._toastPreviewMode = (OPT._toastPreviewMode == "pve") and "pvp" or "pve"
+                local mode = OPT._toastPreviewMode
+                local targets = NUS:GetTargets() or {}
+                local enabledCount = 0
+                local layoutName
+                for _, t in ipairs(targets) do
+                    if type(t) == "table" and t.enabled then
+                        enabledCount = enabledCount + 1
+                        if t.type == "editmode" and not layoutName then
+                            local val = ResolveValue(t, mode)
+                            if type(val) == "string" and val ~= "" then layoutName = val end
+                        end
+                    end
+                end
+                NUS:ShowSwapToast(mode, {
+                    applied = math_max(1, enabledCount),
+                    skipped = 0,
+                    layout = layoutName or (mode == "pvp" and "NemPvP" or "NemPvE"),
+                })
+            end,
+        })
+        previewToastBtn:SetPoint("RIGHT", previewRow, "RIGHT", 0, 0)
+
+        local previewHint = previewRow:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        previewHint:SetPoint("LEFT", previewRow, "LEFT", 6, 0)
+        previewHint:SetPoint("RIGHT", previewToastBtn, "LEFT", -10, 0)
+        previewHint:SetJustifyH("LEFT")
+        previewHint:SetWordWrap(false)
+        local pSec = PAL.TEXT_SECONDARY or PAL.TEXT_MUTED
+        previewHint:SetTextColor(pSec[1], pSec[2], pSec[3], 1)
+        previewHint:SetText(L["Test the mode-signature swap toast banner"] or "Test the mode-signature swap toast banner")
+        panel:Reface(previewHint, 11, "")
+
+        card.previewToastBtn = previewToastBtn
         card.prefRows = rows
         return card, cardH
     end
@@ -4554,7 +5408,7 @@ function NUS:BuildOptionsPanel()
 
         local resetBtn = OPT.MakeFlatOrLegacyButton(actionRow, {
             text     = L["Reset Colors + Apply Class Color"] or "Reset Colors + Apply Class Color",
-            width    = 230,
+            width    = 222,
             height   = 24,
             fontSize = 11,
             tooltip  = L["Enable class-colored borders, keep your selected Masque skins, clear stale Pushed/Checked/Highlight/Flash color overrides, and color Normal borders immediately without reloading."]
@@ -4567,9 +5421,35 @@ function NUS:BuildOptionsPanel()
         })
         resetBtn:SetPoint("RIGHT", actionRow, "RIGHT", 0, 0)
 
+        -- M8: Non-destructive "Apply Now" button beside Reset Colors + Apply Class Color
+        local applyBtn = OPT.MakeFlatOrLegacyButton(actionRow, {
+            text     = L["Apply Now"] or "Apply Now",
+            width    = 96,
+            height   = 24,
+            fontSize = 11,
+            tooltip  = L["Apply your class color to Normal Masque borders without clearing Pushed, Checked, Highlight, or Flash overrides."]
+                or "Apply your class color to Normal Masque borders without clearing Pushed, Checked, Highlight, or Flash overrides.",
+            onClick  = function()
+                if ns.MasqueClassColor then
+                    ns.MasqueClassColor:Apply({ silent = false, explicit = true })
+                end
+            end,
+        })
+        applyBtn:SetPoint("RIGHT", resetBtn, "LEFT", -8, 0)
+
+        -- M8: Crisp 12x12 live class-color swatch
+        local swatchFrame = CreateFrame("Frame", nil, actionRow, BackdropTemplateMixin and "BackdropTemplate" or nil)
+        swatchFrame:SetSize(12, 12)
+        swatchFrame:SetPoint("LEFT", actionRow, "LEFT", 6, 0)
+        OPT.ApplyFlatBox(swatchFrame, { 0.08, 0.11, 0.16, 1 }, 1, 1, 1, 0.28)
+        local swatchTex = swatchFrame:CreateTexture(nil, "ARTWORK")
+        swatchTex:SetPoint("TOPLEFT", swatchFrame, "TOPLEFT", 1, -1)
+        swatchTex:SetPoint("BOTTOMRIGHT", swatchFrame, "BOTTOMRIGHT", -1, 1)
+        swatchTex:SetColorTexture(1, 1, 1, 1)
+
         local statusFS = actionRow:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-        statusFS:SetPoint("LEFT", actionRow, "LEFT", 6, 0)
-        statusFS:SetPoint("RIGHT", resetBtn, "LEFT", -10, 0)
+        statusFS:SetPoint("LEFT", swatchFrame, "RIGHT", 8, 0)
+        statusFS:SetPoint("RIGHT", applyBtn, "LEFT", -10, 0)
         statusFS:SetJustifyH("LEFT")
         statusFS:SetWordWrap(false)
         statusFS:SetTextColor(secTxt[1], secTxt[2], secTxt[3], 1)
@@ -4581,21 +5461,44 @@ function NUS:BuildOptionsPanel()
             if cb.Refresh then cb:Refresh() end
             local mcc = ns.MasqueClassColor
             if not mcc or not mcc:IsMasqueLoaded() then
+                swatchFrame:Hide()
                 statusFS:SetText(L["Masque not loaded"] or "Masque not loaded")
                 if resetBtn.SetAlpha then resetBtn:SetAlpha(0.65) end
+                if applyBtn.SetAlpha then applyBtn:SetAlpha(0.65) end
                 return
             end
+            swatchFrame:Show()
             if resetBtn.SetAlpha then resetBtn:SetAlpha(1) end
+            if applyBtn.SetAlpha then applyBtn:SetAlpha(1) end
             local st = mcc:GetStatusSummary()
-            statusFS:SetText(string_format(
+            if st.r and st.g and st.b then
+                swatchTex:SetColorTexture(st.r, st.g, st.b, 1)
+            end
+            local masqueProfile
+            local mdb = FindAceDB("MasqueDB")
+            if mdb and type(mdb.GetCurrentProfile) == "function" then
+                local okProf, pName = pcall(mdb.GetCurrentProfile, mdb)
+                if okProf and type(pName) == "string" and pName ~= "" and not IsSecretValue(pName) then
+                    masqueProfile = pName
+                end
+            end
+            local skinPart = string_format(
                 L["Skin: %s (|cff%s%s|r)"] or "Skin: %s (|cff%s%s|r)",
-                st.globalSkin or "Default", st.hex or "FFFFFF", st.classFile or "?"))
+                st.globalSkin or "Default", st.hex or "FFFFFF", st.classFile or "?")
+            if masqueProfile then
+                statusFS:SetText(masqueProfile .. " · " .. skinPart)
+            else
+                statusFS:SetText(skinPart)
+            end
         end
 
         ns.RefreshMasqueUI = UpdateMasqueStatus
         UpdateMasqueStatus()
 
         card.toggle = cb
+        card.swatch = swatchFrame
+        card.swatchTex = swatchTex
+        card.applyBtn = applyBtn
         card.resetBtn = resetBtn
         card.statusText = statusFS
         return card, cardH
@@ -5356,22 +6259,21 @@ function NUS:BuildOptionsPanel()
             ReloadUI()
         end
 
-        local lastExportRefusal = nil
-
-        panel:BuildProfilesTab(profilesTab, {
+        local profWidgets = panel:BuildProfilesTab(profilesTab, {
             mgr = guardedMgr,
             reload = ProfileReload,
+            encodeOpts = EXPORT_ENCODE_OPTS,
+            decodeOpts = EXPORT_DECODE_OPTS,
             wrap = function(active)
-                lastExportRefusal = nil
                 local raw = type(active) == "table" and active.targets or nil
                 local targets, err = NUS:ValidateTargets(raw)
                 if not targets or #targets == 0 then
                     local reason = (not targets and err) or "no targets to export"
-                    lastExportRefusal = string_format(
+                    local msg = string_format(
                         L["Unable to export profile: %s."] or "Unable to export profile: %s.",
                         tostring(reason))
-                    print(PREFIX .. lastExportRefusal)
-                    return nil
+                    print(PREFIX .. msg)
+                    return nil, msg
                 end
                 return { addon = ADDON_NAME, schema = EXPORT_SCHEMA, targets = targets }
             end,
@@ -5405,6 +6307,7 @@ function NUS:BuildOptionsPanel()
                 importExportSubtitle = L["Share or paste a Nem profile string"] or "Share or paste a Nem profile string",
                 importPlaceholder = L["Paste a Nem profile string here to import, or click Export..."] or "Paste a Nem profile string here to import, or click Export...",
                 exported = L["Profile exported. Press Ctrl+C to copy."],
+                exportFailed = L["Unable to export profile."] or "Unable to export profile.",
                 imported = L["Profile imported. Reloading UI."],
                 invalid = L["Import string is invalid."],
                 notMine = L["Import is not a Nem: UI Swap profile."],
@@ -5413,90 +6316,9 @@ function NUS:BuildOptionsPanel()
                 confirmDelete = L["Delete the profile \"%s\"?"],
             },
         })
-
-        -- R5: Hook BuildProfilesTab's Export button (recursively across v3 card hierarchy) so
-        -- refused invalid/empty exports clear the box and show the refusal error in statusFS
-        -- instead of "Profile exported" (zero NemFramework edits).
-        local exportBtn, exportParent, exportBox, exportStatusFS
-        local exportLabel = L["Export"] or "Export"
-        local visited = {}
-        local function ScanProfileTree(node, depth)
-            depth = depth or 0
-            if type(node) ~= "table" or visited[node] or depth > 6 then return end
-            visited[node] = true
-            if node.GetChildren then
-                local children = { node:GetChildren() }
-                for _, child in ipairs(children) do
-                    if type(child) == "table" and child ~= node then
-                        if type(child.EditBox) == "table" and not exportBox then
-                            exportBox = child.EditBox
-                        end
-                        if child.GetText and child:GetText() == exportLabel and child.HookScript and not exportBtn then
-                            exportBtn = child
-                            exportParent = node
-                        end
-                        ScanProfileTree(child, depth + 1)
-                    end
-                end
-            end
-        end
-        ScanProfileTree(profilesContent, 0)
-
-        -- NemFramework v3 uses a pure-flat S-1 ScrollFrame + multi-line EditBox inside exportParent
-        if not exportBox and exportParent then
-            local boxVisited = {}
-            local function FindExportEditBox(node, depth)
-                depth = depth or 0
-                if type(node) ~= "table" or boxVisited[node] or depth > 5 or exportBox then return end
-                boxVisited[node] = true
-                if node.GetObjectType and node:GetObjectType() == "EditBox" then
-                    exportBox = node
-                    return
-                end
-                if node.GetChildren then
-                    for _, child in ipairs({ node:GetChildren() }) do
-                        FindExportEditBox(child, depth + 1)
-                    end
-                end
-            end
-            FindExportEditBox(exportParent, 0)
-        end
-
-        local statusHost = exportParent or profilesContent
-        if statusHost and statusHost.GetRegions then
-            local regions = { statusHost:GetRegions() }
-            for _, r in ipairs(regions) do
-                if type(r) == "table" and r ~= statusHost and r.SetText
-                    and (not r.GetObjectType or r:GetObjectType() == "FontString") then
-                    local txt = r.GetText and r:GetText() or ""
-                    if txt == "" then
-                        exportStatusFS = r
-                        break
-                    end
-                end
-            end
-            if not exportStatusFS then
-                for i = #regions, 1, -1 do
-                    local r = regions[i]
-                    if type(r) == "table" and r ~= statusHost and r.SetText
-                        and (not r.GetObjectType or r:GetObjectType() == "FontString") then
-                        exportStatusFS = r
-                        break
-                    end
-                end
-            end
-        end
-        NUS.profileExportBox = exportBox
-        NUS.profileExportStatusFS = exportStatusFS
-        if exportBtn then
-            exportBtn:HookScript("OnClick", function()
-                if lastExportRefusal then
-                    local msg = lastExportRefusal
-                    lastExportRefusal = nil
-                    if exportBox and exportBox.SetText then exportBox:SetText("") end
-                    if exportStatusFS and exportStatusFS.SetText then exportStatusFS:SetText(msg) end
-                end
-            end)
+        if type(profWidgets) == "table" then
+            NUS.profileExportBox = profWidgets.box
+            NUS.profileExportStatusFS = profWidgets.statusFS
         end
 
         -- P1 / F-1 / M8 / M10: Full-width Restore Backup card with right-aligned button (-16px card inset,
@@ -5798,6 +6620,8 @@ SlashCmdList["NEMUISWAP"] = function(msg)
         NUS:ApplyMode("pvp", ShouldDirectReload())
     elseif msg == "toggle" or msg == "swap" then
         NUS:ToggleMode()
+    elseif msg == "undo" then
+        NUS:UndoStagedSwap()
     elseif msg == "masque" or msg:match("^masque%s+") then
         if ns.MasqueClassColor then
             local sub = msg:match("^masque%s+(.*)$") or ""
@@ -5978,14 +6802,25 @@ ShowCaptureConfirmModal = function(mode, capturable)
                 edgeFile = "Interface\\Buttons\\WHITE8x8",
                 edgeSize = 1,
             })
-            f:SetBackdropColor(0.06, 0.08, 0.12, 0.97)
-            f:SetBackdropBorderColor(cr, cg, cb, 0.80)
+            f:SetBackdropColor(0.063, 0.090, 0.141, 0.97)
+            f:SetBackdropBorderColor(1, 1, 1, 0.14)
         end
+        if UI and UI.ApplyMachinedPlate then
+            UI.ApplyMachinedPlate(f, { 0.063, 0.090, 0.141, 0.97 })
+        end
+        local topRail = f:CreateTexture(nil, "OVERLAY")
+        topRail:SetHeight(2)
+        topRail:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -1)
+        topRail:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -1)
+        topRail:SetColorTexture(cr, cg, cb, 0.85)
+        f.topRail = topRail
 
         local logo = f:CreateTexture(nil, "ARTWORK")
         logo:SetSize(24, 24)
         logo:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -12)
-        logo:SetTexture(MINIMAP_ICON_NEUTRAL)
+        logo:SetTexture(MINIMAP_ICON_NEUTRAL, nil, nil, "TRILINEAR")
+        if logo.SetSnapToPixelGrid then logo:SetSnapToPixelGrid(false) end
+        if logo.SetTexelSnappingBias then logo:SetTexelSnappingBias(0) end
 
         local font = LocaleUIFont()
         local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -6173,6 +7008,7 @@ ShowCaptureConfirmModal = function(mode, capturable)
 
     UpdateModalState()
     f:Show()
+    if UI and UI.RiseFrame then UI.RiseFrame(f, { duration = 0.14 }) end
     return f
 end
 
@@ -6298,14 +7134,25 @@ local function ShowAltQuickApplyCard()
             edgeFile = "Interface\\Buttons\\WHITE8x8",
             edgeSize = 1,
         })
-        f:SetBackdropColor(0.06, 0.08, 0.12, 0.96)
-        f:SetBackdropBorderColor(cr, cg, cb, 0.75)
+        f:SetBackdropColor(0.063, 0.090, 0.141, 0.97)
+        f:SetBackdropBorderColor(1, 1, 1, 0.14)
     end
+    if UI and UI.ApplyMachinedPlate then
+        UI.ApplyMachinedPlate(f, { 0.063, 0.090, 0.141, 0.97 })
+    end
+    local altTopRail = f:CreateTexture(nil, "OVERLAY")
+    altTopRail:SetHeight(2)
+    altTopRail:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -1)
+    altTopRail:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -1)
+    altTopRail:SetColorTexture(cr, cg, cb, 0.85)
+    f.topRail = altTopRail
 
     local logo = f:CreateTexture(nil, "ARTWORK")
     logo:SetSize(24, 24)
     logo:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -12)
-    logo:SetTexture(MINIMAP_ICON_NEUTRAL)
+    logo:SetTexture(MINIMAP_ICON_NEUTRAL, nil, nil, "TRILINEAR")
+    if logo.SetSnapToPixelGrid then logo:SetSnapToPixelGrid(false) end
+    if logo.SetTexelSnappingBias then logo:SetTexelSnappingBias(0) end
 
     local font = LocaleUIFont()
     local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -6365,6 +7212,7 @@ local function ShowAltQuickApplyCard()
 
     altFrame = f
     f:Show()
+    if UI and UI.RiseFrame then UI.RiseFrame(f, { duration = 0.14 }) end
 end
 ns.ShowAltQuickApplyCard = ShowAltQuickApplyCard
 
@@ -6417,14 +7265,25 @@ do
                     edgeFile = "Interface\\Buttons\\WHITE8x8",
                     edgeSize = 1,
                 })
-                f:SetBackdropColor(0.06, 0.08, 0.12, 0.96)
-                f:SetBackdropBorderColor(cr, cg, cb, 0.80)
+                f:SetBackdropColor(0.063, 0.090, 0.141, 0.97)
+                f:SetBackdropBorderColor(1, 1, 1, 0.14)
             end
+            if UI and UI.ApplyMachinedPlate then
+                UI.ApplyMachinedPlate(f, { 0.063, 0.090, 0.141, 0.97 })
+            end
+            local resTopRail = f:CreateTexture(nil, "OVERLAY")
+            resTopRail:SetHeight(2)
+            resTopRail:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -1)
+            resTopRail:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -1)
+            resTopRail:SetColorTexture(cr, cg, cb, 0.85)
+            f.topRail = resTopRail
 
             local logo = f:CreateTexture(nil, "ARTWORK")
             logo:SetSize(24, 24)
             logo:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -12)
-            logo:SetTexture(MINIMAP_ICON_NEUTRAL)
+            logo:SetTexture(MINIMAP_ICON_NEUTRAL, nil, nil, "TRILINEAR")
+            if logo.SetSnapToPixelGrid then logo:SetSnapToPixelGrid(false) end
+            if logo.SetTexelSnappingBias then logo:SetTexelSnappingBias(0) end
 
             local font = LocaleUIFont()
             local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -6546,6 +7405,7 @@ do
         end
 
         f:Show()
+        if UI and UI.RiseFrame then UI.RiseFrame(f, { duration = 0.14 }) end
         return f
     end
 end
@@ -6636,7 +7496,11 @@ if not sharedMediaRegistered then
 end
 NUS:RegisterEvent("PLAYER_LOGIN")
 NUS:RegisterEvent("PLAYER_ENTERING_WORLD")
-NUS:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
+if NUS.RegisterUnitEvent then
+    NUS:RegisterUnitEvent("PLAYER_SPECIALIZATION_CHANGED", "player")
+else
+    NUS:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
+end
 NUS:RegisterEvent("UI_SCALE_CHANGED")
 NUS:RegisterEvent("DISPLAY_SIZE_CHANGED")
 NUS:SetScript("OnEvent", function(self, event, ...)
@@ -6684,8 +7548,10 @@ NUS:SetScript("OnEvent", function(self, event, ...)
         self:ApplyPending()
         if self.db and self.db.pendingSwapToast and not self.db.pendingApply then
             local toastMode = self.db.pendingSwapToast
+            local toastSummary = self.db.pendingSwapSummary
             self.db.pendingSwapToast = nil
-            self:ShowSwapToast(toastMode)
+            self.db.pendingSwapSummary = nil
+            self:ShowSwapToast(toastMode, toastSummary)
         end
         if ns.InstallerOnLogin then
             ns.InstallerOnLogin()
@@ -6702,6 +7568,9 @@ NUS:SetScript("OnEvent", function(self, event, ...)
             local m = pendingMode
             pendingMode = nil
             self:ApplyMode(m, false)
+        elseif self._pendingApplyInCombat then
+            self._pendingApplyInCombat = false
+            self:ApplyPending(editModeLayoutsLoaded)
         end
     elseif event == "PLAYER_SPECIALIZATION_CHANGED" then
         self:HandleRoleChanged(...)
