@@ -48183,11 +48183,11 @@ ns.Data.addons["EnhanceQoL"] = {
 							},
 							["TERTIARY"] = {
 								["anchor"] = {
-									["y"] = -470.0000133514404,
-									["x"] = 753.3333740234375,
+									["y"] = 10,
+									["x"] = -100,
 									["point"] = "TOPLEFT",
 									["relativeFrame"] = "UIParent",
-									["relativePoint"] = "TOPLEFT",
+									["relativePoint"] = "CENTER",
 								},
 								["enabled"] = true,
 								["powerTypeOverrides"] = {

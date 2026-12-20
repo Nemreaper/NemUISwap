@@ -2,6 +2,12 @@
 
 ---
 
+## v12.1.29 — December 20, 2026
+
+- **Aspect-Fit UI Scaling for 16:10 & Narrow Displays:** Added automatic aspect-ratio-aware `uiScale` fitting (floored at Blizzard's native `0.65` CVar minimum) so `16:10` laptops (`1920x1200`, `2560x1600`) and `3:2` displays keep full-width `Chattynator`, centered Action Bars 1–3, `DamageMeter`, and `Focus`/`Party` frames completely clear of overlap (`0.72` in PvP on `16:10`), while leaving `16:9` (`1080p`, `1440p`, `4K`), `21:9`, and `32:9` displays unchanged (`0.80` / `0.65`). Includes an opt-out toggle in Settings, docked/undocked laptop reconciliation on login (respecting manual user scale overrides and deferring out of combat), and accurate Swaps health-dot and pre-swap delta reporting.
+- **Four Pixel-Identical Cross-Aspect Anchor Rebases:** Rebased `Chattynator` to `BOTTOMLEFT`, `NemPvE` `MultiBarLeft` to `BOTTOMLEFT` (eliminating `16:10` Chat and Party collisions at native `0.65`), `MiniAuras` `AllyKickTracker` to `TOPLEFT`, and `EnhanceQoL` `TERTIARY` bar to `CENTER` — zero pixel movement on `16:9`, with safe exact-match one-time migrations for existing installs that preserve user-moved frames.
+- **Narrow-Canvas `Chattynator` Safety Fallback:** Added a narrow-canvas fallback (clamping chat width and compacting tab padding/spacing so `outside_left` tabs never overhang bars) for `4:3` displays or when aspect-fit scaling is opted out, persisted cleanly for verification across monitor changes.
+
 ## v12.1.28 — December 20, 2026
 
 ### TalentLoadoutsEx Snapshot & Unified Update Notifications

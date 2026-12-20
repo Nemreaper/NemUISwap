@@ -40,6 +40,7 @@ local function SetPath(t, path, value)
 end
 
 local pendingLogoutFlats = {}
+local pendingLogoutAnchorPatches = {}
 local logoutFrame = CreateFrame and CreateFrame("Frame")
 if logoutFrame then
     logoutFrame:SetScript("OnEvent", function()
@@ -50,13 +51,27 @@ if logoutFrame then
                 ns.ReplaceContents(Global(var), snapshot)
             end
         end
+        if ns.ApplySVAnchorMigrationRecord then
+            for i = 1, #pendingLogoutAnchorPatches do
+                ns.ApplySVAnchorMigrationRecord(pendingLogoutAnchorPatches[i])
+            end
+        end
     end)
 end
 
 function ns.ClearPendingLogoutFlats()
     wipe(pendingLogoutFlats)
+    wipe(pendingLogoutAnchorPatches)
     if logoutFrame and logoutFrame.UnregisterEvent then
         logoutFrame:UnregisterEvent("PLAYER_LOGOUT")
+    end
+end
+
+function ns.QueuePendingLogoutAnchorPatch(rec)
+    if type(rec) ~= "table" or type(rec.var) ~= "string" or rec.var == "" then return end
+    pendingLogoutAnchorPatches[#pendingLogoutAnchorPatches + 1] = ns.DeepCopy(rec)
+    if logoutFrame and logoutFrame.RegisterEvent then
+        logoutFrame:RegisterEvent("PLAYER_LOGOUT")
     end
 end
 
@@ -74,9 +89,155 @@ function ns.QueuePendingLogoutFlat(var, value)
     end
 end
 
+-- D-4: Narrow-canvas Chattynator fallback safety net.
+-- Pure function shared identically by W.flat.account and W.flat.expect so ns.Verify() stays 0-diff.
+local CHATTYNATOR_BAR_GEOMETRY = {
+    -- NemPvP: Bars 1-3 centered at BOTTOM (width 562 -> half 281), canonical uiScale 0.80.
+    NemPvP = { baseScale = 0.80, barHalfWidth = 281.0, fixedBarLeft = nil },
+    -- NemPvE: MultiBarLeft (0.4) anchored BOTTOMLEFT at center 589.1 (width 74 -> left 552.1);
+    -- MainActionBar (0.0) centered at BOTTOM (width 454 -> half 227), canonical uiScale 0.65.
+    NemPvE = { baseScale = 0.65, barHalfWidth = 227.0, fixedBarLeft = 552.1 },
+}
+local CHATTYNATOR_ASPECT_REF = 16 / 9
+local CHATTYNATOR_MIN_WIDTH = 240
+local CHATTYNATOR_OVERLAP_TRIGGER = 3.0
+
+function ns.ComputeChattynatorAdaptation(profileName, baseProfile, aspect, effectiveScale)
+    if type(baseProfile) ~= "table" then return baseProfile end
+    local geo = CHATTYNATOR_BAR_GEOMETRY[profileName]
+    if not geo then return baseProfile end
+    if type(aspect) ~= "number" or type(effectiveScale) ~= "number"
+        or aspect <= 0 or effectiveScale <= 0 then
+        return baseProfile
+    end
+    if aspect >= CHATTYNATOR_ASPECT_REF - 0.005 then
+        return baseProfile
+    end
+
+    local windows = baseProfile.windows
+    local w1 = type(windows) == "table" and windows[1] or nil
+    local pos = type(w1) == "table" and w1.position or nil
+    local size = type(w1) == "table" and w1.size or nil
+    if type(pos) ~= "table" or type(size) ~= "table" then return baseProfile end
+    local chatX = tonumber(pos[4])
+    local chatW = tonumber(size[1])
+    if not chatX or not chatW then return baseProfile end
+
+    local canvasW = (768.0 / effectiveScale) * aspect
+    local barLeft = (canvasW / 2.0) - geo.barHalfWidth
+    if geo.fixedBarLeft ~= nil and geo.fixedBarLeft < barLeft then
+        barLeft = geo.fixedBarLeft
+    end
+
+    local chatRight = chatX + chatW
+    if chatRight <= barLeft + CHATTYNATOR_OVERLAP_TRIGGER then
+        return baseProfile
+    end
+
+    local clamped = math.max(CHATTYNATOR_MIN_WIDTH, math.floor((barLeft - chatX - 4.0) * 10 + 0.5) / 10)
+    if clamped >= chatW - 1e-4 then
+        return baseProfile
+    end
+
+    -- Whenever D-4 shrinks Chattynator width, always compact tabs to neutralize the +32px outside_left overhang.
+    local adapted = ns.DeepCopy(baseProfile)
+    adapted.windows[1].size[1] = clamped
+    adapted.tab_padding = 16
+    adapted.tab_spacing = 6
+    return adapted
+end
+
+local function GetInstallerSVRef()
+    if type(ns.sv) == "table" then return ns.sv end
+    if type(_G.NemUISwapSV) == "table" and type(_G.NemUISwapSV.installer) == "table" then
+        return _G.NemUISwapSV.installer
+    end
+    return nil
+end
+
+local function RecordChattynatorAdaptation(appliedMap)
+    local inst = GetInstallerSVRef()
+    if not inst then return end
+    inst.chattynatorAdapted = ns.DeepCopy(appliedMap)
+    if type(inst.installed) == "table" then
+        inst.installed.chattynatorAdapted = ns.DeepCopy(appliedMap)
+    end
+end
+
+local function ReadRecordedChattynatorAdaptation()
+    local inst = GetInstallerSVRef()
+    if not inst then return nil end
+    if type(inst.installed) == "table" and type(inst.installed.chattynatorAdapted) == "table" then
+        return inst.installed.chattynatorAdapted
+    end
+    if type(inst.chattynatorAdapted) == "table" then
+        return inst.chattynatorAdapted
+    end
+    return nil
+end
+
+local function ApplyRecordedChattynatorAdaptation(data, recorded)
+    if type(data) ~= "table" or type(data.Profiles) ~= "table" or type(recorded) ~= "table" then
+        return data
+    end
+    if next(recorded) == nil then
+        return data
+    end
+    local copy = nil
+    for pname, rec in pairs(recorded) do
+        local prof = data.Profiles[pname]
+        if type(prof) == "table" and type(rec) == "table"
+            and type(prof.windows) == "table" and type(prof.windows[1]) == "table"
+            and type(prof.windows[1].size) == "table" then
+            if not copy then copy = ns.DeepCopy(data) end
+            local dst = copy.Profiles[pname]
+            if type(rec.width) == "number" then dst.windows[1].size[1] = rec.width end
+            if type(rec.tab_padding) == "number" then dst.tab_padding = rec.tab_padding end
+            if type(rec.tab_spacing) == "number" then dst.tab_spacing = rec.tab_spacing end
+        end
+    end
+    return copy or data
+end
+
+local function AdaptChattynatorConfig(data)
+    if type(data) ~= "table" or type(data.Profiles) ~= "table" then return data, {} end
+    if ns.IsForeverClient and ns.IsForeverClient() then return data, {} end
+    local aspect = ns.GetViewportAspect and ns.GetViewportAspect() or nil
+    if type(aspect) ~= "number" or aspect >= CHATTYNATOR_ASPECT_REF - 0.005 then
+        return data, {}
+    end
+    local copy = nil
+    local applied = {}
+    for pname, geo in pairs(CHATTYNATOR_BAR_GEOMETRY) do
+        local prof = data.Profiles[pname]
+        if type(prof) == "table" then
+            local effStr = ns.ResolveEffectiveUiScale
+                and ns.ResolveEffectiveUiScale(string.format("%.2f", geo.baseScale), aspect)
+                or nil
+            local effScale = tonumber(effStr) or geo.baseScale
+            local adapted = ns.ComputeChattynatorAdaptation(pname, prof, aspect, effScale)
+            if adapted ~= prof then
+                if not copy then copy = ns.DeepCopy(data) end
+                copy.Profiles[pname] = adapted
+                applied[pname] = {
+                    width = adapted.windows[1].size[1],
+                    tab_padding = adapted.tab_padding,
+                    tab_spacing = adapted.tab_spacing,
+                }
+            end
+        end
+    end
+    return copy or data, applied
+end
+
 W.flat = {
     account = function(var, data, entry)
         entry = entry or {}
+        if var == "CHATTYNATOR_CONFIG" then
+            local adaptedData, appliedMap = AdaptChattynatorConfig(data)
+            data = adaptedData
+            RecordChattynatorAdaptation(appliedMap)
+        end
         local t = _G[var]
         if type(t) ~= "table" then
             t = ns.DeepCopy(data)
@@ -117,7 +278,17 @@ W.flat = {
             end
         end
     end,
-    expect = function(var, data) return data, _G[var] end,
+    expect = function(var, data)
+        if var == "CHATTYNATOR_CONFIG" then
+            local recorded = ReadRecordedChattynatorAdaptation()
+            if recorded ~= nil then
+                data = ApplyRecordedChattynatorAdaptation(data, recorded)
+            else
+                data = AdaptChattynatorConfig(data)
+            end
+        end
+        return data, _G[var]
+    end,
 }
 
 local function ResolveTalentLoadoutsMode(options)

@@ -626,7 +626,8 @@ end
 
 -- O7: Exact-match one-time anchor migration for existing NemPvE / NemPvP installs.
 -- Pure table edit passed to C_EditMode.SaveLayouts (zero frame mutation, zero taint).
-local ANCHOR_MATCH_EPSILON = 0.1
+-- +1e-6 cushion prevents IEEE-754 decimal-boundary misses (e.g. |-789.9 - -790| = 0.10000000000002274).
+local ANCHOR_MATCH_EPSILON = 0.1 + 1e-6
 
 local function AnchorMatchesOld(anchorInfo, old)
     if type(anchorInfo) ~= "table" or type(old) ~= "table" then return false end
@@ -1596,6 +1597,199 @@ function ns.MigrateExistingEditModeLayouts(migrationsByName, migrationVersion)
 end
 ns.MigrateInstalledEditModeLayouts = ns.MigrateExistingEditModeLayouts
 
+-- ============================================================
+-- Exact-Match SavedVariables Anchor Migrations (A1/A3/A4)
+-- ============================================================
+local function IsPackInstalledForSVMigration(sv)
+    if type(sv) ~= "table" or type(sv.installed) ~= "table" then return false end
+    if sv.installed.account == false then return false end
+    return sv.installed.account == true or sv.installed.version ~= nil
+end
+
+local function WalkPathTable(root, path)
+    local cur = root
+    if type(cur) ~= "table" or type(path) ~= "table" then return nil end
+    for i = 1, #path do
+        cur = cur[path[i]]
+        if type(cur) ~= "table" then return nil end
+    end
+    return cur
+end
+
+local function WalkPathValue(root, path)
+    local cur = root
+    if type(cur) ~= "table" or type(path) ~= "table" or #path == 0 then return nil end
+    for i = 1, #path do
+        if type(cur) ~= "table" then return nil end
+        cur = cur[path[i]]
+    end
+    return cur
+end
+
+local function SVAnchorConditionMatches(root, cond)
+    if cond == nil then return true end
+    if type(cond) ~= "table" or type(cond.path) ~= "table" then return false end
+    return WalkPathValue(root, cond.path) == cond.equals
+end
+
+local function SVAnchorMatchesOld(node, kind, old)
+    if type(node) ~= "table" or type(old) ~= "table" then return false end
+    if kind == "point_array" then
+        local rel = node[2] or "UIParent"
+        return node[1] == old[1]
+            and rel == old[2]
+            and node[3] == old[3]
+            and type(node[4]) == "number"
+            and type(node[5]) == "number"
+            and math.abs(node[4] - old[4]) <= ANCHOR_MATCH_EPSILON
+            and math.abs(node[5] - old[5]) <= ANCHOR_MATCH_EPSILON
+    elseif kind == "eqol_anchor" then
+        local rel = node.relativeFrame or "UIParent"
+        return node.point == old.point
+            and rel == old.relativeFrame
+            and node.relativePoint == old.relativePoint
+            and type(node.x) == "number"
+            and type(node.y) == "number"
+            and math.abs(node.x - old.x) <= ANCHOR_MATCH_EPSILON
+            and math.abs(node.y - old.y) <= ANCHOR_MATCH_EPSILON
+    elseif kind == "miniauras_module" then
+        local rel = node.RelativeTo or "UIParent"
+        local off = node.Offset
+        return node.Point == old.Point
+            and rel == old.RelativeTo
+            and node.RelativePoint == old.RelativePoint
+            and type(off) == "table"
+            and type(off.X) == "number"
+            and type(off.Y) == "number"
+            and math.abs(off.X - old.X) <= ANCHOR_MATCH_EPSILON
+            and math.abs(off.Y - old.Y) <= ANCHOR_MATCH_EPSILON
+    end
+    return false
+end
+
+local function ApplySVAnchorNew(node, kind, newVal)
+    if type(node) ~= "table" or type(newVal) ~= "table" then return false end
+    if kind == "point_array" then
+        node[1] = newVal[1]
+        node[2] = newVal[2]
+        node[3] = newVal[3]
+        node[4] = newVal[4]
+        node[5] = newVal[5]
+        return true
+    elseif kind == "eqol_anchor" then
+        node.point = newVal.point
+        node.relativeFrame = newVal.relativeFrame
+        node.relativePoint = newVal.relativePoint
+        node.x = newVal.x
+        node.y = newVal.y
+        return true
+    elseif kind == "miniauras_module" then
+        node.Point = newVal.Point
+        node.RelativeTo = newVal.RelativeTo
+        node.RelativePoint = newVal.RelativePoint
+        if type(node.Offset) ~= "table" then node.Offset = {} end
+        node.Offset.X = newVal.X
+        node.Offset.Y = newVal.Y
+        return true
+    end
+    return false
+end
+
+function ns.ApplySVAnchorMigrationRecord(rec)
+    if type(rec) ~= "table" or type(rec.var) ~= "string" then return false end
+    local root = _G[rec.var]
+    if type(root) ~= "table" then return false end
+    if rec.when ~= nil and not SVAnchorConditionMatches(root, rec.when) then return false end
+    local node = WalkPathTable(root, rec.path)
+    if not node then return false end
+    if not SVAnchorMatchesOld(node, rec.kind, rec.old) then return false end
+    return ApplySVAnchorNew(node, rec.kind, rec.new)
+end
+
+local function StampSVAnchorMigrationVersion(sv, migVer)
+    if migVer == nil or type(sv) ~= "table" then return end
+    sv.svAnchorMigrationVersion = migVer
+    if type(sv.installed) == "table" then
+        sv.installed.svAnchorMigrationVersion = migVer
+    end
+end
+
+function ns.MigrateExistingSVAnchors(migrations, migrationVersion)
+    if ns.IsForeverClient and ns.IsForeverClient() then return 0, "forever" end
+    if ns.IsSourceAccount and ns.IsSourceAccount() then return 0, "source account" end
+    local meta = ns.Data and ns.Data.meta or {}
+    migrations = migrations or meta.svAnchorMigrations
+    if type(migrations) ~= "table" or #migrations == 0 then
+        return 0, "no_migrations"
+    end
+    local sv = ns.sv or GetInstallerSV()
+    if not IsPackInstalledForSVMigration(sv) then
+        return 0, "not_installed"
+    end
+    local migVer = migrationVersion or meta.svAnchorMigrationVersion or meta.version
+    local installedMigVer = type(sv.installed) == "table" and sv.installed.svAnchorMigrationVersion or nil
+    if migrationVersion == nil and migVer ~= nil
+        and (sv.svAnchorMigrationVersion == migVer or installedMigVer == migVer) then
+        return 0, "already_migrated"
+    end
+
+    if type(sv.svAnchorMigratedVars) ~= "table" then sv.svAnchorMigratedVars = {} end
+    local verKey = tostring(migVer or "default")
+    if type(sv.svAnchorMigratedVars[verKey]) ~= "table" then
+        sv.svAnchorMigratedVars[verKey] = {}
+    end
+    local doneVars = sv.svAnchorMigratedVars[verKey]
+
+    local byVar = {}
+    local varOrder = {}
+    for _, rec in ipairs(migrations) do
+        if type(rec) == "table" and type(rec.var) == "string" and rec.var ~= "" then
+            if not byVar[rec.var] then
+                byVar[rec.var] = {}
+                varOrder[#varOrder + 1] = rec.var
+            end
+            byVar[rec.var][#byVar[rec.var] + 1] = rec
+        end
+    end
+
+    local totalChanged = 0
+    local anyUnloaded = false
+    for _, var in ipairs(varOrder) do
+        if not doneVars[var] then
+            if type(_G[var]) ~= "table" then
+                anyUnloaded = true
+            else
+                for _, rec in ipairs(byVar[var]) do
+                    if ns.ApplySVAnchorMigrationRecord(rec) then
+                        totalChanged = totalChanged + 1
+                        -- Exact-match PLAYER_LOGOUT safety net: if Chattynator OnSizeChanged
+                        -- calls SavePosition() and reverts the SV back to old before logout,
+                        -- re-apply new at PLAYER_LOGOUT while preserving any user-moved position.
+                        if ns.QueuePendingLogoutAnchorPatch then
+                            ns.QueuePendingLogoutAnchorPatch(rec)
+                        end
+                    end
+                end
+                doneVars[var] = true
+            end
+        end
+    end
+
+    if not anyUnloaded then
+        StampSVAnchorMigrationVersion(sv, migVer)
+        sv.svAnchorMigratedVars[verKey] = nil
+        if next(sv.svAnchorMigratedVars) == nil then
+            sv.svAnchorMigratedVars = nil
+        end
+    end
+    if totalChanged > 0 then
+        ns.Log("install", "SV anchor migration updated %d anchor(s) (complete=%s)",
+            totalChanged, tostring(not anyUnloaded))
+    end
+    return totalChanged, anyUnloaded and "partial_unloaded" or nil
+end
+ns.MigrateInstalledSVAnchors = ns.MigrateExistingSVAnchors
+
 function ns.Install(selectedAddons, options, targetMode, installMeta)
     local isResumed = type(installMeta) == "table" and installMeta.resumed == true
     local sv = ns.sv or GetInstallerSV()
@@ -1855,6 +2049,16 @@ function ns.Install(selectedAddons, options, targetMode, installMeta)
         and (ns.Data.meta.editModeMigrationVersion or ns.Data.meta.version))
         or (prevInstalled and prevInstalled.editModeMigrationVersion)
         or sv.editModeMigrationVersion
+    local recordedSVMigVer = (not options.profileUpdateOnly and ns.Data and ns.Data.meta
+        and ns.Data.meta.svAnchorMigrationVersion)
+        or (prevInstalled and prevInstalled.svAnchorMigrationVersion)
+        or sv.svAnchorMigrationVersion
+    if not options.profileUpdateOnly and recordedSVMigVer ~= nil then
+        sv.svAnchorMigrationVersion = recordedSVMigVer
+    end
+    local recordedChatAdapted = (type(sv.chattynatorAdapted) == "table" and ns.DeepCopy(sv.chattynatorAdapted))
+        or (prevInstalled and type(prevInstalled.chattynatorAdapted) == "table" and ns.DeepCopy(prevInstalled.chattynatorAdapted))
+        or nil
     sv.installed = {
         version = ns.Data.meta and ns.Data.meta.version,
         at = time(),
@@ -1863,6 +2067,8 @@ function ns.Install(selectedAddons, options, targetMode, installMeta)
         profileVersions = ns.DeepCopy(sv.appliedVersions),
         talentLoadoutsMode = recordedTlxMode,
         editModeMigrationVersion = recordedMigVer,
+        svAnchorMigrationVersion = recordedSVMigVer,
+        chattynatorAdapted = recordedChatAdapted,
     }
 
     -- B4: Keep prior dismissal intact for any un-applied updates that were already dismissed;
@@ -2139,6 +2345,7 @@ function ns.Restore()
         end
         local accSV = GetInstallerSV()
         accSV.installed = nil
+        accSV.chattynatorAdapted = nil
         accSV.appliedVersions = {}
         accSV.dismissedUpdateFingerprint = nil
         if type(_G.NemUISwapSV) == "table" and type(_G.NemUISwapSV.prefs) == "table" then
@@ -2507,3 +2714,5 @@ ns.Installer.DismissProfileUpdates = function(self) return ns.DismissProfileUpda
 ns.Installer.MigrateEditModeLayout = function(self, info, migs) return ns.MigrateEditModeLayout(info, migs) end
 ns.Installer.MigrateExistingEditModeLayouts = function(self, migs, ver) return ns.MigrateExistingEditModeLayouts(migs, ver) end
 ns.Installer.MigrateInstalledEditModeLayouts = function(self, migs, ver) return ns.MigrateExistingEditModeLayouts(migs, ver) end
+ns.Installer.MigrateExistingSVAnchors = function(self, migs, ver) return ns.MigrateExistingSVAnchors(migs, ver) end
+ns.Installer.MigrateInstalledSVAnchors = function(self, migs, ver) return ns.MigrateExistingSVAnchors(migs, ver) end

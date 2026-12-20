@@ -883,6 +883,9 @@ local t = {
     ["Edit Mode layouts are already up to date."] = "편집 모드 배치가 이미 최신 상태입니다.",
     ["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."] = "해상도 정렬을 위해 수정되지 않은 편집 모드 기준점 %d개를 업데이트했습니다(사용자 수정 사항 유지).",
     ["UI & Gameplay CVars"] = "UI 및 게임플레이 CVar",
+    ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "좁은 화면 비율 맞춤 UI 크기 (16:10 / 3:2)",
+    ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "16:9보다 좁은 화면(예: 16:10 노트북 0.72, 하한 0.65)에서 행동 단축바와 대화창이 겹치지 않도록 UI 크기를 자동으로 조정합니다. 16:9, 21:9, 32:9에서는 변경되지 않습니다.",
+    ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "해상도 정렬을 위해 수정되지 않은 애드온 기준점 %d개를 업데이트했습니다(사용자 수정 사항 유지).",
 }
 
 L:RegisterLocale("koKR", t)

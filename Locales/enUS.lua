@@ -922,6 +922,10 @@ local t = {
     ["Edit Mode layouts are already up to date."] = "Edit Mode layouts are already up to date.",
     ["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."] = "Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved).",
     ["UI & Gameplay CVars"] = "UI & Gameplay CVars",
+    -- Aspect-fit UI Scale & SV anchor migrations
+    ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "Aspect-fit UI Scale on narrow screens (16:10 / 3:2)",
+    ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9.",
+    ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved).",
 }
 
 L:SetDefaultStrings(t)

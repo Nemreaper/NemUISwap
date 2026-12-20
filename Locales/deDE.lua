@@ -883,6 +883,9 @@ local t = {
     ["Edit Mode layouts are already up to date."] = "Bearbeitungsmodus-Layouts sind bereits aktuell.",
     ["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."] = "%d unveränderte Bearbeitungsmodus-Anker für Auflösungen angepasst (deine Änderungen blieben erhalten).",
     ["UI & Gameplay CVars"] = "UI- & Gameplay-CVars",
+    ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "UI-Skalierung an schmale Bildschirme anpassen (16:10 / 3:2)",
+    ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "Passt die UI-Skalierung auf Bildschirmen schmaler als 16:9 automatisch an (z. B. 0,72 auf 16:10-Laptops, Minimum 0,65), damit Leisten und Chat sich nicht überlappen. Unverändert bei 16:9, 21:9 und 32:9.",
+    ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "%d unveränderte Addon-Anker für Auflösungen angepasst (deine Änderungen blieben erhalten).",
 }
 
 L:RegisterLocale("deDE", t)

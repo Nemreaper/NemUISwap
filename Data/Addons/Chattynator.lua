@@ -866,11 +866,11 @@ ns.Data.addons["Chattynator"] = {
 									},
 								},
 								["position"] = {
-									[1] = "TOPLEFT",
+									[1] = "BOTTOMLEFT",
 									[2] = "UIParent",
-									[3] = "TOPLEFT",
-									[4] = 11.9995813369751,
-									[5] = -789.9983520507812,
+									[3] = "BOTTOMLEFT",
+									[4] = 12,
+									[5] = 2,
 								},
 							},
 						},
@@ -900,11 +900,11 @@ ns.Data.addons["Chattynator"] = {
 						["windows"] = {
 							[1] = {
 								["position"] = {
-									[1] = "TOPLEFT",
+									[1] = "BOTTOMLEFT",
 									[2] = "UIParent",
-									[3] = "TOPLEFT",
+									[3] = "BOTTOMLEFT",
 									[4] = 0,
-									[5] = -928.2001342773438,
+									[5] = 0,
 								},
 								["tabs"] = {
 									[1] = {

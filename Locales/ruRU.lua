@@ -883,6 +883,9 @@ local t = {
     ["Edit Mode layouts are already up to date."] = "Макеты режима редактирования уже актуальны.",
     ["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."] = "Обновлено %d нетронутых привязок режима редактирования для всех разрешений (ваши правки сохранены).",
     ["UI & Gameplay CVars"] = "CVar интерфейса и игры",
+    ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "Подгонять масштаб интерфейса под узкие экраны (16:10 / 3:2)",
+    ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "Автоматически подстраивает масштаб интерфейса на экранах уже 16:9 (напр. 0.72 на ноутбуках 16:10, минимум 0.65), чтобы панели и чат не перекрывались. Без изменений на 16:9, 21:9 и 32:9.",
+    ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "Обновлено %d нетронутых привязок аддонов для всех разрешений (ваши правки сохранены).",
 }
 
 L:RegisterLocale("ruRU", t)

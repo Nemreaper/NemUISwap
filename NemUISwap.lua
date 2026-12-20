@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.28"
+local NUS_VERSION = "v12.1.29"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -65,6 +65,7 @@ local ACCOUNT_DEFAULTS = {
         showMinimap          = true,
         confirmReload        = false,
         masqueClassColor     = false,
+        aspectFitUiScale     = true,
     },
 }
 
@@ -849,6 +850,24 @@ function NUS:TryAutoMigrateEditModeLayouts()
     return changed, err
 end
 
+function NUS:TryAutoMigrateSVAnchors()
+    if ns.IsForeverClient and ns.IsForeverClient() then return 0, "forever" end
+    if ns.IsSourceAccount and ns.IsSourceAccount() then return 0, "source account" end
+    local migrateFn = (ns.Installer and ns.Installer.MigrateInstalledSVAnchors)
+        and function() return ns.Installer:MigrateInstalledSVAnchors() end
+        or ns.MigrateInstalledSVAnchors or ns.MigrateExistingSVAnchors
+    if not migrateFn then return 0, "unavailable" end
+    local changed, err = migrateFn()
+    if type(changed) == "number" and changed > 0 then
+        print(PREFIX .. string_format(
+            L["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."]
+            or "Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved).",
+            changed))
+        DiagLog("install", "auto-migrated %d untouched SV anchor(s)", changed)
+    end
+    return changed, err
+end
+
 function NUS:RunManualEditModeMigration()
     if ns.IsForeverClient and ns.IsForeverClient() then
         print(PREFIX .. (L["Edit Mode layouts are already up to date."] or "Edit Mode layouts are already up to date."))
@@ -1367,17 +1386,138 @@ local function GetPath(path)
     return tbl[parts[#parts]]
 end
 
+-- Aspect-fit UI Scale constants & helpers (packed in one table to stay well under Lua 5.1's 200-local cap).
+local ASPECT = {
+    REF           = 16 / 9,
+    TOLERANCE     = 0.005,
+    MIN_CLAMP     = 1.25,
+    MAX_CLAMP     = 4.0,
+    UISCALE_FLOOR = 0.65,
+    MATCH_EPSILON = 0.005,
+}
+
+function NUS:GetViewportAspect()
+    local w, h
+    local getPhysSize = _G.GetPhysicalScreenSize
+    if type(getPhysSize) == "function" then
+        local ok, pw, ph = pcall(getPhysSize)
+        if ok and not IsSecretValue(pw) and not IsSecretValue(ph)
+            and type(pw) == "number" and type(ph) == "number" and pw > 0 and ph > 0 then
+            w, h = pw, ph
+        end
+    end
+    if not w and UIParent and type(UIParent.GetSize) == "function" then
+        local ok, uw, uh = pcall(UIParent.GetSize, UIParent)
+        if ok and not IsSecretValue(uw) and not IsSecretValue(uh)
+            and type(uw) == "number" and type(uh) == "number" and uw > 0 and uh > 0 then
+            w, h = uw, uh
+        end
+    end
+    if not w or not h then
+        return nil
+    end
+    local ratio = w / h
+    if ratio < ASPECT.MIN_CLAMP then ratio = ASPECT.MIN_CLAMP end
+    if ratio > ASPECT.MAX_CLAMP then ratio = ASPECT.MAX_CLAMP end
+    return ratio
+end
+
+function NUS:IsAspectFitUiScaleEnabled()
+    if ns.IsForeverClient and ns.IsForeverClient() then return false end
+    local sv = _G.NemUISwapSV
+    if type(sv) == "table" and sv.aspectFitUiScale == false then return false end
+    return ns.GetPrefs().aspectFitUiScale ~= false
+end
+
+function NUS:ResolveEffectiveUiScale(baseValue, aspectOverride)
+    local base = tonumber(baseValue)
+    if not base or base <= 0 then
+        return baseValue
+    end
+    if not self:IsAspectFitUiScaleEnabled() then
+        return tostring(baseValue)
+    end
+    local aspect = aspectOverride
+    if aspect == nil then
+        aspect = self:GetViewportAspect()
+    end
+    if type(aspect) ~= "number" or aspect <= 0 then
+        -- Fail-closed on UNKNOWN viewport aspect: preserve canonical baseScale unchanged.
+        return tostring(baseValue)
+    end
+    if aspect < ASPECT.MIN_CLAMP then aspect = ASPECT.MIN_CLAMP end
+    if aspect > ASPECT.MAX_CLAMP then aspect = ASPECT.MAX_CLAMP end
+    if aspect >= ASPECT.REF - ASPECT.TOLERANCE then
+        return tostring(baseValue)
+    end
+    local scaled = math.floor((base * (aspect / ASPECT.REF)) * 100 + 0.5) / 100
+    local eff = math_max(ASPECT.UISCALE_FLOOR, math_min(base, scaled))
+    return string_format("%.2f", eff)
+end
+
+function ASPECT.EffectiveTargetValue(t, rawVal)
+    if type(t) == "table" and t.type == "cvar" and t.cvar == "uiScale"
+        and type(rawVal) == "string" and rawVal ~= "" then
+        return tostring(NUS:ResolveEffectiveUiScale(rawVal))
+    end
+    return rawVal
+end
+
+function ASPECT.ValuesMatchForTarget(t, live, expected)
+    if live == nil or expected == nil then return false end
+    if type(t) == "table" and t.type == "cvar" and t.cvar == "uiScale" then
+        local ln, en = tonumber(live), tonumber(expected)
+        if ln and en then
+            return math.abs(ln - en) <= ASPECT.MATCH_EPSILON
+        end
+    end
+    return tostring(live) == tostring(expected)
+end
+
+function ASPECT.FormatLiveTargetValue(t, live)
+    if type(t) == "table" and t.type == "cvar" and t.cvar == "uiScale" then
+        local ln = tonumber(live)
+        if ln then return string_format("%.2f", ln) end
+    end
+    return tostring(live)
+end
+
+function ASPECT.CaptureTargetCvarValue(t, mode, rawLive)
+    if type(t) == "table" and t.cvar == "uiScale" then
+        local existing = t[mode]
+        if type(existing) == "string" and existing ~= "" then
+            local eff = ASPECT.EffectiveTargetValue(t, existing)
+            if ASPECT.ValuesMatchForTarget(t, rawLive, eff) then
+                return existing
+            end
+        end
+        local ln = tonumber(rawLive)
+        if ln then return string_format("%.2f", ln) end
+    end
+    return tostring(rawLive)
+end
+
+ns.GetViewportAspect = function() return NUS:GetViewportAspect() end
+ns.ResolveEffectiveUiScale = function(baseValue, aspectOverride)
+    return NUS:ResolveEffectiveUiScale(baseValue, aspectOverride)
+end
+
 local function SetCVarValue(cvar, value)
     if type(cvar) ~= "string" or cvar == "" then return false, "no cvar" end
+    local appliedValue = tostring(value)
     if cvar == "uiScale" then
+        appliedValue = tostring(NUS:ResolveEffectiveUiScale(value))
         local called, enabled = pcall(C_CVar.SetCVar, "useUiScale", "1")   -- uiScale requires useUiScale.
         if not called then return false, tostring(enabled) end
         if enabled == false then return false, "SetCVar failed: useUiScale" end
     end
-    local called, ok = pcall(C_CVar.SetCVar, cvar, tostring(value))
+    local called, ok = pcall(C_CVar.SetCVar, cvar, appliedValue)
     if not called then return false, tostring(ok) end
     if ok == false then return false, "SetCVar failed: " .. cvar end
-    return true
+    if cvar == "uiScale" and type(_G.NemUISwapSV) == "table" then
+        _G.NemUISwapSV.lastManagedUiScale = appliedValue
+    end
+    return true, appliedValue
 end
 
 local function SetSamProfile(setName)
@@ -1593,8 +1733,8 @@ local function ApplyTarget(t, mode)
             tostring(t.label or t.type), modeLabel), false, true
     end
     if t.type == "cvar" then
-        local ok, err = SetCVarValue(t.cvar, value)
-        return ok, ok and string_format("%s = %s", t.cvar, tostring(value)) or err
+        local ok, appliedOrErr = SetCVarValue(t.cvar, value)
+        return ok, ok and string_format("%s = %s", t.cvar, tostring(appliedOrErr)) or appliedOrErr
     elseif t.type == "global" then
         -- An existing profileKeys target writes the pointer behind the addon's back. If AceDB
         -- is actually holding that database, switch it through the library instead so the
@@ -2483,7 +2623,9 @@ function NUS:ApplyMode(mode, reloadNow)
                     DiagLog("swap", "phase1 skip %s [%s]: blank value for %s", tostring(t.label), tostring(t.type), modeLabel)
                 else
                     hasDeferred = true
-                    local deferredValue = tostring(deferredVal)
+                    local deferredValue = (t.type == "cvar" and t.cvar == "uiScale")
+                        and tostring(self:ResolveEffectiveUiScale(deferredVal))
+                        or tostring(deferredVal)
                     lines[#lines + 1] = string_format(L["  %s = %s |cff888888(on reload)|r"], t.label, deferredValue)
                     DiagLog("swap", "defer %s [%s] = %s", tostring(t.label), tostring(t.type), deferredValue)
                 end
@@ -3815,6 +3957,91 @@ local function TargetValueExists(t, val)
     return true, nil
 end
 
+-- Login-only docked <-> undocked aspect-fit reconciliation (never fires live on DISPLAY_SIZE_CHANGED).
+function NUS:ReconcileAspectFitUiScale()
+    if ns.IsForeverClient and ns.IsForeverClient() then return false, "forever" end
+    if not self:IsAspectFitUiScaleEnabled() then return false, "disabled" end
+    if not self.db then return false, "no_db" end
+    local curMode = self.db.currentMode
+    if curMode ~= "pve" and curMode ~= "pvp" then return false, "no_mode" end
+    if self.db.pendingApply then return false, "pending_apply" end
+
+    local targets = self:GetTargets()
+    if type(targets) ~= "table" then return false, "no_targets" end
+    local scaleTarget
+    for _, t in ipairs(targets) do
+        if type(t) == "table" and t.enabled and t.type == "cvar" and t.cvar == "uiScale" then
+            scaleTarget = t
+            break
+        end
+    end
+    if not scaleTarget then return false, "no_uiscale_target" end
+
+    local baseVal = ResolveValue(scaleTarget, curMode)
+    local baseNum = tonumber(baseVal)
+    if not baseNum or baseNum <= 0 then return false, "no_base_value" end
+
+    if not (C_CVar and C_CVar.GetCVar) then return false, "no_cvar_api" end
+    local okUse, useScale = pcall(C_CVar.GetCVar, "useUiScale")
+    if not okUse or IsSecretValue(useScale) or tostring(useScale) ~= "1" then
+        return false, "useUiScale_off"
+    end
+    local okLive, liveRaw = pcall(C_CVar.GetCVar, "uiScale")
+    if not okLive or IsSecretValue(liveRaw) then return false, "unknown_live" end
+    local liveNum = tonumber(liveRaw)
+    if not liveNum then return false, "unknown_live" end
+
+    local aspect = self:GetViewportAspect()
+    if type(aspect) ~= "number" then
+        -- Fail-closed on UNKNOWN viewport dimensions: never overwrite an already-fitted live scale.
+        return false, "unknown_aspect"
+    end
+
+    local effective = self:ResolveEffectiveUiScale(baseVal, aspect)
+    local effNum = tonumber(effective)
+    if not effNum then return false, "invalid_effective" end
+
+    local sv = _G.NemUISwapSV
+    local lastManaged = type(sv) == "table" and tonumber(sv.lastManagedUiScale) or nil
+    local canReconcile
+    if lastManaged ~= nil then
+        -- Once a managed scale is recorded, ownership requires live to still match it;
+        -- any manual change (even if it happens to equal effective on another display) stays user-owned.
+        canReconcile = (math.abs(liveNum - lastManaged) <= ASPECT.MATCH_EPSILON)
+    else
+        -- First-upgrade bootstrap (no lastManagedUiScale recorded yet): allow canonical baseNum or effective.
+        canReconcile = (math.abs(liveNum - baseNum) <= ASPECT.MATCH_EPSILON)
+            or (math.abs(liveNum - effNum) <= ASPECT.MATCH_EPSILON)
+    end
+    if not canReconcile then
+        return false, "user_override"
+    end
+
+    if math.abs(liveNum - effNum) <= ASPECT.MATCH_EPSILON then
+        if type(sv) == "table" then
+            sv.lastManagedUiScale = effective
+        end
+        return false, "already_synced"
+    end
+
+    if InCombatLockdown and InCombatLockdown() then
+        self._pendingUiScaleReconcile = true
+        self:RegisterEvent("PLAYER_REGEN_ENABLED")
+        DiagLog("swap", "ReconcileAspectFitUiScale deferred until combat ends")
+        return false, "in_combat_deferred"
+    end
+    self._pendingUiScaleReconcile = false
+
+    local ok, appliedOrErr = SetCVarValue("uiScale", baseVal)
+    if not ok then
+        DiagLog("swap", "ReconcileAspectFitUiScale failed: %s", tostring(appliedOrErr))
+        return false, tostring(appliedOrErr)
+    end
+    DiagLog("swap", "ReconcileAspectFitUiScale %s -> %s (mode=%s)",
+        string_format("%.2f", liveNum), tostring(appliedOrErr), curMode)
+    return true, appliedOrErr
+end
+
 -- M4: Out-of-combat per-row validation (ok = green, drift = amber, missing = red, neutral = gray).
 function OPT.EvaluateTargetHealth(t)
     if type(t) ~= "table" or not t.enabled or InCombatLockdown() then
@@ -3839,20 +4066,21 @@ function OPT.EvaluateTargetHealth(t)
 
     local curMode = NUS.db and NUS.db.currentMode
     if curMode == "pve" or curMode == "pvp" then
-        local expected = ResolveValue(t, curMode)
+        local expected = ASPECT.EffectiveTargetValue(t, ResolveValue(t, curMode))
         if type(expected) == "string" and expected ~= "" then
             local key = (t.type == "cvar" and t.cvar) or (t.type == "acedb" and t.sv) or t.path
             local live = CaptureCurrent(t.type, key)
-            if live ~= nil and tostring(live) ~= tostring(expected) then
+            if live ~= nil and not ASPECT.ValuesMatchForTarget(t, live, expected) then
                 return "drift", string_format(
                     L["Live value '%s' differs from active %s target '%s'"]
                         or "Live value '%s' differs from active %s target '%s'",
-                    tostring(live), curMode:upper(), tostring(expected))
+                    ASPECT.FormatLiveTargetValue(t, live), curMode:upper(), tostring(expected))
             end
         end
     end
     return "ok", L["Valid and matches active mode"] or "Valid and matches active mode"
 end
+ns.EvaluateTargetHealth = OPT.EvaluateTargetHealth
 
 -- M1: Pre-swap live delta preview (out-of-combat only; zero polling, zero mutation).
 function NUS:ComputeSwapDelta(mode)
@@ -3864,10 +4092,11 @@ function NUS:ComputeSwapDelta(mode)
     local changes, missing, unchanged = {}, {}, 0
     for _, t in ipairs(targets) do
         if type(t) == "table" and t.enabled then
-            local desired = ResolveValue(t, mode)
+            local rawDesired = ResolveValue(t, mode)
+            local desired = ASPECT.EffectiveTargetValue(t, rawDesired)
             if type(desired) == "string" and desired ~= "" then
                 local label = (t.label and L[t.label]) or tostring(t.label or t.type)
-                local exists, missReason = TargetValueExists(t, desired)
+                local exists, missReason = TargetValueExists(t, rawDesired)
                 if not exists then
                     missing[#missing + 1] = string_format("! %s: %s", label, tostring(missReason))
                 elseif t.type == "addonSet" and ns.NemAddonManager and ns.NemAddonManager.ResolveEffectiveAddons then
@@ -3900,8 +4129,8 @@ function NUS:ComputeSwapDelta(mode)
                     local live = CaptureCurrent(t.type, key)
                     if live == nil then
                         changes[#changes + 1] = string_format("%s: -> %s", label, tostring(desired))
-                    elseif tostring(live) ~= tostring(desired) then
-                        changes[#changes + 1] = string_format("%s: %s -> %s", label, tostring(live), tostring(desired))
+                    elseif not ASPECT.ValuesMatchForTarget(t, live, desired) then
+                        changes[#changes + 1] = string_format("%s: %s -> %s", label, ASPECT.FormatLiveTargetValue(t, live), tostring(desired))
                     else
                         unchanged = unchanged + 1
                     end
@@ -4070,7 +4299,7 @@ function NUS:CaptureCurrentUIAsMode(mode, selectedTargets)
             elseif t.type == "cvar" then
                 local val = CaptureCurrent("cvar", t.cvar)
                 if val ~= nil and val ~= "" then
-                    t[mode] = tostring(val)
+                    t[mode] = ASPECT.CaptureTargetCvarValue(t, mode, val)
                     captured = true
                 end
             else
@@ -5394,11 +5623,18 @@ function NUS:BuildOptionsPanel()
             { key = "promptOnNewAlt",       label = L["Prompt on New Alt (when Nem UI pack is installed)"] or "Prompt on New Alt (when Nem UI pack is installed)" },
             { key = "promptOnRoleChange",   label = L["Prompt on Role Change (Healer override)"] or "Prompt on Role Change (Healer override)" },
             { key = "promptOnInstanceSwap", label = L["Prompt on Instance Entry (wrong PvE/PvP mode)"] or "Prompt on Instance Entry (wrong PvE/PvP mode)" },
+            {
+                key = "aspectFitUiScale",
+                label = L["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"]
+                    or "Aspect-fit UI Scale on narrow screens (16:10 / 3:2)",
+                tooltip = L["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."]
+                    or "Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9.",
+            },
         }
 
-        local rowStep = 30
+        local rowStep = 25
         local bodyH = (#entries * rowStep) + 32
-        -- P1: Full-width card body so all 5 preference rows + Preview Toast action stretch cleanly
+        -- P1: Full-width card body so all 6 preference rows + Preview Toast action stretch cleanly without scrolling
         local card = OPT.MakeFlatOrLegacyCard(content, {
             title  = L["Preferences"] or "Preferences",
             height = 38 + bodyH + 14,
@@ -5412,7 +5648,7 @@ function NUS:BuildOptionsPanel()
         local py = 0
         for _, item in ipairs(entries) do
             local row = CreateFrame("Frame", nil, body, BackdropTemplateMixin and "BackdropTemplate" or nil)
-            row:SetHeight(26)
+            row:SetHeight(23)
             row:SetPoint("TOPLEFT",  body, "TOPLEFT",  4, py)
             row:SetPoint("TOPRIGHT", body, "TOPRIGHT", -4, py)
             if UI and UI.ApplyMachinedPlate then
@@ -5429,10 +5665,19 @@ function NUS:BuildOptionsPanel()
                     width  = 32,
                     height = 17,
                     get    = function()
+                        if prefKey == "aspectFitUiScale" then
+                            return NUS:IsAspectFitUiScaleEnabled()
+                        end
                         return ns.GetPrefs()[prefKey] and true or false
                     end,
                     set    = function(checked)
                         ns.GetPrefs()[prefKey] = checked
+                        if prefKey == "aspectFitUiScale" then
+                            if type(_G.NemUISwapSV) == "table" then
+                                _G.NemUISwapSV.aspectFitUiScale = nil
+                            end
+                            if Refresh then Refresh() end
+                        end
                     end,
                 })
                 cb:SetPoint("RIGHT", row, "RIGHT", -8, 0)
@@ -5441,7 +5686,28 @@ function NUS:BuildOptionsPanel()
                 cb:SetSize(22, 22)
                 cb:SetPoint("RIGHT", row, "RIGHT", -6, 0)
                 cb:SetScript("OnClick", function(self)
-                    ns.GetPrefs()[prefKey] = self:GetChecked() and true or false
+                    local checked = self:GetChecked() and true or false
+                    ns.GetPrefs()[prefKey] = checked
+                    if prefKey == "aspectFitUiScale" then
+                        if type(_G.NemUISwapSV) == "table" then
+                            _G.NemUISwapSV.aspectFitUiScale = nil
+                        end
+                        if Refresh then Refresh() end
+                    end
+                end)
+            end
+
+            if item.tooltip and row.EnableMouse then
+                row:EnableMouse(true)
+                row:SetScript("OnEnter", function(self)
+                    if not GameTooltip then return end
+                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                    GameTooltip:SetText(item.label, 1, 1, 1, 1, true)
+                    GameTooltip:AddLine(item.tooltip, 0.78, 0.84, 0.92, true)
+                    GameTooltip:Show()
+                end)
+                row:SetScript("OnLeave", function()
+                    if GameTooltip then GameTooltip:Hide() end
                 end)
             end
 
@@ -6944,7 +7210,7 @@ local function CapturePreviewText(t, mode)
         return CaptureEditMode() or (type(t[mode]) == "string" and t[mode] ~= "" and t[mode]) or "—"
     elseif t.type == "cvar" then
         local val = CaptureCurrent("cvar", t.cvar)
-        return val ~= nil and tostring(val) or "—"
+        return val ~= nil and ASPECT.CaptureTargetCvarValue(t, mode, val) or "—"
     else
         local val = CaptureCurrent(t.type, t.type == "acedb" and t.sv or t.path)
         return val ~= nil and tostring(val) or "—"
@@ -7755,6 +8021,8 @@ NUS:SetScript("OnEvent", function(self, event, ...)
         if ns.InstallerOnLogin then
             ns.InstallerOnLogin()
         end
+        self:TryAutoMigrateSVAnchors()
+        self:ReconcileAspectFitUiScale()
         if editModeLayoutsLoaded then
             self:TryAutoMigrateEditModeLayouts()
         end
@@ -7773,6 +8041,10 @@ NUS:SetScript("OnEvent", function(self, event, ...)
         elseif self._pendingApplyInCombat then
             self._pendingApplyInCombat = false
             self:ApplyPending(editModeLayoutsLoaded)
+        end
+        if self._pendingUiScaleReconcile then
+            self._pendingUiScaleReconcile = false
+            self:ReconcileAspectFitUiScale()
         end
         if self._pendingEditModeMigration then
             self._pendingEditModeMigration = false

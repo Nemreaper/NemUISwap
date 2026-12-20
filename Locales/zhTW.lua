@@ -883,6 +883,9 @@ local t = {
     ["Edit Mode layouts are already up to date."] = "編輯模式版面已是最新。",
     ["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."] = "已為多解析度對齊更新 %d 個未修改的編輯模式錨點（您的自訂修改已保留）。",
     ["UI & Gameplay CVars"] = "介面與玩法 CVar",
+    ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "窄螢幕自動適配介面縮放（16:10 / 3:2）",
+    ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "在窄於 16:9 的螢幕上自動調整介面縮放（例如 16:10 筆電使用 0.72，下限 0.65），避免快捷列與聊天視窗重疊。16:9、21:9 與 32:9 保持不變。",
+    ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "已為多解析度對齊更新 %d 個未修改的插件錨點（您的自訂修改已保留）。",
 }
 
 L:RegisterLocale("zhTW", t)
