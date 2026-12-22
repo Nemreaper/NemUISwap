@@ -74,7 +74,6 @@ ns.Data.addons["NemUISwap"] = {
 						["Masque"] = true,
 						["MinimapButtonButton"] = true,
 						["LittleWigs_Dragonflight"] = true,
-						["CooldownManagerProfiles"] = true,
 						["EnhanceQoLQuickActions"] = true,
 						["BlizzBuffsFacade"] = true,
 						["TrueStatValues"] = true,

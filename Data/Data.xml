@@ -13,7 +13,6 @@
 	<Script file="Addons\Chattynator.lua"/>
 	<Script file="Addons\CityGuide.lua"/>
 	<Script file="Addons\CooldownManagerCentered.lua"/>
-	<Script file="Addons\CooldownManagerProfiles.lua"/>
 	<Script file="Addons\DialogueUI.lua"/>
 	<Script file="Addons\EnhanceQoL.lua"/>
 	<Script file="Addons\Falcon.lua"/>

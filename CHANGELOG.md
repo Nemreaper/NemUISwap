@@ -2,6 +2,11 @@
 
 ---
 
+## v12.1.30 — December 22, 2026
+
+- **Removed `CooldownManagerProfiles` from the Pack & Shipped Addon Sets:** Dropped `CooldownManagerProfiles` from the bundled NemUI profile pack, Setup catalog, and default `NemPvE` / `NemPvP` addon sets. Blizzard's native Cooldown Manager layout import remains supported.
+- **Retired Addon Backup Safeguard on Restore:** Added retired-variable tracking for `CooldownManagerProfilesDB` so players restoring a backup created on an earlier version keep their backup intact if `CooldownManagerProfiles` is disabled (with disabled-addon warnings and backup summary counts preserved) and have their restored settings queued for logout rewrite when it is loaded.
+
 ## v12.1.29 — December 20, 2026
 
 - **Aspect-Fit UI Scaling for 16:10 & Narrow Displays:** Added automatic aspect-ratio-aware `uiScale` fitting (floored at Blizzard's native `0.65` CVar minimum) so `16:10` laptops (`1920x1200`, `2560x1600`) and `3:2` displays keep full-width `Chattynator`, centered Action Bars 1–3, `DamageMeter`, and `Focus`/`Party` frames completely clear of overlap (`0.72` in PvP on `16:10`), while leaving `16:9` (`1080p`, `1440p`, `4K`), `21:9`, and `32:9` displays unchanged (`0.80` / `0.65`). Includes an opt-out toggle in Settings, docked/undocked laptop reconciliation on login (respecting manual user scale overrides and deferring out of combat), and accurate Swaps health-dot and pre-swap delta reporting.

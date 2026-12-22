@@ -892,13 +892,12 @@ UI.ALL_ADDONS = {
     { folder = "TalentTreeTweaks", title = "Talent Tree Tweaks", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/678792" },
     { folder = "AdvancedInterfaceOptions", title = "Advanced Interface Options", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/99982" },
 
-    -- PvE Dungeons & Raids (Tab 2 specific - 10 addons)
+    -- PvE Dungeons & Raids (Tab 2 specific - 9 addons)
     { folder = "BigWigs", title = "BigWigs", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/2382" },
     { folder = "LittleWigs", title = "LittleWigs", tab = "pve", section = "pve_dungeons", hasProfile = false, url = "https://www.curseforge.com/projects/4383" },
     { folder = "Platynator", title = "Platynator", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/1361299" },
     { folder = "WarpDeplete", title = "WarpDeplete", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/460155" },
     { folder = "CooldownManagerCentered", title = "Cooldown Manager Centered", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/1393605" },
-    { folder = "CooldownManagerProfiles", title = "Cooldown Manager Profiles", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/1464144" },
     { folder = "!WilduTools", title = "!WilduTools", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/1386859" },
     { folder = "KeystoneLoot", title = "KeystoneLoot", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/879797" },
     { folder = "RaiderIO", title = "Raider.IO", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/279257" },
@@ -966,7 +965,7 @@ UI.PROFILE_TIERS = {
     WarpDeplete = "core", FrameSort = "core", BattlegroundWinConditions = "core", RaiderIO = "core",
     KeystoneLoot = "core", APR = "core",
 
-    CooldownManagerProfiles = "optional", Falcon = "optional", Plumber = "optional",
+    Falcon = "optional", Plumber = "optional",
     DialogueUI = "optional", Baganator = "optional", ["!WilduTools"] = "optional",
     CityGuide = "optional", MinimapButtonButton = "optional", MovableLFGEye = "optional",
     HealthBarColor = "optional", Auctionator = "optional", MiniCombatNotifier = "optional",
@@ -5168,7 +5167,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footer = footer
 
-    local vStr = tostring(ns.version or "v12.1.29")
+    local vStr = tostring(ns.version or "v12.1.30")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")

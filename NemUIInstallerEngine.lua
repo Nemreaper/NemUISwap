@@ -3,6 +3,17 @@ local _, ns = ...
 ns.Data = ns.Data or { addons = {} }
 ns.Installer = ns.Installer or {}
 
+-- SavedVariables belonging to addons previously shipped by NemUISwap and since retired.
+-- Retaining this metadata allows Restore() to keep backups when the addon is disabled,
+-- queue logout rewrites when it is loaded, and surface it in backup summaries and warnings.
+local RETIRED_BACKUP_VARS = {
+    CooldownManagerProfilesDB = {
+        addon = "CooldownManagerProfiles",
+        scope = "account",
+        model = "flat",
+    },
+}
+
 -- ============================================================
 -- Logging & Diagnostics
 -- ============================================================
@@ -416,6 +427,15 @@ function ns.GetDisabledBackedUpAddons()
                 seen[addon] = true
                 out[#out + 1] = addon
             end
+        end
+    end
+    for var, meta in pairs(RETIRED_BACKUP_VARS) do
+        local addon = meta.addon
+        if meta.scope == "account" and addon and addon ~= "NemUISwap"
+            and not seen[addon] and backedVars[var] ~= nil
+            and ns.AddonState(addon) == "disabled" then
+            seen[addon] = true
+            out[#out + 1] = addon
         end
     end
     table.sort(out)
@@ -1211,6 +1231,17 @@ function ns.GetBackupSummary()
             end
         end
     end
+    for var, meta in pairs(RETIRED_BACKUP_VARS) do
+        local addon = meta.addon
+        if addon and not counted[addon] then
+            local found = (meta.scope == "account" and accVars and accVars[var] ~= nil)
+                or (meta.scope == "character" and charVars and charVars[var] ~= nil)
+            if found then
+                counted[addon] = true
+                addonCount = addonCount + 1
+            end
+        end
+    end
     local hasCVars = ((acc and type(acc.cvars) == "table" and next(acc.cvars) ~= nil)
         or (ch and type(ch.cvars) == "table" and next(ch.cvars) ~= nil)) and true or false
     local hasEditMode = (acc and type(acc.editMode) == "table" and next(acc.editMode) ~= nil) and true or false
@@ -1230,21 +1261,32 @@ end
 function ns.GetAddonBackupDate(folder)
     if type(folder) ~= "string" or folder == "" then return nil end
     local payload = ns.Data and ns.Data.addons and ns.Data.addons[folder]
-    if type(payload) ~= "table" then return nil end
     local b = GetBackupContainer()
     if type(b) ~= "table" then return nil end
     local acc = b.account
-    if type(acc) == "table" and type(acc.vars) == "table" then
-        for var in pairs(payload.account or {}) do
-            if acc.vars[var] ~= nil then
-                return acc.at and date("%Y-%m-%d %H:%M", acc.at) or nil
+    local ch = b.chars and b.chars[ns.DashKey()]
+    if type(payload) == "table" then
+        if type(acc) == "table" and type(acc.vars) == "table" then
+            for var in pairs(payload.account or {}) do
+                if acc.vars[var] ~= nil then
+                    return acc.at and date("%Y-%m-%d %H:%M", acc.at) or nil
+                end
+            end
+        end
+        if type(ch) == "table" and type(ch.vars) == "table" then
+            for var in pairs(payload.character or {}) do
+                if ch.vars[var] ~= nil then
+                    return ch.at and date("%Y-%m-%d %H:%M", ch.at) or nil
+                end
             end
         end
     end
-    local ch = b.chars and b.chars[ns.DashKey()]
-    if type(ch) == "table" and type(ch.vars) == "table" then
-        for var in pairs(payload.character or {}) do
-            if ch.vars[var] ~= nil then
+    for var, meta in pairs(RETIRED_BACKUP_VARS) do
+        if meta.addon == folder then
+            if meta.scope == "account" and type(acc) == "table" and type(acc.vars) == "table" and acc.vars[var] ~= nil then
+                return acc.at and date("%Y-%m-%d %H:%M", acc.at) or nil
+            end
+            if meta.scope == "character" and type(ch) == "table" and type(ch.vars) == "table" and ch.vars[var] ~= nil then
                 return ch.at and date("%Y-%m-%d %H:%M", ch.at) or nil
             end
         end
@@ -2220,11 +2262,21 @@ end
 
 local function QueueRestoredFlats(vars, scope)
     if type(vars) ~= "table" or not ns.QueuePendingLogoutFlat then return end
+    local queued = {}
     for _, payload in pairs(ns.Data.addons or {}) do
         for var, entry in pairs(payload[scope] or {}) do
             if (entry.model == "flat" or entry.model == "talentloadouts" or entry.model == "myslot") and vars[var] ~= nil then
                 ns.QueuePendingLogoutFlat(var, vars[var])
+                queued[var] = true
             end
+        end
+    end
+    for var, meta in pairs(RETIRED_BACKUP_VARS) do
+        if not queued[var] and meta.scope == scope
+            and (meta.model == "flat" or meta.model == "talentloadouts" or meta.model == "myslot")
+            and vars[var] ~= nil then
+            ns.QueuePendingLogoutFlat(var, vars[var])
+            queued[var] = true
         end
     end
 end
@@ -2235,6 +2287,12 @@ local function IsAccountVarAddonDisabled(var)
             if ns.AddonState(addon) == "disabled" then
                 return true, addon
             end
+        end
+    end
+    local retired = RETIRED_BACKUP_VARS[var]
+    if retired and retired.scope == "account" and retired.addon and retired.addon ~= "NemUISwap" then
+        if ns.AddonState(retired.addon) == "disabled" then
+            return true, retired.addon
         end
     end
     return false, nil

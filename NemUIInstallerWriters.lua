@@ -1056,9 +1056,3 @@ W.nemuiswap = {
 -- ============================================================
 local Rogue = {}
 ns.RogueWriters = Rogue
-
--- CooldownManagerProfiles keeps one profile per "Name-Realm".
-Rogue.CooldownManagerProfiles = function(var, part)
-    local db = Global(var)
-    Sub(db, part.field)[ns.DashKey()] = ns.DeepCopy(part.entry)
-end

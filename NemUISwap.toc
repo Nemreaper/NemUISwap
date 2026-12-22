@@ -7,7 +7,7 @@
 ## AddonCompartmentFuncOnEnter: NemUISwap_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: NemUISwap_OnAddonCompartmentLeave
 ## Author: Nemreaper
-## Version: 12.1.29
+## Version: 12.1.30
 ## OptionalDeps: LibSharedMedia-3.0, SharedMedia
 ## SavedVariables: NemUISwapSV, NemUISwapBackupSV, NemDiagnosticsDB
 ## X-License: MIT
