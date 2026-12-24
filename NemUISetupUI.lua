@@ -1324,6 +1324,39 @@ end
 -------------------------------------------------------------------------------
 -- In-Window Status Strip (S3: refusals & notices across all tabs)
 -------------------------------------------------------------------------------
+local function IsCombatRefusalMessage(msg)
+    if type(msg) ~= "string" or msg == "" then return false end
+    local loc = L["Leave combat first."]
+    if type(loc) == "string" and loc ~= "" and msg == loc then return true end
+    if msg == "Leave combat first." then return true end
+    return string.find(string.lower(msg), "combat", 1, true) ~= nil
+end
+
+local function HasPendingCombatStatus(self)
+    local rawShared = ns.GetSetupStatus and ns.GetSetupStatus() or nil
+    if rawShared ~= nil and IsCombatRefusalMessage(NormalizeStatusEntry(rawShared)) then
+        return true
+    end
+    if self.localStatus and (self.localStatus.isCombat or IsCombatRefusalMessage(self.localStatus.msg)) then
+        return true
+    end
+    if self.dismissedStatusSig ~= nil and IsCombatRefusalMessage(self.dismissedStatusSig) then
+        return true
+    end
+    return false
+end
+
+local function SyncCombatRegenEvent(self)
+    local f = self.frame
+    if not f then return end
+    local needEvent = (f.IsShown and f:IsShown()) or HasPendingCombatStatus(self)
+    if needEvent then
+        if f.RegisterEvent then f:RegisterEvent("PLAYER_REGEN_ENABLED") end
+    else
+        if f.UnregisterEvent then f:UnregisterEvent("PLAYER_REGEN_ENABLED") end
+    end
+end
+
 function UI:SetStatus(msg, level)
     if type(self) == "string" then
         level = msg
@@ -1332,11 +1365,16 @@ function UI:SetStatus(msg, level)
     end
     self = self or UI
     if type(msg) == "string" and msg ~= "" then
-        self.localStatus = { msg = msg, level = STATUS_STYLES[level] and level or "warn" }
+        self.localStatus = {
+            msg = msg,
+            level = STATUS_STYLES[level] and level or "warn",
+            isCombat = IsCombatRefusalMessage(msg),
+        }
         self.dismissedStatusSig = nil
     else
         self.localStatus = nil
     end
+    SyncCombatRegenEvent(self)
     self:UpdateStatusStrip()
 end
 
@@ -1348,21 +1386,21 @@ local function ClearSharedSetupStatus()
     end
 end
 
-local function IsCombatRefusalMessage(msg)
-    if type(msg) ~= "string" or msg == "" then return false end
-    local loc = L["Leave combat first."]
-    if type(loc) == "string" and loc ~= "" and msg == loc then return true end
-    if msg == "Leave combat first." then return true end
-    return string.find(string.lower(msg), "combat", 1, true) ~= nil
-end
-
 local function GetEditModeNoticeInfo()
     local notices = ns.GetEditModeNotices and ns.GetEditModeNotices()
     if type(notices) ~= "table" or #notices == 0 then
         return nil, nil
     end
+    if #notices == 1 then
+        local first = notices[1]
+        if type(first) == "string" and first ~= "" then
+            return first, notices
+        end
+        return nil, nil
+    end
     local valid = {}
-    for _, n in ipairs(notices) do
+    for i = 1, #notices do
+        local n = notices[i]
         if type(n) == "string" and n ~= "" then
             valid[#valid + 1] = n
         end
@@ -1394,21 +1432,34 @@ end
 
 function UI:OnCombatEnded()
     self = self or UI
-    local sharedMsg = ns.GetSetupStatus and NormalizeStatusEntry(ns.GetSetupStatus())
-    if IsCombatRefusalMessage(sharedMsg) then
-        ClearSharedSetupStatus()
+    local clearedCombat = false
+    local rawShared = ns.GetSetupStatus and ns.GetSetupStatus() or nil
+    if rawShared ~= nil then
+        local sharedMsg = NormalizeStatusEntry(rawShared)
+        if IsCombatRefusalMessage(sharedMsg) then
+            ClearSharedSetupStatus()
+            clearedCombat = true
+        end
     end
     if self.localStatus and (self.localStatus.isCombat or IsCombatRefusalMessage(self.localStatus.msg)) then
         self.localStatus = nil
+        clearedCombat = true
     end
-    if IsCombatRefusalMessage(self.dismissedStatusSig) then
+    if self.dismissedStatusSig ~= nil and IsCombatRefusalMessage(self.dismissedStatusSig) then
         self.dismissedStatusSig = nil
+        clearedCombat = true
     end
-    if self.frame then
-        if self.frame:IsShown() then
-            self:Refresh()
+    local f = self.frame
+    if f then
+        if f:IsShown() then
+            self:UpdateCombatControls()
         else
-            self:UpdateStatusStrip()
+            if f.UnregisterEvent then
+                f:UnregisterEvent("PLAYER_REGEN_ENABLED")
+            end
+            if clearedCombat then
+                self:UpdateStatusStrip()
+            end
         end
     end
 end
@@ -1444,36 +1495,58 @@ function UI:UpdateStatusStrip()
     local editModeSig, editModeList = GetEditModeNoticeInfo()
     local showEditMode = (editModeSig ~= nil) and (editModeSig ~= self.dismissedEditModeSig)
     if showEditMode and editModeList then
-        local extra = {}
-        for _, n in ipairs(editModeList) do
-            if not msg or not string.find(msg, n, 1, true) then
-                extra[#extra + 1] = n
-            end
-        end
-        if #extra > 0 then
-            local joined = table.concat(extra, "\n")
-            if msg then
-                msg = msg .. "\n" .. joined
-                if (LEVEL_RANK[level] or 0) < LEVEL_RANK.warn then
-                    level = "warn"
-                end
-            else
-                msg, level = joined, "warn"
-            end
+        if not msg and #editModeList == 1 then
+            msg, level = editModeList[1], "warn"
             isHardLockout = false
+        else
+            local extra = {}
+            for i = 1, #editModeList do
+                local n = editModeList[i]
+                if not msg or not string.find(msg, n, 1, true) then
+                    extra[#extra + 1] = n
+                end
+            end
+            if #extra > 0 then
+                local joined = (#extra == 1) and extra[1] or table.concat(extra, "\n")
+                if msg then
+                    msg = msg .. "\n" .. joined
+                    if (LEVEL_RANK[level] or 0) < LEVEL_RANK.warn then
+                        level = "warn"
+                    end
+                else
+                    msg, level = joined, "warn"
+                end
+                isHardLockout = false
+            end
         end
     end
 
-    local sig = msg and ((level or "warn") .. "|" .. msg) or nil
+    local sig
     if not msg then
-        strip.currentSig = nil
-        strip.currentPrimarySig = nil
-        strip.currentEditModeSig = nil
-        strip.rawMessage = nil
-        strip.level = nil
-        if strip.text then strip.text:SetText("") end
-        strip:Hide()
-        UI:PlaceBody(0)
+        sig = nil
+    elseif (level == nil or level == "warn") and strip.currentSig ~= nil
+        and strip.level == "warn" and strip.rawMessage == msg then
+        sig = strip.currentSig
+    else
+        sig = (level or "warn") .. "|" .. msg
+    end
+    if not msg then
+        if strip.currentSig ~= nil or (strip.IsShown and strip:IsShown()) then
+            strip.currentSig = nil
+            strip.currentPrimarySig = nil
+            strip.currentEditModeSig = nil
+            strip.rawMessage = nil
+            strip.level = nil
+            strip._isHardLockout = nil
+            if strip.text then strip.text:SetText("") end
+            strip:Hide()
+            UI:PlaceBody(0)
+        end
+        return
+    end
+
+    if strip.currentSig == sig and strip._isHardLockout == isHardLockout
+        and strip.IsShown and strip:IsShown() then
         return
     end
 
@@ -1483,6 +1556,7 @@ function UI:UpdateStatusStrip()
     strip.currentEditModeSig = showEditMode and editModeSig or nil
     strip.rawMessage = msg
     strip.level = level
+    strip._isHardLockout = isHardLockout
 
     local _, nlCount = msg:gsub("\n", "")
     local stripH = (nlCount > 0 or #msg > 95) and 42 or 28
@@ -1519,6 +1593,7 @@ ns.OnSetupStatusChanged = function()
         UI.localStatus = nil
     end
     if UI.frame then
+        SyncCombatRegenEvent(UI)
         UI:UpdateStatusStrip()
     end
 end
@@ -1551,6 +1626,7 @@ local function CaptureActionResult(self, ok, reason)
             end
         end
     end
+    SyncCombatRegenEvent(self)
     self:UpdateStatusStrip()
 end
 
@@ -5167,7 +5243,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footer = footer
 
-    local vStr = tostring(ns.version or "v12.1.30")
+    local vStr = tostring(ns.version or "v12.1.31")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -5432,6 +5508,85 @@ local function VerifyLine(v)
     return "|cff33ff66" .. L["Last install verified."] .. "|r"
 end
 
+local function SafePlain(fn, ...)
+    if type(fn) ~= "function" then return nil end
+    local ok, a, b = pcall(fn, ...)
+    if not ok then return nil end
+    local isSec = _G.issecretvalue
+    if isSec and (isSec(a) or isSec(b)) then
+        if isSec(a) then a = nil end
+        if isSec(b) then b = nil end
+    end
+    return (type(a) == "string" and a ~= "" and a) or nil, (type(b) == "string" and b ~= "" and b) or nil
+end
+
+local function HasAnySelectedAddon(self)
+    local allAddons = self.ALL_ADDONS
+    local selected = self.selectedAddons
+    if type(allAddons) ~= "table" or type(selected) ~= "table" then return false end
+    local addonState = ns.AddonState
+    for i = 1, #allAddons do
+        local addon = allAddons[i]
+        if selected[addon.folder] and Offered(addon)
+            and addonState and addonState(addon.folder) ~= "missing" then
+            return true
+        end
+    end
+    return false
+end
+
+-- Lightweight combat-exit update for an open setup panel (zero theme/review rebuilds).
+function UI:UpdateCombatControls()
+    self = self or UI
+    local isSource = (ns.IsSourceAccount and ns.IsSourceAccount())
+    local inCombat = (InCombatLockdown and InCombatLockdown())
+    local canRun = not isSource and not inCombat
+    local isInstalled = IsAccountInstalled()
+    local hasBackup = ns.HasBackup and ns.HasBackup()
+
+    if self.identStatus then
+        if isSource or inCombat then
+            if self.identStatus.GetText == nil or self.identStatus:GetText() ~= "" then
+                self.identStatus:SetText("")
+            end
+            if self.identPill then self.identPill:Hide() end
+        else
+            local readyText = self._readyInstallText
+            if not readyText then
+                readyText = "|cff93cfa7" .. (L["Ready to install"] or "Ready to install") .. "|r"
+                self._readyInstallText = readyText
+            end
+            if self.identStatus.GetText == nil or self.identStatus:GetText() ~= readyText then
+                self.identStatus:SetText(readyText)
+            end
+            if self.identPill then self.identPill:Show() end
+        end
+    end
+    if self.btnRestore then
+        self.btnRestore:SetEnabled(canRun and hasBackup and true or false)
+    end
+    if self.btnApply then
+        self.btnApply:SetEnabled(canRun and isInstalled and true or false)
+    end
+    if self.btnInstall then
+        local isRogue = IsPlayerRogue()
+        local tlxActive = (not IsForeverClient())
+            and (self.talentLoadoutsMode == "additive" or self.talentLoadoutsMode == "overwrite")
+            and ns.AddonState and (ns.AddonState("TalentLoadoutsEx") ~= "missing")
+        local hasWork = HasAnySelectedAddon(self) or ReadCheck(self.optCVars, true)
+            or ReadCheck(self.optGraphicsCVars, false) or ReadCheck(self.optSoundCVars, false)
+            or ReadCheck(self.optEditMode, true)
+            or (isRogue and ReadCheck(self.optRogue, false)) or tlxActive
+        local nextEnabled = (canRun and hasWork and true or false)
+        local prevEnabled = self.btnInstall.IsEnabled and (self.btnInstall:IsEnabled() == true)
+        self.btnInstall:SetEnabled(nextEnabled)
+        if prevEnabled ~= nextEnabled and self.btnInstall.Repaint then
+            self.btnInstall:Repaint()
+        end
+    end
+    self:UpdateStatusStrip()
+end
+
 function UI:Refresh()
     self = self or UI
     self:EnsureSelected()
@@ -5439,18 +5594,6 @@ function UI:Refresh()
     local selectedCount = self:UpdateCounters()
     self:UpdateWowUpImportButton()
     local f = self.frame
-
-    local function SafePlain(fn, ...)
-        if type(fn) ~= "function" then return nil end
-        local ok, a, b = pcall(fn, ...)
-        if not ok then return nil end
-        local isSec = _G.issecretvalue
-        if isSec and (isSec(a) or isSec(b)) then
-            if isSec(a) then a = nil end
-            if isSec(b) then b = nil end
-        end
-        return (type(a) == "string" and a ~= "" and a) or nil, (type(b) == "string" and b ~= "" and b) or nil
-    end
 
     local name, surname = SafePlain(_G.UnitNameUnmodified or UnitName, "player")
     if not name then
@@ -5795,6 +5938,9 @@ function UI:Open(isFirstTimeOnboarding)
         if type(listLvl) ~= "number" then listLvl = baseLvl + 3 end
         f.listBottomFadeFrame:SetFrameLevel(listLvl + 5)
     end
+    if f.RegisterEvent then
+        f:RegisterEvent("PLAYER_REGEN_ENABLED")
+    end
     self:RefreshTheme()
     self:GoToStep(1)
 end
@@ -5808,6 +5954,7 @@ function UI:Hide()
     self = self or UI
     if self.scrim then self.scrim:Hide() end
     if self.frame then self.frame:Hide() end
+    SyncCombatRegenEvent(self)
     self:RestoreParent()
 end
 
@@ -5816,6 +5963,7 @@ function UI:Toggle()
     local f = self:CreateFrame()
     if f:IsShown() then
         f:Hide()
+        SyncCombatRegenEvent(self)
         self:RestoreParent()
     else
         self:Open()

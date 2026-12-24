@@ -29,6 +29,20 @@ local masqueProfileHooked = false
 local applyingProfileUpdate = false
 local postLoginScheduled = false
 local pendingAction = nil
+local pendingActionBuf = { reset = false, silent = false, explicit = false, skipUnchanged = false }
+local execActionBuf = { reset = false, silent = false, explicit = false, skipUnchanged = false }
+local visitedObjBuf = {}
+local visitedIDBuf = {}
+local walkR, walkG, walkB = 0, 0, 0
+local walkReset, walkSkipUnchanged = false, false
+local walkApplied, walkSkippedDisabled = 0, 0
+local walkHasBlizzBars = false
+
+local function WipeTable(t)
+    for k in pairs(t) do
+        t[k] = nil
+    end
+end
 
 local eventFrame = CreateFrame("Frame")
 MCC._eventFrame = eventFrame
@@ -374,34 +388,75 @@ local function IsSavedGroupDisabled(groupsTable, groupID, entry)
     return false
 end
 
-local function QueueForCombatEnd(opts)
-    local wantReset = (opts and opts.reset == true) or false
-    local wantSilent = (opts and opts.silent == true) or false
-    local wantExplicit = (opts and opts.explicit == true) or false
+local function QueueForCombatEnd(opts, silentArg, explicitArg, skipUnchangedArg)
+    local wantReset, wantSilent, wantExplicit, wantSkipUnchanged
+    if type(opts) == "table" then
+        wantReset = opts.reset == true
+        wantSilent = opts.silent == true
+        wantExplicit = opts.explicit == true
+        wantSkipUnchanged = (opts.skipUnchanged == true) and (not wantReset)
+    else
+        wantReset = opts == true
+        wantSilent = silentArg == true
+        wantExplicit = explicitArg == true
+        wantSkipUnchanged = (skipUnchangedArg == true) and (not wantReset)
+    end
     if pendingAction then
         pendingAction.reset = pendingAction.reset or wantReset
         pendingAction.silent = pendingAction.silent and wantSilent
         pendingAction.explicit = pendingAction.explicit or wantExplicit
+        pendingAction.skipUnchanged = pendingAction.skipUnchanged and wantSkipUnchanged and (not pendingAction.reset)
     else
-        pendingAction = {
-            reset = wantReset,
-            silent = wantSilent,
-            explicit = wantExplicit,
-        }
+        pendingActionBuf.reset = wantReset
+        pendingActionBuf.silent = wantSilent
+        pendingActionBuf.explicit = wantExplicit
+        pendingActionBuf.skipUnchanged = wantSkipUnchanged
+        pendingAction = pendingActionBuf
     end
     eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 end
 
-local function ExecuteApply(opts)
-    opts = opts or {}
-    local resetColors = opts.reset == true
-    local silent = opts.silent == true
-    local skipUnchanged = (opts.skipUnchanged == true) and (not resetColors)
+local function WalkMasqueGroup(grp)
+    if type(grp) ~= "table" or visitedObjBuf[grp] then return end
+    visitedObjBuf[grp] = true
+    if type(grp.ID) == "string" then
+        visitedIDBuf[grp.ID] = true
+    end
+    if IsBlizzardActionBarsGroup(grp) then
+        walkHasBlizzBars = true
+    end
+
+    if type(grp.db) == "table" and grp.db.Disabled == true then
+        walkSkippedDisabled = walkSkippedDisabled + 1
+        return
+    end
+
+    local changed = ApplyToLiveGroup(grp, walkR, walkG, walkB, walkReset, walkSkipUnchanged)
+    if changed then
+        walkApplied = walkApplied + 1
+    end
+
+    local subs = grp.SubList
+    if type(subs) == "table" then
+        for _, sub in pairs(subs) do
+            WalkMasqueGroup(sub)
+        end
+    end
+end
+
+local function ExecuteApply(opts, skipResult)
+    local resetColors = (opts ~= nil and opts.reset == true)
+    local silent = (opts ~= nil and opts.silent == true)
+    local skipUnchanged = (opts ~= nil and opts.skipUnchanged == true) and (not resetColors)
+    local optClassFile = opts ~= nil and opts.classFile or nil
 
     local msq = GetMasque()
     if not msq then
         if not silent then
             print(Prefix() .. LText("Masque is not installed or enabled."))
+        end
+        if skipResult then
+            return false, "masque_missing"
         end
         return false, "masque_missing", {
             applied = 0,
@@ -417,6 +472,9 @@ local function ExecuteApply(opts)
             print(Prefix() .. LText("In combat — Masque class-colored borders queued until combat ends."))
         end
         DiagLog("masque", "deferred apply (reset=%s): in combat", tostring(resetColors))
+        if skipResult then
+            return false, "combat_deferred"
+        end
         return false, "combat_deferred", {
             applied = 0,
             skippedDisabled = 0,
@@ -426,10 +484,13 @@ local function ExecuteApply(opts)
         }
     end
 
-    local r, g, b, classFile = MCC:GetPlayerClassColor(opts.classFile)
+    local r, g, b, classFile = MCC:GetPlayerClassColor(optClassFile)
     if not r then
         if not silent then
             print(Prefix() .. LText("Could not determine player class color for Masque."))
+        end
+        if skipResult then
+            return false, "no_class_color"
         end
         return false, "no_class_color", {
             applied = 0,
@@ -439,53 +500,25 @@ local function ExecuteApply(opts)
         }
     end
 
-    local visitedObj = {}
-    local visitedID = {}
-    local applied = 0
-    local skippedDisabled = 0
-    local hasBlizzBars = false
-
-    local function walk(grp)
-        if type(grp) ~= "table" or visitedObj[grp] then return end
-        visitedObj[grp] = true
-        if type(grp.ID) == "string" then
-            visitedID[grp.ID] = true
-        end
-        if IsBlizzardActionBarsGroup(grp) then
-            hasBlizzBars = true
-        end
-
-        if type(grp.db) == "table" and grp.db.Disabled == true then
-            skippedDisabled = skippedDisabled + 1
-            return
-        end
-
-        local changed = ApplyToLiveGroup(grp, r, g, b, resetColors, skipUnchanged)
-        if changed then
-            applied = applied + 1
-        end
-
-        local subs = grp.SubList
-        if type(subs) == "table" then
-            for _, sub in pairs(subs) do
-                walk(sub)
-            end
-        end
-    end
+    WipeTable(visitedObjBuf)
+    WipeTable(visitedIDBuf)
+    walkR, walkG, walkB = r, g, b
+    walkReset, walkSkipUnchanged = resetColors, skipUnchanged
+    walkApplied, walkSkippedDisabled, walkHasBlizzBars = 0, 0, false
 
     local globalGroup = GetGlobalGroup(msq)
     if globalGroup then
-        walk(globalGroup)
+        WalkMasqueGroup(globalGroup)
     end
-    if not hasBlizzBars then
-        hasBlizzBars = HasBlizzardActionBarsGroups(msq, globalGroup)
+    if not walkHasBlizzBars then
+        walkHasBlizzBars = HasBlizzardActionBarsGroups(msq, globalGroup)
     end
 
     local dbGroups = GetActiveMasqueDBGroups(globalGroup)
     if type(dbGroups) == "table" then
         for groupID, entry in pairs(dbGroups) do
-            if not visitedID[groupID] and type(entry) == "table" then
-                visitedID[groupID] = true
+            if not visitedIDBuf[groupID] and type(entry) == "table" then
+                visitedIDBuf[groupID] = true
                 local liveGrp
                 if type(msq.GetGroupByID) == "function" then
                     local ok, grp = pcall(msq.GetGroupByID, msq, groupID)
@@ -494,33 +527,33 @@ local function ExecuteApply(opts)
                     end
                 end
                 if liveGrp then
-                    walk(liveGrp)
+                    WalkMasqueGroup(liveGrp)
                 elseif IsSavedGroupDisabled(dbGroups, groupID, entry) then
-                    skippedDisabled = skippedDisabled + 1
+                    walkSkippedDisabled = walkSkippedDisabled + 1
                 elseif ApplyToGroupDB(entry, r, g, b, resetColors, skipUnchanged) then
-                    applied = applied + 1
+                    walkApplied = walkApplied + 1
                 end
             end
         end
     end
 
+    local applied = walkApplied
+    local skippedDisabled = walkSkippedDisabled
+    local hasBlizzBars = walkHasBlizzBars
+    WipeTable(visitedObjBuf)
+    WipeTable(visitedIDBuf)
+
     if applied > 0 or not skipUnchanged then
         NotifyMasqueUI()
     end
 
+    local diagActive = (_G.NemDiagnostics ~= nil and _G.NemDiagnostics.active == true)
+    if skipResult and silent and not diagActive then
+        return true, nil
+    end
+
     local hex = FormatHex(r, g, b)
     local globalSkin = GetGlobalSkinName(msq, globalGroup)
-    local result = {
-        applied = applied,
-        skippedDisabled = skippedDisabled,
-        globalSkin = globalSkin,
-        hasBlizzardActionBars = hasBlizzBars,
-        classFile = classFile,
-        r = r,
-        g = g,
-        b = b,
-        hex = hex,
-    }
 
     DiagLog("masque", "applied class=%s hex=%s reset=%s skin=%s blizzBars=%s groups=%d skipped=%d",
         tostring(classFile), hex, tostring(resetColors), tostring(globalSkin),
@@ -541,6 +574,21 @@ local function ExecuteApply(opts)
         end
     end
 
+    if skipResult then
+        return true, nil
+    end
+
+    local result = {
+        applied = applied,
+        skippedDisabled = skippedDisabled,
+        globalSkin = globalSkin,
+        hasBlizzardActionBars = hasBlizzBars,
+        classFile = classFile,
+        r = r,
+        g = g,
+        b = b,
+        hex = hex,
+    }
     return true, nil, result
 end
 
@@ -563,7 +611,7 @@ local function OnMasqueGroupRegistered(msq, addonName, groupName, staticID, depr
     if not id then return end
 
     if InCombatLockdown and InCombatLockdown() then
-        QueueForCombatEnd({ reset = false, silent = true })
+        QueueForCombatEnd(false, true, false, true)
         return
     end
 
@@ -792,10 +840,17 @@ eventFrame:SetScript("OnEvent", function(self, event)
         self:UnregisterEvent("PLAYER_REGEN_ENABLED")
         local act = pendingAction
         pendingAction = nil
-        if act and (act.explicit or MCC:IsEnabled()) then
-            ExecuteApply(act)
-            if ns.RefreshMasqueUI then
-                ns.RefreshMasqueUI()
+        if act then
+            local runAct = execActionBuf
+            runAct.reset = act.reset
+            runAct.silent = act.silent
+            runAct.explicit = act.explicit
+            runAct.skipUnchanged = act.skipUnchanged
+            if runAct.explicit or MCC:IsEnabled() then
+                ExecuteApply(runAct, true)
+                if ns.RefreshMasqueUI then
+                    ns.RefreshMasqueUI(true)
+                end
             end
         end
     end

@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.30"
+local NUS_VERSION = "v12.1.31"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -721,6 +721,7 @@ end
 
 -- Event-driven safe runner: defers until out of combat and out of cinematics (zero polling).
 local safeQueue = {}
+local safeQueueAlt = {}
 local safeFrame = CreateFrame("Frame")
 
 -- R1 / S7 / N-1 / N-3: File-load Edit Mode readiness tracker. EDIT_MODE_LAYOUTS_UPDATED often
@@ -811,10 +812,11 @@ end
 function NUS:TryAutoMigrateEditModeLayouts()
     if ns.IsForeverClient and ns.IsForeverClient() then return 0, "forever" end
     if ns.IsSourceAccount and ns.IsSourceAccount() then return 0, "source account" end
-    local migrateFn = (ns.Installer and ns.Installer.MigrateInstalledEditModeLayouts)
-        and function() return ns.Installer:MigrateInstalledEditModeLayouts() end
-        or ns.MigrateInstalledEditModeLayouts or ns.MigrateExistingEditModeLayouts
-    if not migrateFn then return 0, "unavailable" end
+    local instObj = ns.Installer
+    local hasMethod = instObj ~= nil and instObj.MigrateInstalledEditModeLayouts ~= nil
+    local fallbackFn = (not hasMethod)
+        and (ns.MigrateInstalledEditModeLayouts or ns.MigrateExistingEditModeLayouts) or nil
+    if not hasMethod and not fallbackFn then return 0, "unavailable" end
     local sv = _G.NemUISwapSV
     local inst = ns.sv or (type(sv) == "table" and type(sv.installer) == "table" and sv.installer or nil)
     if not IsPackInstalledForEditModeMigration(inst) then
@@ -839,7 +841,12 @@ function NUS:TryAutoMigrateEditModeLayouts()
         end
         return 0, "in_combat_deferred"
     end
-    local changed, err = migrateFn()
+    local changed, err
+    if hasMethod then
+        changed, err = instObj:MigrateInstalledEditModeLayouts()
+    else
+        changed, err = fallbackFn()
+    end
     if type(changed) == "number" and changed > 0 then
         print(PREFIX .. string_format(
             L["Updated %d untouched Edit Mode anchors for cross-resolution alignment (your edits were preserved)."]
@@ -933,10 +940,17 @@ local function FlushSafeQueue()
     if not IsSafeNow() then return end
     safeFrame:UnregisterEvent("PLAYER_REGEN_ENABLED")
     safeFrame:UnregisterEvent("CINEMATIC_STOP")
+    local count = #safeQueue
+    if count == 0 then return end
     local batch = safeQueue
-    safeQueue = {}
-    for _, fn in ipairs(batch) do
-        pcall(fn)
+    safeQueue = safeQueueAlt
+    safeQueueAlt = batch
+    for i = 1, count do
+        local fn = batch[i]
+        batch[i] = nil
+        if fn then
+            pcall(fn)
+        end
     end
 end
 safeFrame:SetScript("OnEvent", FlushSafeQueue)
@@ -5933,7 +5947,12 @@ function NUS:BuildOptionsPanel()
             end
         end
 
-        ns.RefreshMasqueUI = UpdateMasqueStatus
+        ns.RefreshMasqueUI = function(onlyIfShown)
+            if onlyIfShown and panel and panel.root and panel.root.IsShown and not panel.root:IsShown() then
+                return
+            end
+            UpdateMasqueStatus()
+        end
         UpdateMasqueStatus()
 
         card.toggle = cb

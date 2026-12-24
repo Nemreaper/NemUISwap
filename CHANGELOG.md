@@ -2,6 +2,13 @@
 
 ---
 
+## v12.1.31 — December 23, 2026
+
+- **Combat-Transition Performance & GC Reduction:** Eliminated per-combat-transition table and closure allocations on `PLAYER_REGEN_ENABLED` / `PLAYER_REGEN_DISABLED` across `NemUISwap`, `NemMasqueClassColor`, and `NemUISetupUI` by reusing scratch buffers and swap queues, unregistering the Setup combat-regen listener when idle, and skipping hidden Masque panel refreshes.
+- **Shared Diagnostics Format & Secret-Value Hardening:** Upgraded shared `NemDiagnostics.lua` (rev 3) to safely coerce non-string and non-number `FormatLog` arguments in Lua 5.1 and guard `canaccessvalue` on format strings and `SafeText` output so restricted combat values cannot raise Lua errors.
+- **Refreshed V4A Addon Logo & Minimap Icons:** Updated `Media/logo.tga` to the V4A recolored emblem, pointed both Retail and WoW Forever TOC `IconTexture` metadata to `Media\logo`, and updated the minimap icons (`minimap-atlas.tga`, `minimap-neutral.tga`, `minimap-pve.tga`, `minimap-pvp.tga`) to the V4A Option 2 set.
+- **Standardized License & Third-Party Credits:** Moved third-party credits (`SimpleAddonManager`) out of `LICENSE` into `THIRD_PARTY_NOTICES.txt` and normalized the shared `NemFramework.lua` media fallback path.
+
 ## v12.1.30 — December 22, 2026
 
 - **Removed `CooldownManagerProfiles` from the Pack & Shipped Addon Sets:** Dropped `CooldownManagerProfiles` from the bundled NemUI profile pack, Setup catalog, and default `NemPvE` / `NemPvP` addon sets. Blizzard's native Cooldown Manager layout import remains supported.

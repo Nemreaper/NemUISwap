@@ -1,0 +1,10 @@
+Third-party credits
+
+SimpleAddonManager -- Copyright (c) 2022 Eliote -- MIT License
+https://github.com/Eliote/SimpleAddonManager
+
+Nem: UI Swap's Addon Manager reads and writes the addon set export format
+used by SimpleAddonManager, so a set string copied from either addon can be
+pasted into the other. That format was matched by observation of its output;
+no SimpleAddonManager code was copied. Its window layout conventions and
+category naming also informed the design of this addon's Addon Manager.
