@@ -2,6 +2,14 @@
 
 ---
 
+## v12.1.32 — December 24, 2026
+
+- **Unloaded-Addon Backup Preservation Across Multi-Pass Restores:** Restoring a backup now keeps entries intact for out-of-date, missing, load-on-demand, and character-scoped addons that are not currently loaded, so multi-pass Restores can complete cleanly once those addons are enabled and loaded.
+- **Per-Character Addon State & User-Edited Set Preservation:** Failed swaps and `/nemui undo` now preserve per-character addon enable states instead of overwriting them globally, and both Restore and Setup reinstalls now preserve user-edited `NemPvE` and `NemPvP` addon sets and existing profile keys.
+- **`MiniAuras` Swap Fidelity:** Swapping `MiniAuras` profiles now preserves `DisableNumbers` and unknown user-configured keys instead of resetting them on each mode switch.
+- **Swap, Edit Mode & Role Reliability Fixes:** Hardened staged swap cancellation (reverting cleanly out of combat and preserving undo in combat), updated mode tracking and incomplete-swap reporting when post-reload targets fail, fixed Edit Mode account-before-character layout ordering and active-layout remapping, guarded nil character keys with a session-only fallback, preserved healer role memory when the current role is unknown, and cleared staged swaps and active mode on Restore.
+- **Performance & 11-Locale Status Updates:** Cached addon installation checks and Addon Manager status lookups, skipped no-op CVar, Edit Mode, and unchanged or hidden Masque refreshes, and updated incomplete-swap and not-loaded-restore status messages across all 11 supported WoW locales.
+
 ## v12.1.31 — December 23, 2026
 
 - **Combat-Transition Performance & GC Reduction:** Eliminated per-combat-transition table and closure allocations on `PLAYER_REGEN_ENABLED` / `PLAYER_REGEN_DISABLED` across `NemUISwap`, `NemMasqueClassColor`, and `NemUISetupUI` by reusing scratch buffers and swap queues, unregistering the Setup combat-regen listener when idle, and skipping hidden Masque panel refreshes.

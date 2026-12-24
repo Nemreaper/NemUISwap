@@ -632,13 +632,15 @@ local function OnMasqueGroupRegistered(msq, addonName, groupName, staticID, depr
     ApplyToLiveGroup(grp, r, g, b, false)
 end
 
+local PROFILE_UPDATE_APPLY_OPTS = { silent = true, skipUnchanged = true }
+
 local function OnMasqueProfileUpdated(_, isNew)
     if isNew or applyingProfileUpdate or not MCC:IsEnabled() then return end
     applyingProfileUpdate = true
-    pcall(ExecuteApply, { silent = true })
+    pcall(ExecuteApply, PROFILE_UPDATE_APPLY_OPTS)
     applyingProfileUpdate = false
     if ns.RefreshMasqueUI then
-        ns.RefreshMasqueUI()
+        ns.RefreshMasqueUI(true)
     end
 end
 

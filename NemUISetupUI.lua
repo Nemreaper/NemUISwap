@@ -1107,7 +1107,7 @@ local function GetDisabledBackedUpAddons()
                 end
                 if hasBackedVar then break end
             end
-            if hasBackedVar and ns.AddonState and ns.AddonState(addon) == "disabled" then
+            if hasBackedVar and not (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(addon) == true) then
                 seen[addon] = true
                 disabled[#disabled + 1] = addon
             end
@@ -1241,6 +1241,9 @@ function UI:SaveSelections()
         for k, v in pairs(self.selectedAddons) do
             sv.selected[key][k] = v
         end
+    end
+    if ns.ClearAddonStatusCache then
+        ns.ClearAddonStatusCache()
     end
 end
 
@@ -3266,7 +3269,7 @@ function UI:ConfirmRestore()
             listStr = listStr .. " " .. string_format(L["... and %d more"], #disabledBackedUp - cap)
         end
         txt = txt .. "\n\n|cffffaa00" .. string_format(
-            L["Warning: %d backed-up addon(s) are currently disabled and cannot save restored settings unless enabled first: %s"],
+            L["Warning: %d backed-up addon(s) are not loaded and cannot save restored settings unless loaded first: %s"],
             #disabledBackedUp, listStr) .. "|r"
     end
     AskConfirm(txt, function() UI:DoRestore() end, tall)
@@ -5243,7 +5246,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footer = footer
 
-    local vStr = tostring(ns.version or "v12.1.31")
+    local vStr = tostring(ns.version or "v12.1.32")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -5651,7 +5654,7 @@ function UI:Refresh()
             local line = "|cff93cfa7" .. string_format(L["Backup from %s."], dt) .. "|r"
             local disabledBackedUp = GetDisabledBackedUpAddons()
             if #disabledBackedUp > 0 then
-                line = line .. " |cfff6c453(" .. string_format(L["%d disabled before restore"], #disabledBackedUp) .. ")|r"
+                line = line .. " |cfff6c453(" .. string_format(L["%d not loaded before restore"], #disabledBackedUp) .. ")|r"
             end
             self.backupStatus:SetText(line)
         else
@@ -5666,7 +5669,7 @@ function UI:Refresh()
         local key = CurrentCharKey()
         local dashKey = ns.DashKey and ns.DashKey()
         local sv = _G.NemUISwapSV and _G.NemUISwapSV.installer
-        local v = sv and sv.verify and (sv.verify[key] or (dashKey and sv.verify[dashKey]))
+        local v = sv and sv.verify and ((key ~= nil and sv.verify[key]) or (dashKey ~= nil and sv.verify[dashKey]))
         self.verifyStatus:SetText(type(v) == "table" and VerifyLine(v) or "")
     end
     self:LayoutBackupCard()

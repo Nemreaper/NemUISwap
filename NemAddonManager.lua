@@ -123,17 +123,28 @@ function NemAddonManager:GetAddOnInfo(nameOrIndex)
     }
 end
 
+local installedAddonCache = {}
+
+function NemAddonManager:ClearInstalledCache()
+    wipe(installedAddonCache)
+end
+
 --- True when the addon exists on disk. A profile can name an addon the user has since
 --- uninstalled; GetAddOnInfo still answers for it, but reason is "MISSING".
 function NemAddonManager:IsAddonInstalled(nameOrIndex)
-    local info = self:GetAddOnInfo(nameOrIndex)
-    return info ~= nil and not info.isMissing
+    if not (C_AddOns.GetAddOnInfo and nameOrIndex) then return false end
+    local cached = installedAddonCache[nameOrIndex]
+    if cached ~= nil then return cached end
+    local ok, name, _, _, _, reason = pcall(C_AddOns.GetAddOnInfo, nameOrIndex)
+    local installed = (ok and name ~= nil and reason ~= "MISSING") and true or false
+    installedAddonCache[nameOrIndex] = installed
+    return installed
 end
 
 --- Raw enable state. 0 = off everywhere, 1 = on for some characters, 2 = on for all.
-function NemAddonManager:GetAddOnEnableState(name)
+function NemAddonManager:GetAddOnEnableState(name, character)
     if not (C_AddOns.GetAddOnEnableState and name) then return 0 end
-    local ok, state = pcall(C_AddOns.GetAddOnEnableState, name, nil)
+    local ok, state = pcall(C_AddOns.GetAddOnEnableState, name, character)
     if not ok then return 0 end
     return state or 0
 end
@@ -145,18 +156,18 @@ function NemAddonManager:IsAddOnEnabled(name)
     return self:GetAddOnEnableState(name) > 0
 end
 
---- Enables an addon for every character.
-function NemAddonManager:EnableAddOn(name)
+--- Enables an addon for every character (or a specific character when supplied).
+function NemAddonManager:EnableAddOn(name, character)
     if C_AddOns.EnableAddOn and name then
-        C_AddOns.EnableAddOn(name, nil)
+        C_AddOns.EnableAddOn(name, character)
     end
 end
 
---- Disables an addon for every character. Locked addons are silently skipped.
-function NemAddonManager:DisableAddOn(name)
+--- Disables an addon for every character (or a specific character when supplied). Locked addons are silently skipped.
+function NemAddonManager:DisableAddOn(name, character)
     if not name or self:IsAddonLocked(name) then return end
     if C_AddOns.DisableAddOn then
-        C_AddOns.DisableAddOn(name, nil)
+        C_AddOns.DisableAddOn(name, character)
     end
 end
 
@@ -949,8 +960,10 @@ function NemAddonManager:ResolveEffectiveAddons(profileName)
     for hardName in pairs(HARD_LOCKED_ADDONS) do push(hardName, true) end
 
     -- Breadth-first closure. `seen` also makes circular dependencies terminate.
-    while #queue > 0 do
-        local current = table.remove(queue, 1)
+    local head = 1
+    while head <= #queue do
+        local current = queue[head]
+        head = head + 1
         if not seen[current] then
             seen[current] = true
             effective[current] = true
@@ -1300,6 +1313,7 @@ end
 
 function NemAddonManager:Init()
     local sv = EnsureSV()
+    self:ClearInstalledCache()
 
     -- Record the login-time state so "Changing this session" has a baseline.
     wipe(initialEnableState)

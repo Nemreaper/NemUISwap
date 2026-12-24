@@ -996,8 +996,12 @@ W.nemuiswap = {
         local addonProfiles = Sub(sv, "addonProfiles")
         local sets = data.addonSets or {}
         for name, set in pairs(sets) do
-            local mergedSet = BuildAddonSet(set)
-            addonProfiles[name] = { addons = mergedSet, created = time(), importedFrom = "NemUISwap" }
+            -- Preserve existing user-edited addon sets on reinstall; only create missing ones.
+            local existing = addonProfiles[name]
+            if type(existing) ~= "table" or type(existing.addons) ~= "table" then
+                local mergedSet = BuildAddonSet(set)
+                addonProfiles[name] = { addons = mergedSet, created = time(), importedFrom = "NemUISwap" }
+            end
         end
         local profiles = Sub(sv, "profiles")
         local profile = type(profiles[NEM_PROFILE]) == "table" and profiles[NEM_PROFILE] or {}
@@ -1039,15 +1043,23 @@ W.nemuiswap = {
             }
         end
         local sets = {}
-        for name, set in pairs(data.addonSets or {}) do
-            sets[name] = { addons = BuildAddonSet(set) }
+        local actualSets = {}
+        local ap = type(sv) == "table" and type(sv.addonProfiles) == "table" and sv.addonProfiles or nil
+        for name in pairs(data.addonSets or {}) do
+            sets[name] = true
+            local cur = ap and ap[name]
+            actualSets[name] = (type(cur) == "table" and type(cur.addons) == "table") and true or false
         end
         local tailored = TailorTargets(TemplateTargets(data), selectedAddons, options)
         return {
             addonProfiles = sets,
             profileKeys = { [nemKey] = NEM_PROFILE },
             profiles = { [NEM_PROFILE] = { targets = tailored } },
-        }, sv
+        }, {
+            addonProfiles = actualSets,
+            profileKeys = type(sv) == "table" and sv.profileKeys or nil,
+            profiles = type(sv) == "table" and sv.profiles or nil,
+        }
     end,
 }
 

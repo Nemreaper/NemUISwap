@@ -221,6 +221,11 @@ function ns.AddonState(folder)
     return "disabled"
 end
 
+local function IsAddonLoadedForWrite(addon)
+    if addon == "NemUISwap" then return true end
+    return C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(addon) == true
+end
+
 local function GetInstallerSV()
     if type(NemUISwapSV) ~= "table" then NemUISwapSV = {} end
     local sv = NemUISwapSV
@@ -251,7 +256,9 @@ function ns.GetPendingInstall()
         return nil
     end
     local pending = sv.pendingInstall
-    if pending.by ~= ns.DashKey()
+    local key = ns.DashKey()
+    if key == nil then return nil end
+    if pending.by ~= key
         or type(pending.at) ~= "number"
         or (time() - pending.at) > PENDING_INSTALL_TTL then
         sv.pendingInstall = nil
@@ -317,7 +324,7 @@ function ns.GetAppliedProfileVersion(folder)
     end
     if type(sv.installed) == "table" and sv.installed.version ~= nil then
         local key = ns.DashKey()
-        local v = sv.verify and sv.verify[key]
+        local v = key ~= nil and sv.verify and sv.verify[key] or nil
         if (v and v.selected and v.selected[folder]) or ns.GetAddonStatus(folder) == "applied" then
             return sv.installed.version
         end
@@ -411,19 +418,33 @@ end
 function ns.GetDisabledBackedUpAddons()
     local b = GetBackupContainer()
     local out = {}
-    if not (b and b.account and type(b.account.vars) == "table") then return out end
-    local backedVars = b.account.vars
+    if type(b) ~= "table" then return out end
+    local accVars = (type(b.account) == "table" and type(b.account.vars) == "table") and b.account.vars or nil
+    local key = ns.DashKey()
+    local charB = (key ~= nil and type(b.chars) == "table") and b.chars[key] or nil
+    local charVars = (type(charB) == "table" and type(charB.vars) == "table") and charB.vars or nil
+    if not accVars and not charVars then return out end
     local seen = {}
     for addon, payload in pairs(ns.Data.addons or {}) do
         if addon ~= "NemUISwap" and not seen[addon] then
             local hasBackup = false
-            for var in pairs(payload.account or {}) do
-                if backedVars[var] ~= nil then
-                    hasBackup = true
-                    break
+            if accVars then
+                for var in pairs(payload.account or {}) do
+                    if accVars[var] ~= nil then
+                        hasBackup = true
+                        break
+                    end
                 end
             end
-            if hasBackup and ns.AddonState(addon) == "disabled" then
+            if not hasBackup and charVars then
+                for var in pairs(payload.character or {}) do
+                    if charVars[var] ~= nil then
+                        hasBackup = true
+                        break
+                    end
+                end
+            end
+            if hasBackup and not IsAddonLoadedForWrite(addon) then
                 seen[addon] = true
                 out[#out + 1] = addon
             end
@@ -431,11 +452,13 @@ function ns.GetDisabledBackedUpAddons()
     end
     for var, meta in pairs(RETIRED_BACKUP_VARS) do
         local addon = meta.addon
-        if meta.scope == "account" and addon and addon ~= "NemUISwap"
-            and not seen[addon] and backedVars[var] ~= nil
-            and ns.AddonState(addon) == "disabled" then
-            seen[addon] = true
-            out[#out + 1] = addon
+        if addon and addon ~= "NemUISwap" and not seen[addon] then
+            local hasBackup = (meta.scope == "account" and accVars and accVars[var] ~= nil)
+                or (meta.scope == "character" and charVars and charVars[var] ~= nil)
+            if hasBackup and not IsAddonLoadedForWrite(addon) then
+                seen[addon] = true
+                out[#out + 1] = addon
+            end
         end
     end
     table.sort(out)
@@ -455,6 +478,12 @@ local function IsAddonRecordedInstalled(sv, folder)
     return false
 end
 
+local addonStatusCache = {}
+
+function ns.ClearAddonStatusCache()
+    wipe(addonStatusCache)
+end
+
 function ns.GetAddonStatus(folder, dbName)
     local state = ns.AddonState(folder)
     if state == "missing" then return "missing" end
@@ -468,7 +497,7 @@ function ns.GetAddonStatus(folder, dbName)
 
     local sv = ns.sv or (NemUISwapSV and NemUISwapSV.installer)
     local key = ns.DashKey()
-    local v = sv and sv.verify and sv.verify[key]
+    local v = key ~= nil and sv and sv.verify and sv.verify[key] or nil
 
     if v and not v.pending then
         if v.failed and (v.failed[folder] or 0) > 0 then
@@ -486,43 +515,72 @@ function ns.GetAddonStatus(folder, dbName)
         return "unconfigured"
     end
 
-    local savedSelected = (v and v.selected) or (sv and sv.selected and sv.selected[key])
+    local savedSelected = (v and v.selected) or (key ~= nil and sv and sv.selected and sv.selected[key]) or nil
+    local tlxMode = type(sv) == "table" and type(sv.installed) == "table" and sv.installed.talentLoadoutsMode or nil
+    local cached = addonStatusCache[folder]
+    if cached
+        and cached.state == state
+        and cached.key == key
+        and cached.installed == (sv and sv.installed)
+        and cached.verify == v
+        and cached.selected == savedSelected
+        and cached.tlxMode == tlxMode then
+        return cached.status
+    end
+
     local savedOptions = v and v.options
-    if type(sv) == "table" and type(sv.installed) == "table" and sv.installed.talentLoadoutsMode then
+    if tlxMode then
         if type(savedOptions) ~= "table" then
-            savedOptions = { talentLoadoutsMode = sv.installed.talentLoadoutsMode }
+            savedOptions = { talentLoadoutsMode = tlxMode }
         elseif savedOptions.talentLoadoutsMode == nil then
             savedOptions = ns.DeepCopy(savedOptions)
-            savedOptions.talentLoadoutsMode = sv.installed.talentLoadoutsMode
+            savedOptions.talentLoadoutsMode = tlxMode
         end
     end
     local hasData, hasUnknown = false, false
+    local result = "applied"
     for _, scope in ipairs({ "account", "character" }) do
         for var, entry in pairs(payload[scope] or {}) do
             local w = ns.Writers and ns.Writers[entry.model]
             if w and w.expect and entry.verify ~= false then
-                if not _G[var] then return "unconfigured" end
+                if not _G[var] then
+                    result = "unconfigured"
+                    break
+                end
                 local ok, expected, actual, isUnknown = pcall(w.expect, var, ns.Materialize(entry.data), savedSelected, savedOptions)
                 if not ok or isUnknown or expected == nil then
                     hasUnknown = true
                 else
                     hasData = true
                     local diffs = ns.CountDifferences(expected, actual, 1)
-                    if diffs > 0 then return "unconfigured" end
+                    if diffs > 0 then
+                        result = "unconfigured"
+                        break
+                    end
                 end
             end
         end
+        if result == "unconfigured" then break end
     end
 
-    if hasUnknown then
-        return "unknown"
+    if result ~= "unconfigured" then
+        if hasUnknown then
+            result = "unknown"
+        elseif hasData then
+            result = "applied"
+        end
     end
 
-    if hasData then
-        return "applied"
-    end
-
-    return "applied"
+    addonStatusCache[folder] = {
+        status = result,
+        state = state,
+        key = key,
+        installed = sv and sv.installed,
+        verify = v,
+        selected = savedSelected,
+        tlxMode = tlxMode,
+    }
+    return result
 end
 
 -- ============================================================
@@ -542,6 +600,7 @@ end
 -- Edit Mode Helpers
 -- ============================================================
 local LAYOUT_ACCOUNT = Enum.EditModeLayoutType and Enum.EditModeLayoutType.Account or 1
+local LAYOUT_CHARACTER = Enum.EditModeLayoutType and Enum.EditModeLayoutType.Character or 2
 -- Blizzard EditModeManager.lua:946-948,1437 & EditModePresetLayoutsManager.lua:5-21:
 -- activeLayout is 1-based into [...presets, ...GetLayouts().layouts]. The preset count comes from
 -- Enum.EditModePresetLayoutsMeta.NumValues: 2 (Modern, Classic) on Forever and Retail 12.1.5, 3 on
@@ -722,6 +781,67 @@ local function CheckEditModeRoom(incoming)
     return true
 end
 
+local function ReadActiveEditModeInfo(current)
+    local activeName, activePreset = nil, 1
+    local activeIdx = type(current) == "table" and current.activeLayout or nil
+    if type(activeIdx) == "number" then
+        local presetCount = EditModePresetCount()
+        if activeIdx > presetCount then
+            local activeInfo = type(current.layouts) == "table" and current.layouts[activeIdx - presetCount] or nil
+            if type(activeInfo) == "table" and type(activeInfo.layoutName) == "string" then
+                activeName = activeInfo.layoutName
+            end
+        elseif activeIdx >= 1 and activeIdx <= presetCount then
+            activePreset = activeIdx
+        end
+    end
+    return activeName, activePreset
+end
+
+local function ResolveActiveEditModeLayout(layouts, activeName, activePreset)
+    local presetCount = EditModePresetCount()
+    local fallbackPreset = (type(activePreset) == "number" and activePreset >= 1
+        and activePreset <= presetCount) and activePreset or 1
+    if type(activeName) == "string" and activeName ~= "" and type(layouts) == "table" then
+        for i, l in ipairs(layouts) do
+            if type(l) == "table" and l.layoutName == activeName then
+                return i + presetCount
+            end
+        end
+    end
+    return fallbackPreset
+end
+
+-- Blizzard keeps Account layouts before Character layouts (EditModeManager.lua:1567-1588).
+-- Placing added Account layouts ahead of existing Character layouts, sorted by name, prevents
+-- activeLayout indices from drifting when the client reloads.
+local function MergeLayoutsAccountBeforeCharacter(existingLayouts, skipSet, addedList)
+    local accountLayouts, charLayouts = {}, {}
+    for _, l in ipairs(existingLayouts or {}) do
+        if not (type(l) == "table" and skipSet and skipSet[l.layoutName]) then
+            if type(l) == "table" and l.layoutType == LAYOUT_CHARACTER then
+                charLayouts[#charLayouts + 1] = l
+            else
+                accountLayouts[#accountLayouts + 1] = l
+            end
+        end
+    end
+    local addedAccount, addedChar = {}, {}
+    for _, info in ipairs(addedList or {}) do
+        if type(info) == "table" and info.layoutType == LAYOUT_CHARACTER then
+            addedChar[#addedChar + 1] = info
+        else
+            addedAccount[#addedAccount + 1] = info
+        end
+    end
+    local kept = {}
+    for _, l in ipairs(accountLayouts) do kept[#kept + 1] = l end
+    for _, l in ipairs(addedAccount) do kept[#kept + 1] = l end
+    for _, l in ipairs(charLayouts) do kept[#kept + 1] = l end
+    for _, l in ipairs(addedChar) do kept[#kept + 1] = l end
+    return kept
+end
+
 local function WriteEditMode(incoming)
     if ns.IsEditModeLayoutsReady and not ns.IsEditModeLayoutsReady() then
         return false, (ns.L and ns.L["Edit Mode layouts are not loaded yet."]
@@ -732,12 +852,20 @@ local function WriteEditMode(incoming)
         return false, (ns.L and ns.L["Edit Mode layouts are not loaded yet."]
             or "Edit Mode layouts are not loaded yet.")
     end
-    local kept = {}
-    for _, l in ipairs(current.layouts) do
-        if not incoming[l.layoutName] then kept[#kept + 1] = l end
+    local hadActiveNum = type(current.activeLayout) == "number"
+    local activeName, activePreset = ReadActiveEditModeInfo(current)
+    local incomingNames = {}
+    for name in pairs(incoming) do incomingNames[#incomingNames + 1] = name end
+    table.sort(incomingNames)
+    local addedList = {}
+    for _, name in ipairs(incomingNames) do
+        addedList[#addedList + 1] = incoming[name]
     end
-    for _, info in pairs(incoming) do kept[#kept + 1] = info end
+    local kept = MergeLayoutsAccountBeforeCharacter(current.layouts, incoming, addedList)
     current.layouts = kept
+    if hadActiveNum then
+        current.activeLayout = ResolveActiveEditModeLayout(kept, activeName, activePreset)
+    end
     local saveOk, saveErr = pcall(C_EditMode.SaveLayouts, current)
     if not saveOk then
         ns.Log("install", "edit mode SaveLayouts failed: %s", tostring(saveErr))
@@ -759,18 +887,7 @@ local function BackupEditMode(incoming)
     if not ok or type(current) ~= "table" or type(current.layouts) ~= "table" then
         return saved, types, activeName, activePreset
     end
-    local activeIdx = current.activeLayout
-    if type(activeIdx) == "number" then
-        local presetCount = EditModePresetCount()
-        if activeIdx > presetCount then
-            local activeInfo = current.layouts[activeIdx - presetCount]
-            if type(activeInfo) == "table" and type(activeInfo.layoutName) == "string" then
-                activeName = activeInfo.layoutName
-            end
-        elseif activeIdx >= 1 and activeIdx <= presetCount then
-            activePreset = activeIdx
-        end
-    end
+    activeName, activePreset = ReadActiveEditModeInfo(current)
     for _, l in ipairs(current.layouts) do
         if incoming[l.layoutName] then
             local convOk, str = pcall(C_EditMode.ConvertLayoutInfoToString, l)
@@ -782,20 +899,6 @@ local function BackupEditMode(incoming)
         end
     end
     return saved, types, activeName, activePreset
-end
-
-local function ResolveActiveEditModeLayout(layouts, activeName, activePreset)
-    local presetCount = EditModePresetCount()
-    local fallbackPreset = (type(activePreset) == "number" and activePreset >= 1
-        and activePreset <= presetCount) and activePreset or 1
-    if type(activeName) == "string" and activeName ~= "" and type(layouts) == "table" then
-        for i, l in ipairs(layouts) do
-            if type(l) == "table" and l.layoutName == activeName then
-                return i + presetCount
-            end
-        end
-    end
-    return fallbackPreset
 end
 
 -- savedTypes holds each saved layout's original layoutType. Backups written before it existed
@@ -884,15 +987,14 @@ local function RestoreEditMode(saved, activeName, activePreset, savedTypes, adde
         return false, "unreadable"
     end
     table.sort(restoredNames)
-    local kept = {}
-    for _, l in ipairs(current.layouts) do
-        if not restoredByName[l.layoutName] and not removeAdded[l.layoutName] then
-            kept[#kept + 1] = l
-        end
-    end
+    local skipSet = {}
+    for name in pairs(restoredByName) do skipSet[name] = true end
+    for name in pairs(removeAdded) do skipSet[name] = true end
+    local restoredList = {}
     for _, name in ipairs(restoredNames) do
-        kept[#kept + 1] = restoredByName[name]
+        restoredList[#restoredList + 1] = restoredByName[name]
     end
+    local kept = MergeLayoutsAccountBeforeCharacter(current.layouts, skipSet, restoredList)
     current.layouts = kept
     current.activeLayout = ResolveActiveEditModeLayout(kept, activeName, activePreset)
     local saveOk, saveErr = pcall(C_EditMode.SaveLayouts, current)
@@ -927,11 +1029,6 @@ end
 -- ============================================================
 -- Backups
 -- ============================================================
-local function IsAddonLoadedForWrite(addon)
-    if addon == "NemUISwap" then return true end
-    return C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(addon) == true
-end
-
 local function ShouldProcessAddon(addon, selectedAddons, options)
     if addon == "NemUISwap" then
         if type(options) == "table" and options.profileUpdateOnly == true then
@@ -1024,6 +1121,9 @@ function ns.BackupAccount(incoming, selectedAddons, options)
             for var, _ in pairs(payload.account or {}) do
                 if b.vars[var] == nil then
                     b.vars[var] = ns.DeepCopy(_G[var]) or false
+                    if var == "NemUISwapSV" then
+                        b.nemUISwapRestored = nil
+                    end
                 end
                 if var == "MasqueDB" and b.masqueClassColor == nil then
                     local priorCharFlag = FindCharMasqueClassColorBackup(backups)
@@ -1133,6 +1233,7 @@ end
 
 function ns.BackupCharacter(charKey, selectedAddons, options)
     local key = charKey or ns.DashKey()
+    if key == nil then return false end
     local backups = GetBackupContainer()
     backups.chars = backups.chars or {}
     backups.chars[key] = backups.chars[key] or { at = time(), vars = {} }
@@ -1192,13 +1293,15 @@ end
 function ns.HasBackup()
     local b = GetBackupContainer()
     if not b then return false end
-    return b.account ~= nil or (b.chars and b.chars[ns.DashKey()] ~= nil)
+    local key = ns.DashKey()
+    return b.account ~= nil or (key ~= nil and b.chars and b.chars[key] ~= nil)
 end
 
 function ns.BackupDate()
     local b = GetBackupContainer()
     if not b then return nil end
-    local at = (b.account and b.account.at) or (b.chars and b.chars[ns.DashKey()] and b.chars[ns.DashKey()].at)
+    local key = ns.DashKey()
+    local at = (b.account and b.account.at) or (key ~= nil and b.chars and b.chars[key] and b.chars[key].at)
     return at and date("%Y-%m-%d %H:%M", at) or nil
 end
 
@@ -1206,7 +1309,7 @@ function ns.GetBackupSummary()
     local b = GetBackupContainer()
     local key = ns.DashKey()
     local acc = b and b.account
-    local ch = b and b.chars and b.chars[key]
+    local ch = (key ~= nil and b and b.chars) and b.chars[key] or nil
     local hasBackup = (acc ~= nil) or (ch ~= nil)
     local addonCount = 0
     local counted = {}
@@ -1264,7 +1367,8 @@ function ns.GetAddonBackupDate(folder)
     local b = GetBackupContainer()
     if type(b) ~= "table" then return nil end
     local acc = b.account
-    local ch = b.chars and b.chars[ns.DashKey()]
+    local key = ns.DashKey()
+    local ch = (key ~= nil and b.chars) and b.chars[key] or nil
     if type(payload) == "table" then
         if type(acc) == "table" and type(acc.vars) == "table" then
             for var in pairs(payload.account or {}) do
@@ -1833,6 +1937,7 @@ end
 ns.MigrateInstalledSVAnchors = ns.MigrateExistingSVAnchors
 
 function ns.Install(selectedAddons, options, targetMode, installMeta)
+    ns.ClearAddonStatusCache()
     local isResumed = type(installMeta) == "table" and installMeta.resumed == true
     local sv = ns.sv or GetInstallerSV()
     -- A resumed install keeps its pending record until it succeeds, so a refusal can be retried
@@ -2174,6 +2279,7 @@ function ns.Install(selectedAddons, options, targetMode, installMeta)
 end
 
 function ns.ApplyCharacter(selectedAddons, options, targetMode)
+    ns.ClearAddonStatusCache()
     local ok, why = ns.CanRun()
     if not ok then return Refuse(why) end
     local sv = ns.sv or GetInstallerSV()
@@ -2281,17 +2387,17 @@ local function QueueRestoredFlats(vars, scope)
     end
 end
 
-local function IsAccountVarAddonDisabled(var)
+local function IsVarAddonNotLoaded(var, scope)
     for addon, payload in pairs(ns.Data.addons or {}) do
-        if addon ~= "NemUISwap" and type(payload.account) == "table" and payload.account[var] ~= nil then
-            if ns.AddonState(addon) == "disabled" then
+        if addon ~= "NemUISwap" and type(payload[scope]) == "table" and payload[scope][var] ~= nil then
+            if not IsAddonLoadedForWrite(addon) then
                 return true, addon
             end
         end
     end
     local retired = RETIRED_BACKUP_VARS[var]
-    if retired and retired.scope == "account" and retired.addon and retired.addon ~= "NemUISwap" then
-        if ns.AddonState(retired.addon) == "disabled" then
+    if retired and retired.scope == scope and retired.addon and retired.addon ~= "NemUISwap" then
+        if not IsAddonLoadedForWrite(retired.addon) then
             return true, retired.addon
         end
     end
@@ -2307,37 +2413,43 @@ function ns.Restore()
     end
     local b = GetBackupContainer()
     local key = ns.DashKey()
-    if not b or (b.account == nil and not (b.chars and b.chars[key])) then
+    if not b or (b.account == nil and not (key ~= nil and b.chars and b.chars[key])) then
         return Refuse(ns.L and ns.L["No backup found to restore."] or "No backup found to restore.")
     end
     if ns.ClearPendingLogoutFlats then
         ns.ClearPendingLogoutFlats()
     end
+    ns.ClearAddonStatusCache()
     local restoredAccount = false
+    local shouldRestoreNemUISwapAccount = false
     local restoredMasqueClassColor = false
+    local backedNemUISwapSV = nil
+    local keptNotLoadedAddons = {}
+    local keptNotLoadedSeen = {}
     if b.account then
         restoredAccount = true
+        shouldRestoreNemUISwapAccount = (b.account.nemUISwapRestored ~= true)
         local accountVars = b.account.vars or {}
+        if shouldRestoreNemUISwapAccount and type(accountVars.NemUISwapSV) == "table" then
+            backedNemUISwapSV = accountVars.NemUISwapSV
+        end
         local restorableVars = {}
-        local keptDisabledVars = {}
-        local keptDisabledAddons = {}
-        local keptDisabledSeen = {}
+        local keptAccountVars = {}
         for var, val in pairs(accountVars) do
-            local isDisabled, ownerAddon = IsAccountVarAddonDisabled(var)
-            if isDisabled then
-                keptDisabledVars[var] = val
-                if ownerAddon and not keptDisabledSeen[ownerAddon] then
-                    keptDisabledSeen[ownerAddon] = true
-                    keptDisabledAddons[#keptDisabledAddons + 1] = ownerAddon
+            local notLoaded, ownerAddon = IsVarAddonNotLoaded(var, "account")
+            if notLoaded then
+                keptAccountVars[var] = val
+                if ownerAddon and not keptNotLoadedSeen[ownerAddon] then
+                    keptNotLoadedSeen[ownerAddon] = true
+                    keptNotLoadedAddons[#keptNotLoadedAddons + 1] = ownerAddon
                 end
             else
                 restorableVars[var] = val
             end
         end
-        table.sort(keptDisabledAddons)
         RestoreVars(restorableVars)
         QueueRestoredFlats(restorableVars, "account")
-        if b.account.masqueClassColor ~= nil and not keptDisabledVars["MasqueDB"] then
+        if b.account.masqueClassColor ~= nil and not keptAccountVars["MasqueDB"] then
             SetMasqueClassColorPref(b.account.masqueClassColor == true)
             restoredMasqueClassColor = true
             ClearCharMasqueClassColorBackups(b)
@@ -2363,18 +2475,21 @@ function ns.Restore()
             emRestored = RestoreEditMode(b.account.editMode, b.account.editModeActive,
                 b.account.editModePreset, b.account.editModeTypes, b.account.editModeAdded)
         end
-        local hasKeptDisabled = (next(keptDisabledVars) ~= nil)
-        if emRestored and not hasKeptDisabled then
+        local hasKeptAccount = (next(keptAccountVars) ~= nil)
+        if emRestored and not hasKeptAccount then
             b.account = nil
         else
-            -- Preserve un-restorable disabled-addon vars and/or Edit Mode layouts so a later
-            -- Restore (once enabled / ready) can put them back without data loss.
+            -- Preserve un-restorable not-loaded addon vars and/or Edit Mode layouts so a later
+            -- Restore (once loaded / ready) can put them back without data loss.
+            -- Mark nemUISwapRestored = true so follow-up passes never re-run NemUISwapSV
+            -- restore/cleanup and wipe already-restored or user-created NemPvE/NemPvP sets.
             b.account = {
                 at = b.account.at,
                 by = b.account.by,
-                vars = keptDisabledVars,
+                vars = keptAccountVars,
                 cvars = {},
-                masqueClassColor = keptDisabledVars["MasqueDB"] and b.account.masqueClassColor or nil,
+                nemUISwapRestored = true,
+                masqueClassColor = keptAccountVars["MasqueDB"] and b.account.masqueClassColor or nil,
                 editMode = (not emRestored) and b.account.editMode or {},
                 editModeTypes = (not emRestored) and b.account.editModeTypes or nil,
                 editModeAdded = (not emRestored) and b.account.editModeAdded or nil,
@@ -2389,17 +2504,6 @@ function ns.Restore()
                     ns.SetSetupStatus(notReady, "warn")
                 end
             end
-            if hasKeptDisabled then
-                local disabledMsg = string.format(
-                    (ns.L and ns.L["Kept backups for %d disabled addon(s): %s. Enable them and run Restore again."]
-                        or "Kept backups for %d disabled addon(s): %s. Enable them and run Restore again."),
-                    #keptDisabledAddons, table.concat(keptDisabledAddons, ", "))
-                ns.Log("install", "restore kept disabled-addon backups: %s", table.concat(keptDisabledAddons, ", "))
-                ns.Print("%s", disabledMsg)
-                if ns.SetSetupStatus then
-                    ns.SetSetupStatus(disabledMsg, "warn")
-                end
-            end
         end
         local accSV = GetInstallerSV()
         accSV.installed = nil
@@ -2410,11 +2514,25 @@ function ns.Restore()
             _G.NemUISwapSV.prefs.talentLoadoutsMode = nil
         end
     end
-    local c = b.chars and b.chars[key]
+    local c = (key ~= nil and b.chars) and b.chars[key] or nil
     if c then
         local charVars = c.vars or {}
-        RestoreVars(charVars)
-        QueueRestoredFlats(charVars, "character")
+        local restorableCharVars = {}
+        local keptCharVars = {}
+        for var, val in pairs(charVars) do
+            local notLoaded, ownerAddon = IsVarAddonNotLoaded(var, "character")
+            if notLoaded then
+                keptCharVars[var] = val
+                if ownerAddon and not keptNotLoadedSeen[ownerAddon] then
+                    keptNotLoadedSeen[ownerAddon] = true
+                    keptNotLoadedAddons[#keptNotLoadedAddons + 1] = ownerAddon
+                end
+            else
+                restorableCharVars[var] = val
+            end
+        end
+        RestoreVars(restorableCharVars)
+        QueueRestoredFlats(restorableCharVars, "character")
         if not restoredMasqueClassColor and c.masqueClassColor ~= nil then
             SetMasqueClassColorPref(c.masqueClassColor == true)
             ClearCharMasqueClassColorBackups(b)
@@ -2442,41 +2560,64 @@ function ns.Restore()
                 end
             end
         end
-        if cdmRestored then
+        local hasKeptChar = (next(keptCharVars) ~= nil)
+        if cdmRestored and not hasKeptChar then
             b.chars[key] = nil
         else
             b.chars[key] = {
                 at = c.at,
-                vars = {},
+                vars = keptCharVars,
                 cvars = {},
-                cdm = c.cdm,
+                cdm = (not cdmRestored) and c.cdm or nil,
             }
+        end
+    end
+    if #keptNotLoadedAddons > 0 then
+        table.sort(keptNotLoadedAddons)
+        local notLoadedMsg = string.format(
+            (ns.L and ns.L["Kept backups for %d addon(s) that are not loaded: %s. Enable or load them and run Restore again."]
+                or "Kept backups for %d addon(s) that are not loaded: %s. Enable or load them and run Restore again."),
+            #keptNotLoadedAddons, table.concat(keptNotLoadedAddons, ", "))
+        ns.Log("install", "restore kept not-loaded addon backups: %s", table.concat(keptNotLoadedAddons, ", "))
+        ns.Print("%s", notLoadedMsg)
+        if ns.SetSetupStatus then
+            ns.SetSetupStatus(notLoadedMsg, "warn")
         end
     end
     local sv = GetInstallerSV()
     sv.pendingInstall = nil
-    if sv.verify then sv.verify[key] = nil end
+    if key ~= nil and sv.verify then sv.verify[key] = nil end
     local nemKey = ns.NemKey()
     local rootSV = _G.NemUISwapSV
     if type(rootSV) == "table" then
+        local backedProfileKeys = backedNemUISwapSV and type(backedNemUISwapSV.profileKeys) == "table"
+            and backedNemUISwapSV.profileKeys or nil
+        local function RestoreProfileKeyTarget(ck)
+            local prev = backedProfileKeys and backedProfileKeys[ck]
+            if type(prev) == "string" and prev ~= "" and prev ~= "NemUI"
+                and type(rootSV.profiles) == "table" and type(rootSV.profiles[prev]) == "table" then
+                return prev
+            end
+            return "Default"
+        end
         if type(rootSV.profiles) == "table" or type(rootSV.profileKeys) == "table" then
             rootSV.profiles = type(rootSV.profiles) == "table" and rootSV.profiles or {}
             if type(rootSV.profiles["Default"]) ~= "table" then
                 rootSV.profiles["Default"] = {}
             end
             if type(rootSV.profileKeys) == "table" then
-                if restoredAccount then
+                if shouldRestoreNemUISwapAccount then
                     for ck, pname in pairs(rootSV.profileKeys) do
                         if pname == "NemUI" then
-                            rootSV.profileKeys[ck] = "Default"
+                            rootSV.profileKeys[ck] = RestoreProfileKeyTarget(ck)
                         end
                     end
-                elseif nemKey and rootSV.profileKeys[nemKey] == "NemUI" then
-                    rootSV.profileKeys[nemKey] = "Default"
+                elseif not restoredAccount and nemKey and rootSV.profileKeys[nemKey] == "NemUI" then
+                    rootSV.profileKeys[nemKey] = RestoreProfileKeyTarget(nemKey)
                 end
             end
         end
-        if restoredAccount and type(rootSV._migratedCharProfile) == "table" then
+        if shouldRestoreNemUISwapAccount and type(rootSV._migratedCharProfile) == "table" then
             for ck, pname in pairs(rootSV._migratedCharProfile) do
                 if pname == "NemUI" then
                     rootSV._migratedCharProfile[ck] = nil
@@ -2486,15 +2627,42 @@ function ns.Restore()
                 rootSV._migratedCharProfile = nil
             end
         end
-        if restoredAccount and type(rootSV.addonProfiles) == "table" then
+        if shouldRestoreNemUISwapAccount then
+            local backedAddonProfiles = backedNemUISwapSV and type(backedNemUISwapSV.addonProfiles) == "table"
+                and backedNemUISwapSV.addonProfiles or nil
             local nusEntry = ns.Data and ns.Data.addons and ns.Data.addons.NemUISwap
                 and ns.Data.addons.NemUISwap.account and ns.Data.addons.NemUISwap.account.NemUISwapSV
             local addonSets = nusEntry and ((nusEntry.data and nusEntry.data.addonSets) or nusEntry.addonSets)
             if type(addonSets) == "table" then
                 for setName in pairs(addonSets) do
-                    rootSV.addonProfiles[setName] = nil
+                    local priorSet = backedAddonProfiles and backedAddonProfiles[setName]
+                    if type(priorSet) == "table" then
+                        if type(rootSV.addonProfiles) ~= "table" then
+                            rootSV.addonProfiles = {}
+                        end
+                        rootSV.addonProfiles[setName] = ns.DeepCopy(priorSet)
+                    elseif type(rootSV.addonProfiles) == "table" then
+                        rootSV.addonProfiles[setName] = nil
+                    end
                 end
             end
+        end
+        if type(rootSV.chars) == "table" and key ~= nil and type(rootSV.chars[key]) == "table" then
+            rootSV.chars[key].pendingApply = nil
+            rootSV.chars[key].pendingSwapToast = nil
+            rootSV.chars[key].pendingSwapSummary = nil
+            rootSV.chars[key].currentMode = nil
+            rootSV.chars[key].swapIncomplete = nil
+        end
+    end
+    local nus = _G.NemUISwap
+    if type(nus) == "table" then
+        if type(nus.CancelPendingApply) == "function" then
+            pcall(nus.CancelPendingApply, nus)
+        end
+        if type(nus.db) == "table" then
+            nus.db.currentMode = nil
+            nus.db.swapIncomplete = nil
         end
     end
     if restoredAccount then
@@ -2537,6 +2705,10 @@ end
 local function RunVerify()
     local sv = ns.sv or GetInstallerSV()
     local key = ns.DashKey()
+    if key == nil then
+        local msg = ns.L and ns.L["Install verification could not finish (%s)."] or "Install verification could not finish (%s)."
+        return "partial", 0, 1, string.format(msg, "character name unreadable")
+    end
     local v = sv.verify and sv.verify[key]
     local selected = v and v.selected or (sv.selected and sv.selected[key])
     local options = v and v.options
@@ -2600,6 +2772,7 @@ local function RunVerify()
         selected = selected,
         options = options,
     }
+    ns.ClearAddonStatusCache()
     local state, summary
     if failed > 0 then
         state = "failed"
@@ -2644,7 +2817,8 @@ function ns.Verify(suppressToast)
     if not ok then
         local err = tostring(state)
         ns.Log("install", "verify aborted: %s", err)
-        local record = sv.verify and sv.verify[ns.DashKey()]
+        local key = ns.DashKey()
+        local record = key ~= nil and sv.verify and sv.verify[key] or nil
         if type(record) == "table" then
             record.pending = false
         end
@@ -2682,7 +2856,7 @@ end
 function ns.InstallerOnLogin()
     local sv = ns.sv or GetInstallerSV()
     local key = ns.DashKey()
-    local v = sv.verify and sv.verify[key]
+    local v = key ~= nil and sv.verify and sv.verify[key] or nil
     local notice = nil
     if type(sv.lastInstallNotice) == "string" and sv.lastInstallNotice ~= "" then
         notice = sv.lastInstallNotice
@@ -2750,6 +2924,7 @@ ns.Installer.ApplyCharacter = function(self, sel, opt, mode) return ns.ApplyChar
 ns.Installer.Restore = function(self) return ns.Restore() end
 ns.Installer.Verify = function(self, ...) return ns.Verify(...) end
 ns.Installer.GetAddonStatus = function(self, folder, dbName) return ns.GetAddonStatus(folder, dbName) end
+ns.Installer.ClearAddonStatusCache = function(self) return ns.ClearAddonStatusCache() end
 ns.Installer.AddonState = function(self, folder) return ns.AddonState(folder) end
 ns.Installer.HasBackup = function(self) return ns.HasBackup() end
 ns.Installer.BackupDate = function(self) return ns.BackupDate() end

@@ -5,7 +5,7 @@ ns.NUS = NUS
 
 local L = ns.L
 
-local NUS_VERSION = "v12.1.31"
+local NUS_VERSION = "v12.1.32"
 
 -- Upvalues
 local pairs, ipairs, type     = pairs, ipairs, type
@@ -282,11 +282,11 @@ end
 local function IsHealerRole()
     local specFn = (C_SpecializationInfo and C_SpecializationInfo.GetSpecialization) or GetSpecialization
     local roleFn = GetSpecializationRole
-    if type(specFn) ~= "function" or type(roleFn) ~= "function" then return false end
+    if type(specFn) ~= "function" or type(roleFn) ~= "function" then return nil end
     local okSpec, spec = pcall(specFn)
-    if not okSpec or spec == nil or IsSecretValue(spec) then return false end
+    if not okSpec or spec == nil or IsSecretValue(spec) then return nil end
     local okRole, role = pcall(roleFn, spec)
-    if not okRole or type(role) ~= "string" or IsSecretValue(role) then return false end
+    if not okRole or type(role) ~= "string" or IsSecretValue(role) then return nil end
     return role == "HEALER"
 end
 
@@ -1142,7 +1142,7 @@ local function MigrateToProfiles(sv, dashKey, profKey)
         sv.profilesMigrated = 1
     end
 
-    if type(sv._migratedCharProfile) == "table" and sv._migratedCharProfile[dashKey] then
+    if type(sv._migratedCharProfile) == "table" and dashKey ~= nil and sv._migratedCharProfile[dashKey] then
         local pname = sv._migratedCharProfile[dashKey]
         if sv.profileKeys[profKey] == nil and type(sv.profiles[pname]) == "table" then
             sv.profileKeys[profKey] = pname
@@ -1153,7 +1153,9 @@ local function MigrateToProfiles(sv, dashKey, profKey)
         end
     end
 
-    MigrateRegionalProfileKey(sv, profKey)
+    if profKey ~= nil then
+        MigrateRegionalProfileKey(sv, profKey)
+    end
 end
 
 function NUS:GetTargets()
@@ -1180,8 +1182,18 @@ function NUS:InitDB()
 
     local key = CharKey()
     local profKey = ProfileKey()
-    if type(sv.chars[key]) ~= "table" then
-        sv.chars[key] = { currentMode = nil }
+    local charEntry
+    if key ~= nil then
+        if type(sv.chars[key]) ~= "table" then
+            sv.chars[key] = { currentMode = nil }
+        end
+        charEntry = sv.chars[key]
+        self._unknownCharKey = false
+    else
+        -- F9: Unreadable character name (e.g. Forever regional surname nil/secret).
+        -- Keep a session-only table that is never written to sv.chars, and skip ApplyPending.
+        charEntry = { currentMode = nil }
+        self._unknownCharKey = true
     end
 
     -- One-time cleanup: remove legacy per-character alias of sv.installer that multiplied SV size.
@@ -1201,12 +1213,22 @@ function NUS:InitDB()
     ns.GetBackupSV()
 
     -- D-1: repair, migrate legacy chars[].targets once, bind active profile via MakeProfileDB.
-    MigrateToProfiles(sv, key, profKey)
+    if key ~= nil then
+        MigrateToProfiles(sv, key, profKey)
+    end
     local ui = ns.UI
     local makeProfileDB = (ui and ui.MakeProfileDB) or FallbackMakeProfileDB
     self.sv = sv
-    self.db = sv.chars[key]
-    self.profiles = makeProfileDB(sv, profKey, "Default")
+    self.db = charEntry
+    if key ~= nil then
+        self.profiles = makeProfileDB(sv, profKey, "Default")
+    else
+        sv.profiles = type(sv.profiles) == "table" and sv.profiles or {}
+        if type(sv.profiles["Default"]) ~= "table" then
+            sv.profiles["Default"] = {}
+        end
+        self.profiles = makeProfileDB({ profiles = sv.profiles, profileKeys = {} }, "_unknown", "Default")
+    end
     self.profile = self.profiles:ActiveTable()
     EnsureDefaultTargets(self.profile)
 
@@ -1225,11 +1247,11 @@ function NUS:InitDB()
         elseif sv.onboardingDismissed
             or (sv.installer and sv.installer.onboardingDismissed)
             or self.db.onboardingDismissed then
-            sv.onboarding.seen[profKey] = true
+            if key ~= nil then sv.onboarding.seen[profKey] = true end
             sv.onboarding.skipSetup = true
             sv.onboarding.state = "dismissed"
         elseif AnyCharUsedSwapper(sv.chars) then
-            sv.onboarding.seen[profKey] = true
+            if key ~= nil then sv.onboarding.seen[profKey] = true end
             sv.onboarding.state = "swapper"
         else
             sv.onboarding.state = "unseen"
@@ -1247,15 +1269,15 @@ function NUS:InitDB()
                 sv.onboarding.setupComplete = true
             end
             if sv.onboarding.state == "dismissed" then
-                sv.onboarding.seen[profKey] = true
+                if key ~= nil then sv.onboarding.seen[profKey] = true end
                 sv.onboarding.skipSetup = true
             elseif sv.onboarding.state == "swapper" then
-                sv.onboarding.seen[profKey] = true
+                if key ~= nil then sv.onboarding.seen[profKey] = true end
             end
             if sv.onboardingDismissed
                 or (sv.installer and sv.installer.onboardingDismissed)
                 or self.db.onboardingDismissed then
-                sv.onboarding.seen[profKey] = true
+                if key ~= nil then sv.onboarding.seen[profKey] = true end
                 sv.onboarding.skipSetup = true
             end
             sv.onboarding.legacyMigrated = true
@@ -1270,18 +1292,23 @@ function NUS:InitDB()
         end
     end
     -- Migrate legacy per-character completion/dismissal signals into onboarding.seen[profKey].
-    local instVerify = sv.installer and type(sv.installer.verify) == "table" and sv.installer.verify[key] ~= nil
-    local instByMe = sv.installer and type(sv.installer.installed) == "table" and sv.installer.installed.by == key
-    if self.db.currentMode ~= nil or self.db.altPromptDismissed or self.db.onboardingDismissed
-        or instVerify or instByMe then
-        sv.onboarding.seen[profKey] = true
+    if key ~= nil then
+        local instVerify = sv.installer and type(sv.installer.verify) == "table" and sv.installer.verify[key] ~= nil
+        local instByMe = sv.installer and type(sv.installer.installed) == "table" and sv.installer.installed.by == key
+        if self.db.currentMode ~= nil or self.db.altPromptDismissed or self.db.onboardingDismissed
+            or instVerify or instByMe then
+            sv.onboarding.seen[profKey] = true
+        end
     end
 
     MigrateTargets(self.profile)
     local dropped = RepairTargets(self.profile)
     SeedDamageMeter(self.profile)
-    self.db.lastRole = IsHealerRole()
-    if self.db.profileDirty then
+    local initRole = IsHealerRole()
+    if initRole ~= nil then
+        self.db.lastRole = initRole
+    end
+    if self.db.profileDirty or self.db.swapIncomplete then
         configurationDirty = true
     end
     if dropped > 0 then
@@ -1521,9 +1548,28 @@ local function SetCVarValue(cvar, value)
     local appliedValue = tostring(value)
     if cvar == "uiScale" then
         appliedValue = tostring(NUS:ResolveEffectiveUiScale(value))
-        local called, enabled = pcall(C_CVar.SetCVar, "useUiScale", "1")   -- uiScale requires useUiScale.
-        if not called then return false, tostring(enabled) end
-        if enabled == false then return false, "SetCVar failed: useUiScale" end
+        local okUse, curUse = pcall(C_CVar.GetCVar, "useUiScale")
+        if not (okUse and curUse ~= nil and not IsSecretValue(curUse) and tostring(curUse) == "1") then
+            local called, enabled = pcall(C_CVar.SetCVar, "useUiScale", "1")   -- uiScale requires useUiScale.
+            if not called then return false, tostring(enabled) end
+            if enabled == false then return false, "SetCVar failed: useUiScale" end
+        end
+    end
+    local okLive, liveVal = pcall(C_CVar.GetCVar, cvar)
+    if okLive and liveVal ~= nil and not IsSecretValue(liveVal) then
+        local matches = (tostring(liveVal) == appliedValue)
+        if not matches and cvar == "uiScale" then
+            local ln, an = tonumber(liveVal), tonumber(appliedValue)
+            if ln and an and math.abs(ln - an) < 0.0005 then
+                matches = true
+            end
+        end
+        if matches then
+            if cvar == "uiScale" and type(_G.NemUISwapSV) == "table" then
+                _G.NemUISwapSV.lastManagedUiScale = appliedValue
+            end
+            return true, appliedValue
+        end
     end
     local called, ok = pcall(C_CVar.SetCVar, cvar, appliedValue)
     if not called then return false, tostring(ok) end
@@ -1562,6 +1608,17 @@ local function SetEditModeLayout(name)
         if type(layout) == "table" and layout.layoutName == name then
             local targetIdx = i + presetCount
             local npe = IsPlayerNPERestricted()
+            if info.activeLayout == targetIdx then
+                requestedEditModeLayout = {
+                    name = name,
+                    activeLayout = targetIdx,
+                    confirmed = true,
+                    npeRestricted = npe,
+                }
+                DiagLog("editmode", "already active activeLayout=%d (%s) npeRestricted=%s",
+                    targetIdx, name, tostring(npe))
+                return true, "already active", npe
+            end
             requestedEditModeLayout = {
                 name = name,
                 activeLayout = targetIdx,
@@ -1603,13 +1660,14 @@ function ns.OpenMyslotUI()
     return false, "not loaded"
 end
 
--- Must mirror MiniAuras Core/Profiles/ProfileManager.lua M.PayloadKeys. MiniAuras exposes
--- no public switch API (its ProfileManager lives on a file-local addon table), so the only
--- way to drive it is to reproduce that copy here. Re-check this list on a MiniAuras update;
--- a key missing here silently stops swapping. Verified against MiniAuras 5.22.0.
+-- Mirrors MiniAuras Core/Profiles/ProfileManager.lua M.PayloadKeys (including DisableNumbers
+-- added in MiniAuras 5.50.0, keeping FontScale for older versions). SetMiniAurasProfile also
+-- unions keys from the outgoing and incoming saved profiles so future MiniAuras keys survive.
 local MINIAURAS_PAYLOAD_KEYS = {
-    "GlowType", "FontScale", "ConfigureBlizzardNameplates", "DisableSwipe",
-    "IconZoom", "ColorCountdownByTime", "CountdownColors", "FadeWithParent", "Modules",
+    GlowType = true, FontScale = true, ConfigureBlizzardNameplates = true,
+    DisableSwipe = true, DisableNumbers = true, IconZoom = true,
+    ColorCountdownByTime = true, CountdownColors = true,
+    FadeWithParent = true, Modules = true,
 }
 
 local function MutateTableInPlace(target, source)
@@ -1638,15 +1696,38 @@ function NUS:SetMiniAurasProfile(name)
     if db.ActiveProfile == name then return true end
     local payload = DeepCopy(db.Profiles[name])
     local active = db.ActiveProfile
+    local outSlot = (type(active) == "string" and active ~= "" and type(db.Profiles[active]) == "table")
+        and db.Profiles[active] or nil
+
+    local swapKeys = {}
+    for key in pairs(MINIAURAS_PAYLOAD_KEYS) do
+        swapKeys[key] = true
+    end
+    if outSlot then
+        for key in pairs(outSlot) do
+            if key ~= "Profiles" and key ~= "ActiveProfile" then
+                swapKeys[key] = true
+            end
+        end
+    end
+    for key in pairs(payload) do
+        if key ~= "Profiles" and key ~= "ActiveProfile" then
+            swapKeys[key] = true
+        end
+    end
+
     if type(active) == "string" and active ~= "" then
-        local slot = type(db.Profiles[active]) == "table" and db.Profiles[active] or {}
-        for key in pairs(slot) do slot[key] = nil end
-        for _, key in ipairs(MINIAURAS_PAYLOAD_KEYS) do
-            if db[key] ~= nil then slot[key] = DeepCopy(db[key]) end
+        local slot = outSlot or {}
+        for key in pairs(swapKeys) do
+            if db[key] ~= nil then
+                slot[key] = DeepCopy(db[key])
+            elseif MINIAURAS_PAYLOAD_KEYS[key] then
+                slot[key] = nil
+            end
         end
         db.Profiles[active] = slot
     end
-    for _, key in ipairs(MINIAURAS_PAYLOAD_KEYS) do
+    for key in pairs(swapKeys) do
         if type(payload[key]) == "table" and type(db[key]) == "table" then
             MutateTableInPlace(db[key], payload[key])
         elseif payload[key] ~= nil then
@@ -1731,7 +1812,11 @@ function NUS:SetAceDBProfile(svName, name)
 end
 
 local function ResolveValue(t, mode)
-    if IsHealerRole() and t.healerOverride and t.healerOverride.enabled then
+    local isHealer = IsHealerRole()
+    if isHealer == nil then
+        isHealer = NUS.db and NUS.db.lastRole == true
+    end
+    if isHealer and t.healerOverride and t.healerOverride.enabled then
         local value = t.healerOverride[mode]
         if value and value ~= "" then return value end
     end
@@ -1876,15 +1961,76 @@ function NUS:CancelPendingApply(keepBaseline)
     return true
 end
 
-function NUS._CaptureAddonBaseline()
+function NUS._CaptureAddonBaseline(sv)
     local mgr = ns.NemAddonManager
-    if not (mgr and mgr.GetNumAddOns and mgr.GetAddOnName and mgr.IsAddOnEnabled) then return nil end
+    if not (mgr and mgr.GetNumAddOns and mgr.GetAddOnName) then return nil end
+    local getState = mgr.GetAddOnEnableState
+    if type(getState) ~= "function" then
+        if type(mgr.IsAddOnEnabled) ~= "function" then return nil end
+        local fallback = {}
+        for i = 1, mgr:GetNumAddOns() do
+            local name = mgr:GetAddOnName(i)
+            if type(name) == "string" and name ~= ""
+                and not (mgr.IsAddonHardLocked and mgr:IsAddonHardLocked(name)) then
+                fallback[name] = { state = mgr:IsAddOnEnabled(name) and 2 or 0 }
+            end
+        end
+        return fallback
+    end
+
+    sv = sv or NUS.sv or _G.NemUISwapSV
+    local _, rawRealm = SafeIdentityCall(UnitFullName, "player")
+    rawRealm = PlainString(rawRealm) or PlainString((SafeIdentityCall(GetRealmName)))
+    local curRealm = type(rawRealm) == "string" and rawRealm:gsub("%s+", "") or nil
+    local charEntries = {}
+    local seenChars = {}
+    local function addCharKey(ck)
+        if type(ck) == "string" and ck ~= "" and not seenChars[ck] then
+            seenChars[ck] = true
+            local short, realm = ck:match("^([^%-]+)%-(.+)$")
+            local sameRealmShort = nil
+            if short and short ~= "" and curRealm and realm and realm:gsub("%s+", "") == curRealm then
+                sameRealmShort = short
+            end
+            charEntries[#charEntries + 1] = { key = ck, short = sameRealmShort }
+        end
+    end
+    if type(sv) == "table" and type(sv.chars) == "table" then
+        for ck in pairs(sv.chars) do addCharKey(ck) end
+    end
+    local curKey = CharKey()
+    if type(curKey) == "string" and curKey ~= "" then
+        addCharKey(curKey)
+    end
+    local playerName = ReadPlayerFirstName()
+    if type(playerName) == "string" and playerName ~= "" and not seenChars[playerName] then
+        seenChars[playerName] = true
+        charEntries[#charEntries + 1] = { key = playerName, short = nil }
+    end
+
     local snap = {}
     for i = 1, mgr:GetNumAddOns() do
         local name = mgr:GetAddOnName(i)
         if type(name) == "string" and name ~= ""
             and not (mgr.IsAddonHardLocked and mgr:IsAddonHardLocked(name)) then
-            snap[name] = mgr:IsAddOnEnabled(name) and true or false
+            local rawState = getState(mgr, name, nil) or 0
+            local entry = { state = rawState }
+            if rawState == 1 then
+                local perChar = {}
+                for _, cinfo in ipairs(charEntries) do
+                    local cs = getState(mgr, name, cinfo.key) or 0
+                    if cs > 0 then
+                        perChar[cinfo.key] = cs
+                    elseif cinfo.short and not perChar[cinfo.short] then
+                        local shortState = getState(mgr, name, cinfo.short) or 0
+                        if shortState > 0 then
+                            perChar[cinfo.short] = shortState
+                        end
+                    end
+                end
+                entry.chars = perChar
+            end
+            snap[name] = entry
         end
     end
     return snap
@@ -1892,26 +2038,70 @@ end
 
 function NUS._RestoreAddonBaseline(snap)
     local mgr = ns.NemAddonManager
-    if not mgr then return end
+    if not mgr or type(snap) ~= "table" then return end
     if mgr.ResetAddOns then pcall(mgr.ResetAddOns, mgr) end
-    if type(snap) == "table" and mgr.EnableAddOn and mgr.DisableAddOn then
-        for name, wasEnabled in pairs(snap) do
-            if not (mgr.IsAddonHardLocked and mgr:IsAddonHardLocked(name)) then
-                if wasEnabled then
-                    pcall(mgr.EnableAddOn, mgr, name)
-                else
-                    pcall(mgr.DisableAddOn, mgr, name)
+    if not (mgr.EnableAddOn and mgr.DisableAddOn) then return end
+    local getState = mgr.GetAddOnEnableState
+    local mutated = false
+    for name, rawEntry in pairs(snap) do
+        if not (mgr.IsAddonHardLocked and mgr:IsAddonHardLocked(name)) then
+            local wantState, chars
+            if type(rawEntry) == "table" then
+                wantState = rawEntry.state or 0
+                chars = rawEntry.chars
+            else
+                wantState = rawEntry and 2 or 0
+            end
+            local curState = type(getState) == "function"
+                and (getState(mgr, name, nil) or 0)
+                or ((mgr.IsAddOnEnabled and mgr:IsAddOnEnabled(name)) and 2 or 0)
+            if curState ~= wantState then
+                mutated = true
+                if wantState == 2 then
+                    pcall(mgr.EnableAddOn, mgr, name, nil)
+                elseif wantState == 0 then
+                    pcall(mgr.DisableAddOn, mgr, name, nil)
+                elseif wantState == 1 then
+                    pcall(mgr.DisableAddOn, mgr, name, nil)
+                    if type(chars) == "table" then
+                        for charId, charState in pairs(chars) do
+                            if type(charState) == "number" and charState > 0 then
+                                pcall(mgr.EnableAddOn, mgr, name, charId)
+                            end
+                        end
+                    end
                 end
             end
         end
-        if mgr.SaveAddOns then pcall(mgr.SaveAddOns, mgr) end
     end
+    if mutated and mgr.SaveAddOns then pcall(mgr.SaveAddOns, mgr) end
+end
+
+function NUS:_RevertAndCancelStagedSwap()
+    if not self.db then return false end
+    local hadPending = self.db.pendingApply ~= nil
+    if not self:HasStagedSwap() then return false end
+    if InCombatLockdown() then
+        return self:CancelPendingApply(true)
+    end
+    local undo = self._stagedUndo
+    local addonBaseline = self._stagedAddonBaseline
+    if addonBaseline ~= nil then
+        NUS._RestoreAddonBaseline(addonBaseline)
+    end
+    if type(undo) == "table" then
+        for i = #undo, 1, -1 do
+            pcall(undo[i])
+        end
+    end
+    self:CancelPendingApply()
+    return hadPending
 end
 
 function NUS:HasStagedSwap()
     return (self.db and self.db.pendingApply ~= nil)
         or (type(self._stagedUndo) == "table" and #self._stagedUndo > 0)
-        or self._stagedAddonBaseline ~= nil
+        or type(self._stagedAddonBaseline) == "table"
 end
 
 function NUS:UndoStagedSwap()
@@ -1930,7 +2120,9 @@ function NUS:UndoStagedSwap()
         return false
     end
 
-    NUS._RestoreAddonBaseline(addonBaseline)
+    if addonBaseline ~= nil then
+        NUS._RestoreAddonBaseline(addonBaseline)
+    end
     local reverted = true
     if type(undo) == "table" then
         for i = #undo, 1, -1 do
@@ -1961,7 +2153,7 @@ function NUS:UndoStagedSwap()
 end
 
 function NUS:MarkConfigurationDirty()
-    if self:CancelPendingApply() then
+    if self:_RevertAndCancelStagedSwap() then
         print(PREFIX .. L["staged swap cancelled because its targets changed; apply again."])
     end
     configurationDirty = true
@@ -2141,7 +2333,8 @@ function NUS:HandleRoleChanged(unit)
     if not self.db then return end
 
     local isHealer = IsHealerRole()
-    local changed = isHealer ~= self.db.lastRole
+    if isHealer == nil then return end
+    local changed = (self.db.lastRole ~= nil) and (isHealer ~= self.db.lastRole)
     self.db.lastRole = isHealer
 
     local desiredMode = self.db.currentMode
@@ -2153,7 +2346,7 @@ function NUS:HandleRoleChanged(unit)
     end
     if not changed or not desiredMode or not HasEnabledHealerOverride(self:GetTargets()) then return end
 
-    if self:CancelPendingApply() then
+    if self:_RevertAndCancelStagedSwap() then
         print(PREFIX .. L["staged swap cancelled after the role change; confirm the updated swap."])
     end
     configurationDirty = true
@@ -2605,13 +2798,26 @@ function NUS:ApplyMode(mode, reloadNow)
         return
     end
 
-    -- F3: Preserve the original pre-staged baseline across consecutive staged swaps before reload.
-    local priorUndo = type(self._stagedUndo) == "table" and self._stagedUndo or nil
-    local addonBaseline = self._stagedAddonBaseline or NUS._CaptureAddonBaseline()
-    self:CancelPendingApply(true)
-
     local targets = self:GetTargets()
     if type(targets) ~= "table" then return false end
+
+    -- F2/F3: Preserve the original pre-staged baseline across consecutive staged swaps before reload,
+    -- and capture a baseline only when an enabled addonSet or sam target exists.
+    local hasAddonSetTarget = false
+    for _, t in ipairs(targets) do
+        if type(t) == "table" and t.enabled and (t.type == "addonSet" or t.type == "sam") then
+            local val = ResolveValue(t, mode)
+            if val ~= nil and val ~= "" then
+                hasAddonSetTarget = true
+                break
+            end
+        end
+    end
+    local priorUndo = type(self._stagedUndo) == "table" and self._stagedUndo or nil
+    local hadSavedStagedAddons = type(self._stagedAddonBaseline) == "table"
+    local addonBaseline = (type(self._stagedAddonBaseline) == "table" and self._stagedAddonBaseline)
+        or (hasAddonSetTarget and NUS._CaptureAddonBaseline(self.sv) or nil)
+    self:CancelPendingApply(true)
 
     local lines, warnings, hasWork, hasDeferred = {}, {}, false, false
     local immediateSucceeded, immediateFailed, anySkipped = false, false, false
@@ -2678,7 +2884,11 @@ function NUS:ApplyMode(mode, reloadNow)
     if immediateFailed then
         self:CancelPendingApply()
         configurationDirty = true
-        NUS._RestoreAddonBaseline(addonBaseline)
+        if hadSavedStagedAddons then
+            NUS._RestoreAddonBaseline(addonBaseline)
+        elseif addonBaseline ~= nil and ns.NemAddonManager and ns.NemAddonManager.ResetAddOns then
+            pcall(ns.NemAddonManager.ResetAddOns, ns.NemAddonManager)
+        end
         -- Put back, newest first, every immediate write that succeeded before the failure,
         -- so "current mode was not changed" is true.
         local reverted = true
@@ -2765,6 +2975,7 @@ local function EditModeLayoutsReady()
 end
 
 function NUS:ApplyPending(editModeUpdated)
+    if self._unknownCharKey then return false end
     local pending = self.db and self.db.pendingApply
     if not pending then return end
     if type(pending) == "string" then
@@ -2843,6 +3054,7 @@ function NUS:ApplyPending(editModeUpdated)
         DiagLog("swap", "ApplyPending(%s) finished succeeded=%s", tostring(pending.mode), tostring(succeeded))
         if succeeded then
             self.db.currentMode = pending.mode
+            self.db.swapIncomplete = nil
             self.db.pendingSwapToast = nil
             self.db.pendingSwapSummary = nil
             self.db.profileDirty = nil
@@ -2852,11 +3064,15 @@ function NUS:ApplyPending(editModeUpdated)
             end
             self:ShowSwapToast(pending.mode, summary)
         else
+            self.db.currentMode = pending.mode
+            self.db.swapIncomplete = true
             self.db.pendingSwapToast = nil
             self.db.pendingSwapSummary = nil
             configurationDirty = true
             print(PREFIX .. string_format(
-                L["swap to |cffffd100%s|r is incomplete; current mode was not changed."], pending.mode:upper()))
+                L["swap to |cffffd100%s|r is incomplete; some post-reload targets failed."]
+                    or "swap to |cffffd100%s|r is incomplete; some post-reload targets failed.",
+                pending.mode:upper()))
         end
         self:UpdateMinimap()
         if self.RefreshOptions then self:RefreshOptions() end
@@ -2911,7 +3127,8 @@ function NUS:LogState(reason)
         type(pending) == "table" and tostring(pending.mode) or tostring(pending or "none"))
 
     local inst = self.sv and self.sv.installer
-    local v = inst and inst.verify and inst.verify[CharKey()]
+    local ck = CharKey()
+    local v = ck ~= nil and inst and inst.verify and inst.verify[ck] or nil
     local failedParts = {}
     if v and type(v.failed) == "table" then
         for addon, cnt in pairs(v.failed) do
@@ -3112,7 +3329,9 @@ local function PopulateLauncherTooltip(tooltip, _includeDrag)
     end
     local cur = NUS.db and NUS.db.currentMode
     local nextMode = (cur == "pve") and "pvp" or (cur == "pvp" and "pve" or nil)
-    local healerActive = IsHealerRole() and HasEnabledHealerOverride(NUS:GetTargets())
+    local isHealer = IsHealerRole()
+    if isHealer == nil then isHealer = NUS.db and NUS.db.lastRole == true end
+    local healerActive = isHealer and HasEnabledHealerOverride(NUS:GetTargets())
     local addDouble = tooltip.AddDoubleLine
     if addDouble then
         if cur == "pve" then
@@ -6605,7 +6824,7 @@ function NUS:BuildOptionsPanel()
         end
 
         local function MarkProfileMutated(rawMgr)
-            NUS:CancelPendingApply()
+            NUS:_RevertAndCancelStagedSwap()
             if NUS.db then
                 NUS.db.profileDirty = true
             end
@@ -6715,7 +6934,7 @@ function NUS:BuildOptionsPanel()
                 return
             end
             if CheckProfileCombat() then return end
-            NUS:CancelPendingApply()
+            NUS:_RevertAndCancelStagedSwap()
             ReloadUI()
         end
 
@@ -7518,8 +7737,8 @@ local function FormatBackupSummaryMessage(summary)
             listStr = listStr .. " " .. string_format(L["... and %d more"] or "... and %d more", #disabledBackedUp - cap)
         end
         msg = msg .. "\n\n|cffffaa00" .. string_format(
-            L["Warning: %d backed-up addon(s) are currently disabled and cannot save restored settings unless enabled first: %s"]
-                or "Warning: %d backed-up addon(s) are currently disabled and cannot save restored settings unless enabled first: %s",
+            L["Warning: %d backed-up addon(s) are not loaded and cannot save restored settings unless loaded first: %s"]
+                or "Warning: %d backed-up addon(s) are not loaded and cannot save restored settings unless loaded first: %s",
             #disabledBackedUp, listStr) .. "|r"
     end
     return msg
@@ -7548,9 +7767,9 @@ function NUS:GetSavedAltApplyArgs()
     local sourceKey = inst and type(inst.installed) == "table" and inst.installed.by or nil
 
     local vEntry = inst and type(inst.verify) == "table"
-        and (inst.verify[key] or (sourceKey and inst.verify[sourceKey])) or nil
+        and ((key ~= nil and inst.verify[key]) or (sourceKey and inst.verify[sourceKey])) or nil
     local selected = inst and type(inst.selected) == "table"
-        and (inst.selected[key] or (sourceKey and inst.selected[sourceKey])) or nil
+        and ((key ~= nil and inst.selected[key]) or (sourceKey and inst.selected[sourceKey])) or nil
     if not selected and vEntry and type(vEntry.selected) == "table" then
         selected = vEntry.selected
     end
@@ -8029,7 +8248,9 @@ NUS:SetScript("OnEvent", function(self, event, ...)
         if ns.MasqueClassColor then
             ns.MasqueClassColor:OnLogin()
         end
-        self:ApplyPending()
+        if not self._unknownCharKey then
+            self:ApplyPending()
+        end
         if self.db and self.db.pendingSwapToast and not self.db.pendingApply then
             local toastMode = self.db.pendingSwapToast
             local toastSummary = self.db.pendingSwapSummary

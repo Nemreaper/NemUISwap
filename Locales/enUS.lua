@@ -20,7 +20,7 @@ local t = {
     ["staged |cffffd100%s|r with errors"]                                 = "staged |cffffd100%s|r with errors",
     ["swap to |cffffd100%s|r failed; current mode was not changed."]       = "swap to |cffffd100%s|r failed; current mode was not changed.",
     ["completed |cffffd100%s|r swap."]                                    = "completed |cffffd100%s|r swap.",
-    ["swap to |cffffd100%s|r is incomplete; current mode was not changed."] = "swap to |cffffd100%s|r is incomplete; current mode was not changed.",
+    ["swap to |cffffd100%s|r is incomplete; some post-reload targets failed."] = "swap to |cffffd100%s|r is incomplete; some post-reload targets failed.",
     ["current mode: |cffffd100%s|r  (%s)"]                                = "current mode: |cffffd100%s|r  (%s)",
     ["on"]                                                                = "on",
     ["off"]                                                               = "off",
@@ -469,7 +469,7 @@ local t = {
     ["Miscellaneous & Libraries"] = "Miscellaneous & Libraries",
 
     -- Zero-spam onboarding, trust cues, Addon Manager & daily-driver UI
-    ["%d disabled before restore"] = "%d disabled before restore",
+    ["%d not loaded before restore"] = "%d not loaded before restore",
     ["%d profiles selected"] = "%d profiles selected",
     ["%s layout will be imported."] = "%s layout will be imported.",
     ["Apply & Reload"] = "Apply & Reload",
@@ -523,7 +523,7 @@ local t = {
     ["URL"] = "URL",
     ["Updated profile snapshot available — check to re-apply."] = "Updated profile snapshot available — check to re-apply.",
     ["Use this on alternate characters after Account profiles have already been installed. Links this character to the installed NemUI profiles, Edit Mode layout, Action Bars, and PvE/PvP addon set without overwriting Account-wide settings."] = "Use this on alternate characters after Account profiles have already been installed. Links this character to the installed NemUI profiles, Edit Mode layout, Action Bars, and PvE/PvP addon set without overwriting Account-wide settings.",
-    ["Warning: %d backed-up addon(s) are currently disabled and cannot save restored settings unless enabled first: %s"] = "Warning: %d backed-up addon(s) are currently disabled and cannot save restored settings unless enabled first: %s",
+    ["Warning: %d backed-up addon(s) are not loaded and cannot save restored settings unless loaded first: %s"] = "Warning: %d backed-up addon(s) are not loaded and cannot save restored settings unless loaded first: %s",
     ["You entered |cffffd100%s|r content, but your active mode is |cffffd100%s|r. Swap and reload now?"] = "You entered |cffffd100%s|r content, but your active mode is |cffffd100%s|r. Swap and reload now?",
     ["Your current settings are backed up before anything changes; re-running never overwrites your original backup."] = "Your current settings are backed up before anything changes; re-running never overwrites your original backup.",
     ["captured current UI into |cffffd100%s|r (%d settings)."] = "captured current UI into |cffffd100%s|r (%d settings).",
@@ -899,7 +899,7 @@ local t = {
     [" +%d more"] = " +%d more",
     ["Update in Setup"] = "Update in Setup",
     ["Dismiss"] = "Dismiss",
-    ["Kept backups for %d disabled addon(s): %s. Enable them and run Restore again."] = "Kept backups for %d disabled addon(s): %s. Enable them and run Restore again.",
+    ["Kept backups for %d addon(s) that are not loaded: %s. Enable or load them and run Restore again."] = "Kept backups for %d addon(s) that are not loaded: %s. Enable or load them and run Restore again.",
     -- Fresh-install upgrades (Edit Mode, Myslot class presets, 3-group CVars)
     ["Applies Nem's competitive FPS/clarity quality settings (Projected Textures ON, low shadows/clutter). Never touches resolution, monitor, FPS cap, or GPU settings."] = "Applies Nem's competitive FPS/clarity quality settings (Projected Textures ON, low shadows/clutter). Never touches resolution, monitor, FPS cap, or GPU settings.",
     ["Edit Mode -> %s (requested)"] = "Edit Mode -> %s (requested)",

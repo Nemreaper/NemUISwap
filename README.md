@@ -2,7 +2,7 @@
 
 One-click PvE and PvP UI swapper for addons, profiles, CVars, and Edit Mode with a built-in Addon Manager (Retail and WoW Forever).
 
-[Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download GitHub ZIP (v12.1.31)](https://github.com/Nemreaper/NemUISwap/releases/latest) · [Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P)
+[Download on CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap) · [Download GitHub ZIP (v12.1.32)](https://github.com/Nemreaper/NemUISwap/releases/latest) · [Nem's Nexus Discord](https://discord.gg/jCp23AmQ6P)
 
 ![Nem: UI Swap](images/cover.png)
 
@@ -17,7 +17,7 @@ One-click PvE and PvP UI swapper for addons, profiles, CVars, and Edit Mode with
 
 ## Download and install
 
-Latest release: **v12.1.31** (see [CHANGELOG.md](CHANGELOG.md)).
+Latest release: **v12.1.32** (see [CHANGELOG.md](CHANGELOG.md)).
 
 - **CurseForge (recommended):** Install from [CurseForge](https://www.curseforge.com/wow/addons/nem-ui-swap).
 - **Manual ZIP:** Download the latest `.zip` from [GitHub Releases](https://github.com/Nemreaper/NemUISwap/releases/latest) and extract `NemUISwap` into your `Interface/AddOns/` folder.
