@@ -2,6 +2,12 @@
 
 ---
 
+## v12.1.33 — December 25, 2026
+
+- **Modularized Core, Installer & Runtime Subsystems:** Extracted `NemRuntime.lua`, `NemUIChrome.lua` (delegating directly to `NemFramework`), `EditModeStore`, `BackupStore`, `PackCatalog`, and dedicated engine, overlay, and options UI modules for cleaner separation of concerns.
+- **Combat & Decode Guard Hardening:** Hardened combat-lockdown and profile-decode safety guards across installer and swap workflows, fixed the UI Setup update badge, and clarified rollback labels.
+- **Shared Diagnostics v4 Rev 4 & WoW Forever Gate:** Upgraded shared `NemDiagnostics.lua` to v4 rev 4 in lockstep across the Nem suite and refreshed the WoW Forever client gate.
+
 ## v12.1.32 — December 24, 2026
 
 - **Unloaded-Addon Backup Preservation Across Multi-Pass Restores:** Restoring a backup now keeps entries intact for out-of-date, missing, load-on-demand, and character-scoped addons that are not currently loaded, so multi-pass Restores can complete cleanly once those addons are enabled and loaded.

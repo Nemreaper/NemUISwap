@@ -387,6 +387,7 @@ local function IsSavedGroupDisabled(groupsTable, groupID, entry)
     end
     return false
 end
+MCC.IsSavedGroupDisabled = IsSavedGroupDisabled
 
 local function QueueForCombatEnd(opts, silentArg, explicitArg, skipUnchangedArg)
     local wantReset, wantSilent, wantExplicit, wantSkipUnchanged

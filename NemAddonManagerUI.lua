@@ -10,6 +10,7 @@
 local ADDON_NAME, ns = ...
 local Mgr = ns.NemAddonManager
 local L = ns.L
+local Chrome = ns.Chrome
 
 local string_format = string.format
 local string_lower = string.lower
@@ -49,62 +50,8 @@ local LAYOUT = {
     CHECKBOX_BORDER_UNCHECKED = { 0.60, 0.72, 0.88, 0.16 },
 }
 
-local TEX = {
-    EMBLEM_FRAME     = "Interface\\AddOns\\NemUISwap\\Media\\emblem-frame",
-    EMBLEM_ADDONS    = "Interface\\AddOns\\NemUISwap\\Media\\emblem-addons",
-    KIT              = "Interface\\AddOns\\NemUISwap\\Media\\nem-kit",
-    SHADOW           = "Interface\\AddOns\\NemUISwap\\Media\\nem-shadow",
-    GRAIN            = "Interface\\AddOns\\NemUISwap\\Media\\nem-grain",
-    PLATE            = "Interface\\AddOns\\NemUISwap\\Media\\nem-plate",
-    WELL             = "Interface\\AddOns\\NemUISwap\\Media\\nem-well",
-    GLOW             = "Interface\\AddOns\\NemUISwap\\Media\\nem-glow",
-    SEAT             = "Interface\\AddOns\\NemUISwap\\Media\\nem-seat",
-    MILLED           = "Interface\\AddOns\\NemUISwap\\Media\\nem-milled-seam",
-    HEADER_HEX       = "Interface\\AddOns\\NemUISwap\\Media\\nem-header-hex",
-    BAYGLOW          = "Interface\\AddOns\\NemUISwap\\Media\\nem-bayglow",
-    WATERMARK_ADDONS = "Interface\\AddOns\\NemUISwap\\Media\\emblem-watermark-addons",
-}
-
-local FALLBACK_PALETTE = {
-    BG_WELL        = { 0.024, 0.035, 0.063, 1.00 },
-    BG_CHROME      = { 0.063, 0.090, 0.141, 1.00 },
-    BG_CANVAS      = { 0.043, 0.063, 0.102, 1.00 },
-    BG_CANVAS_BOT  = { 0.035, 0.051, 0.086, 1.00 },
-    BG_CARD        = { 0.078, 0.114, 0.180, 1.00 },
-    BG_CARD_HEADER = { 0.102, 0.145, 0.231, 1.00 },
-    BG_RAISED      = { 0.106, 0.141, 0.208, 1.00 },
-    BG_RAISED_HOV  = { 0.137, 0.184, 0.267, 1.00 },
-    BG_CTA         = { 0.115, 0.152, 0.220, 1.00 },
-    BG_CTA_HOV     = { 0.145, 0.192, 0.275, 1.00 },
-    BORDER_NEUTRAL = { 1.0,   1.0,   1.0,   0.08 },
-    BORDER_CARD    = { 1.0,   1.0,   1.0,   0.07 },
-    BORDER_INPUT   = { 0.60,  0.72,  0.88,  0.16 },
-    HIGHLIGHT_TOP  = { 0.70,  0.82,  1.00,  0.20 },
-    TEXT_LABEL     = { 1.0,   1.0,   1.0,   1.00 },
-    TEXT_SECONDARY = { 0.58,  0.64,  0.72,  1.00 },
-    TEXT_MUTED     = { 0.40,  0.45,  0.54,  1.00 },
-    TEXT_SLASH     = { 0.54,  0.59,  0.69,  1.00 },
-    TEXT_VERSION   = { 0.58,  0.65,  0.76,  1.00 },
-    SCROLL_TRACK   = { 0.0,   0.0,   0.0,   0.34 },
-    SCROLL_THUMB   = { 0.58,  0.64,  0.72,  0.40 },
-}
-
-local KIT_CELLS = {
-    ["chevron-down"]  = { 0, 0 },
-    ["chevron-right"] = { 1, 0 },
-    ["close-x"]       = { 2, 0 },
-    ["check"]         = { 3, 0 },
-    ["lock"]          = { 0, 2 },
-    ["search"]        = { 1, 2 },
-}
-
-local FLAT_BACKDROP = {
-    bgFile   = "Interface\\Buttons\\WHITE8x8",
-    edgeFile = "Interface\\Buttons\\WHITE8x8",
-    tile     = false,
-    edgeSize = 1,
-    insets   = { left = 1, right = 1, top = 1, bottom = 1 },
-}
+-- Shared media & chrome tokens (emblem-addons + nem-shadow via NemUIChrome.lua)
+local TEX = Chrome.TEX
 
 local activeProfileName = nil
 local currentSearchText = ""
@@ -115,28 +62,22 @@ local catRowPool = {}
 
 local PREFIX = "|cff26d1ffNem: UI Swap|r: "
 
-local function GetPalette()
-    return (ns.UI and ns.UI.PALETTE) or FALLBACK_PALETTE
-end
-
-local function Clamp(v, lo, hi)
-    if v ~= v then return lo end
-    if v < lo then return lo end
-    if v > hi then return hi end
-    return v
-end
-
-local function GetClassTheme()
-    if ns.GetClassTheme then return ns.GetClassTheme() end
-    local _, class = UnitClass("player")
-    if class and C_ClassColor and C_ClassColor.GetClassColor then
-        local col = C_ClassColor.GetClassColor(class)
-        if col then return col.r, col.g, col.b end
-    end
-    local rcc = _G.RAID_CLASS_COLORS and class and _G.RAID_CLASS_COLORS[class]
-    if rcc then return rcc.r, rcc.g, rcc.b end
-    return 1, 1, 1
-end
+local GetPalette         = Chrome.GetPalette
+local Clamp              = Chrome.Clamp
+local ClassLuminance     = Chrome.ClassLuminance
+local ComputeTiers       = Chrome.ComputeTiers
+local SetGradientSafe    = Chrome.SetGradientSafe
+local DisablePixelSnap   = Chrome.DisablePixelSnap
+local MakeKitIcon        = Chrome.MakeKitIcon
+local SetAdditiveSafe    = Chrome.SetAdditiveSafe
+local ApplyBrushedGrain  = Chrome.ApplyBrushedGrain
+local ApplyMachinedPlate = Chrome.ApplyMachinedPlate
+local ApplyRecessedWell  = Chrome.ApplyRecessedWell
+local AttachDropShadow   = Chrome.AttachDropShadow
+local ApplyBackdrop      = Chrome.ApplyBackdrop
+local Reface             = Chrome.Reface
+local StyleBox           = Chrome.StyleBox
+local CreateFlatScrollBar = Chrome.CreateFlatScrollBar
 
 -- M3: Strip third-party |cAARRGGBB and |r color escapes so addon display names render cleanly in pure white
 local function StripColorCodes(str)
@@ -145,307 +86,6 @@ local function StripColorCodes(str)
     return clean
 end
 UI.StripColorCodes = StripColorCodes
-
-local function ComputeLightColor(r, g, b)
-    if ns.UI and ns.UI.ComputeLightColor then
-        return ns.UI.ComputeLightColor(r, g, b)
-    end
-    r = Clamp(tonumber(r) or 1, 0, 1)
-    g = Clamp(tonumber(g) or 1, 0, 1)
-    b = Clamp(tonumber(b) or 1, 0, 1)
-    local Llum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-    local k = Clamp(0.55 / math_max(Llum, 0.20), 0.60, 1.60)
-    local lr, lg, lb = r, g, b
-    if r > 0.90 and g > 0.85 and b < 0.55 then
-        lr = 1.00
-        lg = math_max(0.76, g * 0.86)
-        lb = math_max(0.24, b * 0.65)
-    end
-    return lr, lg, lb, k, Llum
-end
-
-local function ClassLuminance(r, g, b)
-    if ns.UI and ns.UI.ClassLuminance then
-        return ns.UI.ClassLuminance(r, g, b)
-    end
-    return math_max(0.12, 0.2126 * (r or 1) + 0.7152 * (g or 1) + 0.0722 * (b or 1))
-end
-
-local function ComputeTiers(r, g, b)
-    if r == nil then r, g, b = GetClassTheme() end
-    if ns.UI and ns.UI.ComputeAccentTiers then
-        return ns.UI.ComputeAccentTiers(r, g, b)
-    end
-    local lr, lg, lb, k, Llum = ComputeLightColor(r, g, b)
-    local Y = ClassLuminance(r, g, b)
-    local ySafe = math_max(Llum, 0.22)
-    local strokeAlpha = Clamp(0.36 / ySafe, 0.38, 0.82)
-    local fillAlpha   = Clamp(0.12 / ySafe, 0.11, 0.28)
-    local glowAlpha   = Clamp(0.11 / ySafe, 0.09, 0.22)
-    local tr, tg, tb = r, g, b
-    local isPriestWhite = (r >= 0.99 and g >= 0.99 and b >= 0.99)
-    if Llum < 0.45 then
-        local lift = math_min(0.42, (0.50 - Llum) / 0.55)
-        tr = r + (1 - r) * lift
-        tg = g + (1 - g) * lift
-        tb = b + (1 - b) * lift
-    elseif Llum > 0.85 and not isPriestWhite then
-        tr, tg, tb = r * 0.88, g * 0.88, b * 0.88
-    end
-    local ar = 0.65 * 0.62 + 0.35 * lr
-    local ag = 0.65 * 0.72 + 0.35 * lg
-    local ab = 0.65 * 0.88 + 0.35 * lb
-    return {
-        r = r, g = g, b = b,
-        lr = lr, lg = lg, lb = lb,
-        ar = ar, ag = ag, ab = ab,
-        k = k, L = Llum, Y = Y,
-        strokeAlpha     = strokeAlpha,
-        fillAlpha       = fillAlpha,
-        glowAlpha       = glowAlpha,
-        topLineAlpha    = Clamp(0.55 * k, 0.48, 0.92),
-        traceAlpha      = Clamp(0.85 * k, 0.55, 1.00),
-        pipeIdleA       = Clamp(0.28 * k, 0.18, 0.42),
-        pipeHoverA      = Clamp(0.42 * k, 0.26, 0.56),
-        navGlowA        = Clamp(0.18 * k, 0.12, 0.26),
-        bayGlowA        = Clamp(0.036 / Y, 0.068, 0.145),
-        watermarkRimA   = Clamp(0.062 / Y, 0.09, 0.24),
-        headerHexV37A   = Clamp(0.065 / Y, 0.11, 0.28),
-        footerGlowA     = Clamp(0.038 / Y, 0.055, 0.12),
-        cardBleedA      = Clamp(0.045 / Y, 0.065, 0.13),
-        headerHexA      = Clamp(0.062 * k, 0.042, 0.082),
-        accentText      = { tr, tg, tb, 1 },
-        accentLine      = { lr, lg, lb, strokeAlpha },
-        accentFill      = { lr, lg, lb, fillAlpha },
-        accentGlow      = { lr, lg, lb, glowAlpha },
-    }
-end
-
-local function SetGradientSafe(tex, orientation, r1, g1, b1, a1, r2, g2, b2, a2)
-    if not tex then return end
-    if tex.SetColorTexture then tex:SetColorTexture(1, 1, 1, 1) end
-    if tex.SetGradient and CreateColor then
-        tex:SetGradient(orientation, CreateColor(r1, g1, b1, a1), CreateColor(r2, g2, b2, a2))
-    elseif tex.SetColorTexture then
-        tex:SetColorTexture((r1 + r2) * 0.5, (g1 + g2) * 0.5, (b1 + b2) * 0.5, (a1 + a2) * 0.5)
-    end
-end
-
-local function DisablePixelSnap(tex)
-    if not tex then return end
-    if tex.SetSnapToPixelGrid then tex:SetSnapToPixelGrid(false) end
-    if tex.SetTexelSnappingBias then tex:SetTexelSnappingBias(0) end
-end
-
-local function SetKitCell(tex, cellName)
-    if not tex then return tex end
-    if ns.UI and ns.UI.SetKitCell then return ns.UI.SetKitCell(tex, cellName) end
-    local cell = KIT_CELLS[cellName] or KIT_CELLS["chevron-down"]
-    local pad = 0.002
-    if tex.SetTexCoord then
-        tex:SetTexCoord(cell[1] * 0.25 + pad, (cell[1] + 1) * 0.25 - pad,
-            cell[2] * 0.25 + pad, (cell[2] + 1) * 0.25 - pad)
-    end
-    return tex
-end
-
-local function MakeKitIcon(parent, cellName, size, layer)
-    local tex = parent:CreateTexture(nil, layer or "ARTWORK")
-    if size then tex:SetSize(size, size) end
-    if tex.SetTexture then tex:SetTexture(TEX.KIT) end
-    DisablePixelSnap(tex)
-    SetKitCell(tex, cellName)
-    tex.SetCell = function(s, nextCell) return SetKitCell(s, nextCell) end
-    return tex
-end
-
-local function SetAdditiveSafe(tex)
-    if tex and tex.SetBlendMode then tex:SetBlendMode("ADD") end
-end
-
-local function ApplySlice9(tex, margin)
-    if not tex then return end
-    margin = margin or 14
-    if tex.SetTextureSliceMargins then tex:SetTextureSliceMargins(margin, margin, margin, margin) end
-    if tex.SetTextureSliceMode and Enum and Enum.UITextureSliceMode then
-        tex:SetTextureSliceMode(Enum.UITextureSliceMode.Stretched)
-    end
-end
-
-local function ApplyBrushedGrain(frame, alpha, subLevel, uPhase)
-    if ns.UI and ns.UI.ApplyBrushedGrain then
-        return ns.UI.ApplyBrushedGrain(frame, alpha, subLevel, uPhase)
-    end
-    if not frame or not frame.CreateTexture then return nil end
-    local grain = frame:CreateTexture(nil, "BACKGROUND", nil, subLevel or 1)
-    grain:SetAllPoints(true)
-    if grain.SetTexture then grain:SetTexture(TEX.GRAIN, "REPEAT", "REPEAT") end
-    if uPhase and uPhase ~= 0 then
-        local function SyncGrainUV()
-            if not grain.SetTexCoord then return end
-            local fw = frame.GetWidth and frame:GetWidth()
-            local fh = frame.GetHeight and frame:GetHeight()
-            local uSpan = (type(fw) == "number" and fw > 1) and (fw / 512) or 1.60
-            local vSpan = (type(fh) == "number" and fh > 1) and (fh / 128) or 0.35
-            grain:SetTexCoord(uPhase, uPhase + uSpan, 0, vSpan)
-        end
-        SyncGrainUV()
-        if frame.HookScript then frame:HookScript("OnSizeChanged", SyncGrainUV) end
-        grain._uPhase = uPhase
-    else
-        if grain.SetHorizTile then grain:SetHorizTile(true) end
-        if grain.SetVertTile then grain:SetVertTile(true) end
-    end
-    if grain.SetVertexColor then grain:SetVertexColor(0.80, 0.87, 0.96, alpha or 0.055) end
-    DisablePixelSnap(grain)
-    frame._grainTex = grain
-    return grain
-end
-
-local function ApplyMachinedPlate(frame, fillColor, opts)
-    if ns.UI and ns.UI.ApplyMachinedPlate then
-        return ns.UI.ApplyMachinedPlate(frame, fillColor, opts)
-    end
-    if not frame or not frame.CreateTexture then return nil, nil end
-    local PAL = GetPalette()
-    local bg = fillColor or PAL.BG_CARD
-    local fill = rawget(frame, "_plateFill")
-    if not fill then
-        fill = frame:CreateTexture(nil, "BACKGROUND", nil, 0)
-        fill:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
-        fill:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        frame._plateFill = fill
-    end
-    fill:SetColorTexture(bg[1], bg[2], bg[3], bg[4] or 1)
-    local plate = rawget(frame, "_plateTex")
-    if not plate then
-        plate = frame:CreateTexture(nil, "BORDER", nil, 2)
-        plate:SetAllPoints(true)
-        if plate.SetTexture then plate:SetTexture(TEX.PLATE) end
-        ApplySlice9(plate, 14)
-        DisablePixelSnap(plate)
-        frame._plateTex = plate
-    end
-    if plate.SetVertexColor then plate:SetVertexColor(1, 1, 1, 1) end
-    return fill, plate
-end
-
-local function ApplyRecessedWell(frame, opts)
-    if ns.UI and ns.UI.ApplyRecessedWell then
-        return ns.UI.ApplyRecessedWell(frame, opts)
-    end
-    if not frame or not frame.CreateTexture then return nil, nil end
-    local PAL = GetPalette()
-    local bg = (opts and opts.fillColor) or PAL.BG_WELL
-    local fill = rawget(frame, "_wellFill")
-    if not fill then
-        fill = frame:CreateTexture(nil, "BACKGROUND", nil, 0)
-        fill:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
-        fill:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        frame._wellFill = fill
-    end
-    fill:SetColorTexture(bg[1], bg[2], bg[3], bg[4] or 1)
-    local well = rawget(frame, "_wellTex")
-    if not well then
-        well = frame:CreateTexture(nil, "BORDER", nil, 2)
-        well:SetAllPoints(true)
-        if well.SetTexture then well:SetTexture(TEX.WELL) end
-        ApplySlice9(well, 14)
-        DisablePixelSnap(well)
-        frame._wellTex = well
-    end
-    if well.SetVertexColor then well:SetVertexColor(1, 1, 1, 1) end
-    return fill, well
-end
-
-local function ApplyLightPipe(frame, opts)
-    if ns.UI and ns.UI.ApplyLightPipe then
-        return ns.UI.ApplyLightPipe(frame, opts)
-    end
-    if not frame or not frame.CreateTexture then return nil end
-    opts = opts or {}
-    local pipe = rawget(frame, "_lightPipe")
-    if not pipe then
-        local core = frame:CreateTexture(nil, "ARTWORK", nil, 2)
-        core:SetHeight(opts.coreHeight or 2)
-        core:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
-        core:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        local glow = frame:CreateTexture(nil, "ARTWORK", nil, 1)
-        glow:SetHeight(opts.glowHeight or 16)
-        glow:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
-        glow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        if glow.SetTexture then glow:SetTexture(TEX.GLOW) end
-        SetAdditiveSafe(glow)
-        DisablePixelSnap(glow)
-        pipe = { core = core, glow = glow }
-        frame._lightPipe = pipe
-    end
-    function pipe:Paint(r, g, b, state)
-        local t = ComputeTiers(r, g, b)
-        if state == "hidden" then
-            self.core:Hide(); self.glow:Hide()
-        elseif state == "disabled" then
-            self.core:SetColorTexture(t.lr, t.lg, t.lb, 0.18); self.core:Show(); self.glow:Hide()
-        elseif state == "hover" then
-            self.core:SetColorTexture(t.lr, t.lg, t.lb, 1.0); self.core:Show()
-            if self.glow.SetVertexColor then self.glow:SetVertexColor(t.lr, t.lg, t.lb, t.pipeHoverA) end
-            self.glow:Show()
-        else
-            self.core:SetColorTexture(t.lr, t.lg, t.lb, 0.95); self.core:Show()
-            if self.glow.SetVertexColor then self.glow:SetVertexColor(t.lr, t.lg, t.lb, t.pipeIdleA) end
-            self.glow:Show()
-        end
-    end
-    return pipe
-end
-
-local function AttachDropShadow(frame, outset)
-    if not frame or not frame.CreateTexture then return nil end
-    outset = outset or 18
-    local shadow = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
-    shadow:SetPoint("TOPLEFT", frame, "TOPLEFT", -outset, outset)
-    shadow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", outset, -outset)
-    if shadow.SetTexture then shadow:SetTexture(TEX.SHADOW) end
-    ApplySlice9(shadow, 20)
-    return shadow
-end
-
-local function ApplyBackdrop(frame, bg, br, bgc, bb, ba)
-    if not frame or not frame.SetBackdrop then return end
-    frame:SetBackdrop(FLAT_BACKDROP)
-    if bg then frame:SetBackdropColor(bg[1], bg[2], bg[3], bg[4] or 1) end
-    if br then frame:SetBackdropBorderColor(br, bgc, bb, ba or 1) end
-end
-
-local NUS_UI_FONT = "Interface\\AddOns\\NemUISwap\\Fonts\\Prototype.ttf"
-local LOCALE_UI_FONTS = {
-    ruRU = "Interface\\AddOns\\NemUISwap\\Fonts\\DejaVuSans.ttf",
-    koKR = "Interface\\AddOns\\NemUISwap\\Fonts\\NanumGothic-Regular.ttf",
-    zhCN = false,
-    zhTW = false,
-}
-local function LocaleUIFont()
-    local font = LOCALE_UI_FONTS[L:GetLocale()]
-    if font == false then return nil end
-    return font or NUS_UI_FONT
-end
-
-local function Reface(fs, size, flags)
-    local path = LocaleUIFont()
-    if not fs then return fs end
-    if path then
-        local _, curSize, curFlags = fs:GetFont()
-        -- UI.ApplyFont adds the per-alphabet fallback so non-Latin names do not render as boxes.
-        local applyFont = ns.UI and ns.UI.ApplyFont
-        local fontSize, fontFlags = size or curSize or 12, flags ~= nil and flags or (curFlags or "")
-        if applyFont then
-            applyFont(fs, path, fontSize, fontFlags)
-        else
-            fs:SetFont(path, fontSize, fontFlags)
-        end
-    end
-    return fs
-end
 
 -------------------------------------------------------------------------------
 -- 1. Cascading Context Menu System
@@ -1238,314 +878,25 @@ end
 -- 4. Main Window (NemFramework v3 Unified Shell)
 -------------------------------------------------------------------------------
 
-local function StyleBox(frame, r, g, b, a, borderAlpha)
-    local PAL = GetPalette()
-    ApplyBackdrop(frame,
-        { r or PAL.BG_CARD[1], g or PAL.BG_CARD[2], b or PAL.BG_CARD[3], a or PAL.BG_CARD[4] },
-        1, 1, 1, borderAlpha or PAL.BORDER_CARD[4])
-end
-
 local function CreateFlatButton(parent, width, height, text, fontSize, fontFlags, variant)
-    local PAL = GetPalette()
-    local btnVariant = variant or "default"
-    local bw, bh = width or 90, height or 26
-    local btn = CreateFrame("Button", nil, parent, "BackdropTemplate")
-    btn:SetSize(bw, bh)
-    ApplyBackdrop(btn, { 0, 0, 0, 0 }, 0, 0, 0, 0)
-    local plateFill, plateTex = ApplyMachinedPlate(btn, PAL.BG_RAISED)
-
-    -- M2 + E3: neutral machined slate + additive light pipe + primary top-down class ADD wash + 1px white specular
-    local pipe = ApplyLightPipe(btn, {
-        coreHeight = 2,
-        glowHeight = math_max(12, math_floor(bh * 0.62)),
-    })
-
-    local topWash = btn:CreateTexture(nil, "ARTWORK", nil, 0)
-    topWash:SetHeight(math_max(12, math_floor(bh * 0.55)))
-    topWash:SetPoint("TOPLEFT", btn, "TOPLEFT", 1, -1)
-    topWash:SetPoint("TOPRIGHT", btn, "TOPRIGHT", -1, -1)
-    SetAdditiveSafe(topWash)
-    topWash:Hide()
-    btn.topWash = topWash
-
-    local topSpec = btn:CreateTexture(nil, "ARTWORK", nil, 2)
-    topSpec:SetHeight(1)
-    topSpec:SetPoint("TOPLEFT", btn, "TOPLEFT", 1, -1)
-    topSpec:SetPoint("TOPRIGHT", btn, "TOPRIGHT", -1, -1)
-    topSpec:SetColorTexture(1, 1, 1, 0.07)
-    SetAdditiveSafe(topSpec)
-    topSpec:Hide()
-    btn.topSpecular = topSpec
-
-    local hl = btn:CreateTexture(nil, "HIGHLIGHT")
-    hl:SetPoint("TOPLEFT", btn, "TOPLEFT", 1, -1)
-    hl:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", -1, 1)
-    btn.hl = hl
-
-    local fs = btn:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    fs:SetPoint("CENTER", btn, "CENTER", 0, 0)
-    Reface(fs, fontSize or 11, fontFlags or "")
-    btn:SetFontString(fs)
-    btn.label = fs
-    if text then btn:SetText(text) end
-
-    local hovered = false
-    local isActive = false
-    local function Paint()
-        local r, g, b = GetClassTheme()
-        local t = ComputeTiers(r, g, b)
-        local enabled = (not btn.IsEnabled) or btn:IsEnabled()
-        if not enabled then
-            if plateFill then plateFill:SetColorTexture(0.06, 0.08, 0.12, 0.85); plateFill:Show() end
-            if plateTex then plateTex:Show() end
-            if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(1, 1, 1, 0.05) end
-            if pipe then pipe:Paint(r, g, b, (btnVariant == "primary" or isActive) and "disabled" or "hidden") end
-            topWash:Hide()
-            topSpec:Hide()
-            fs:SetTextColor(PAL.TEXT_MUTED[1], PAL.TEXT_MUTED[2], PAL.TEXT_MUTED[3], 1)
-            return
-        end
-        if btnVariant == "primary" or isActive then
-            local ctaBg = hovered and (PAL.BG_CTA_HOV or { 0.145, 0.192, 0.275, 1.00 })
-                or (PAL.BG_CTA or { 0.115, 0.152, 0.220, 0.98 })
-            if plateFill then plateFill:SetColorTexture(ctaBg[1], ctaBg[2], ctaBg[3], ctaBg[4] or 0.98); plateFill:Show() end
-            if plateTex then plateTex:Show() end
-            if btn.SetBackdropBorderColor then
-                if hovered or isActive then
-                    btn:SetBackdropBorderColor(t.lr, t.lg, t.lb, Clamp(0.32 * t.k, 0.22, 0.48))
-                else
-                    btn:SetBackdropBorderColor(1, 1, 1, 0.12)
-                end
-            end
-            if pipe then pipe:Paint(r, g, b, hovered and "hover" or "idle") end
-            SetGradientSafe(topWash, "VERTICAL", t.r, t.g, t.b, 0, t.r, t.g, t.b, hovered and 0.14 or 0.10)
-            SetAdditiveSafe(topWash)
-            topWash:Show()
-            topSpec:Show()
-            hl:SetColorTexture(1, 1, 1, 0.05)
-            fs:SetTextColor(1, 1, 1, 1)
-        else
-            if pipe then pipe:Paint(r, g, b, "hidden") end
-            topWash:Hide()
-            topSpec:Hide()
-            if plateFill then plateFill:Show() end
-            if plateTex then plateTex:Show() end
-            if hovered then
-                if plateFill then
-                    plateFill:SetColorTexture(PAL.BG_RAISED_HOV[1], PAL.BG_RAISED_HOV[2],
-                        PAL.BG_RAISED_HOV[3], PAL.BG_RAISED_HOV[4])
-                end
-                if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(1, 1, 1, 0.18) end
-            else
-                if plateFill then
-                    plateFill:SetColorTexture(PAL.BG_RAISED[1], PAL.BG_RAISED[2],
-                        PAL.BG_RAISED[3], PAL.BG_RAISED[4])
-                end
-                if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(0, 0, 0, 0) end
-            end
-            hl:SetColorTexture(1, 1, 1, 0.04)
-            fs:SetTextColor(1, 1, 1, 1)
-        end
-    end
-
-    Paint()
-    btn:SetScript("OnEnter", function() hovered = true; Paint() end)
-    btn:SetScript("OnLeave", function() hovered = false; Paint() end)
-    btn:SetScript("OnEnable", Paint)
-    btn:SetScript("OnDisable", Paint)
-    btn.SetVariant = function(_, v) btnVariant = v or "default"; Paint() end
-    btn.SetActive = function(_, active) isActive = active and true or false; btn.isActive = isActive; Paint() end
-    btn.IsActive = function() return isActive end
-    btn.Repaint = Paint
-    return btn
+    return Chrome.CreateFlatButton(parent, width or 90, height or 26, text, fontSize or 11, fontFlags, variant)
 end
 
--- E3 / R4-4: Suite checkbox delegating to NemFramework UI.CreateCheckbox (#060910 recessed well, class ADD fill + crisp tick + lock state)
 local function MakeFlatCheckBox(parent, size)
-    local PAL = GetPalette()
-    size = size or 15
-    if ns.UI and ns.UI.CreateCheckbox then
-        local cb = ns.UI.CreateCheckbox(parent, {
-            size   = size,
-            width  = size,
-            height = size,
-            theme  = GetClassTheme,
-        })
-        cb.isSuiteCheckbox = true
-        local function PaintLockOverlay()
-            local enabled = (not cb.IsEnabled) or cb:IsEnabled()
-            if not enabled and cb.isLocked then
-                if cb.checkFill then cb.checkFill:Hide() end
-                if cb.checkTick then
-                    SetKitCell(cb.checkTick, "lock")
-                    cb.checkTick:SetVertexColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 0.85)
-                    cb.checkTick:Show()
-                end
-                if cb.well and cb.well.SetBackdropBorderColor then
-                    cb.well:SetBackdropBorderColor(1, 1, 1, 0.14)
-                end
-            else
-                if cb.checkTick then
-                    SetKitCell(cb.checkTick, "check")
-                    cb.checkTick:SetVertexColor(1, 1, 1, 1)
-                end
-                if cb.PaintTheme then cb:PaintTheme() end
-            end
-        end
-        local origSetChecked = cb.SetChecked
-        cb.SetChecked = function(s, v)
-            if origSetChecked then origSetChecked(s, v and true or false) end
-            PaintLockOverlay()
-        end
-        local origSetEnabled = cb.SetEnabled
-        cb.SetEnabled = function(s, v)
-            if origSetEnabled then origSetEnabled(s, v and true or false) end
-            PaintLockOverlay()
-        end
-        cb.Repaint = PaintLockOverlay
-        PaintLockOverlay()
-        return cb
-    end
-    local cb = CreateFrame("CheckButton", nil, parent, "BackdropTemplate")
-    cb:SetSize(size, size)
-    ApplyBackdrop(cb, { 0, 0, 0, 0 }, LAYOUT.CHECKBOX_BORDER_UNCHECKED[1], LAYOUT.CHECKBOX_BORDER_UNCHECKED[2],
-        LAYOUT.CHECKBOX_BORDER_UNCHECKED[3], LAYOUT.CHECKBOX_BORDER_UNCHECKED[4])
-    ApplyRecessedWell(cb, { wellLayer = "BACKGROUND", wellSubLevel = 2 })
-
-    local glow = cb:CreateTexture(nil, "ARTWORK", nil, 0)
-    glow:SetPoint("TOPLEFT", cb, "TOPLEFT", 1, -1)
-    glow:SetPoint("BOTTOMRIGHT", cb, "BOTTOMRIGHT", -1, 1)
-    SetAdditiveSafe(glow)
-    glow:Hide()
-    cb.checkFill = glow
-
-    local glyph = MakeKitIcon(cb, "check", math_max(9, size - 5), "OVERLAY")
-    glyph:SetPoint("CENTER", cb, "CENTER", 0, 0)
-    glyph:Hide()
-    cb.checkTick = glyph
-
-    local hovered = false
-    local function Paint()
-        local t = ComputeTiers()
-        local checked = cb:GetChecked() and true or false
-        local enabled = (not cb.IsEnabled) or cb:IsEnabled()
-        if not enabled then
-            glow:Hide()
-            if cb.SetBackdropBorderColor then cb:SetBackdropBorderColor(1, 1, 1, 0.14) end
-            if cb.isLocked then
-                glyph:SetCell("lock")
-                glyph:SetVertexColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 0.85)
-                glyph:Show()
-            else
-                glyph:SetCell("check")
-                glyph:SetVertexColor(PAL.TEXT_MUTED[1], PAL.TEXT_MUTED[2], PAL.TEXT_MUTED[3], 0.75)
-                glyph:SetShown(checked)
-            end
-            return
-        end
-        glyph:SetCell("check")
-        if checked then
-            if cb.SetBackdropBorderColor then cb:SetBackdropBorderColor(t.lr, t.lg, t.lb, 0.85) end
-            glow:SetColorTexture(t.r, t.g, t.b, Clamp(0.18 / (t.Y or 0.5), 0.24, 0.44))
-            glow:Show()
-            glyph:SetVertexColor(1, 1, 1, 1)
-            glyph:Show()
-        else
-            glow:Hide()
-            if cb.SetBackdropBorderColor then
-                if hovered then
-                    cb:SetBackdropBorderColor(t.lr, t.lg, t.lb, t.strokeAlpha)
-                else
-                    cb:SetBackdropBorderColor(LAYOUT.CHECKBOX_BORDER_UNCHECKED[1], LAYOUT.CHECKBOX_BORDER_UNCHECKED[2],
-                        LAYOUT.CHECKBOX_BORDER_UNCHECKED[3], LAYOUT.CHECKBOX_BORDER_UNCHECKED[4])
-                end
-            end
-            glyph:Hide()
-        end
-    end
-
-    local origSetChecked = cb.SetChecked
-    cb.SetChecked = function(s, v)
-        if origSetChecked then origSetChecked(s, v and true or false) end
-        Paint()
-    end
-    local origSetEnabled = cb.SetEnabled
-    cb.SetEnabled = function(s, v)
-        if origSetEnabled then origSetEnabled(s, v and true or false) end
-        Paint()
-    end
-    cb:SetScript("OnEnter", function() hovered = true; Paint() end)
-    cb:SetScript("OnLeave", function() hovered = false; Paint() end)
-    cb:HookScript("OnClick", Paint)
-    cb.Repaint = Paint
-    Paint()
-    return cb
-end
-
-local function CreateFlatScrollBar(name, parent)
-    local PAL = GetPalette()
-    local sb = CreateFrame("Slider", name, parent)
-    sb:SetOrientation("VERTICAL")
-    sb:SetWidth(6)
-    sb:SetMinMaxValues(0, 0)
-    sb:SetValueStep(1)
-    sb:SetObeyStepOnDrag(true)
-    sb:SetValue(0)
-
-    local rail = sb:CreateTexture(nil, "BACKGROUND")
-    rail:SetPoint("TOPLEFT", sb, "TOPLEFT", 1, 0)
-    rail:SetPoint("BOTTOMRIGHT", sb, "BOTTOMRIGHT", -1, 0)
-    rail:SetColorTexture(PAL.SCROLL_TRACK[1], PAL.SCROLL_TRACK[2], PAL.SCROLL_TRACK[3], PAL.SCROLL_TRACK[4])
-    sb.rail = rail
-
-    local thumb = sb:CreateTexture(nil, "ARTWORK")
-    thumb:SetSize(4, 36)
-    thumb:SetColorTexture(PAL.SCROLL_THUMB[1], PAL.SCROLL_THUMB[2], PAL.SCROLL_THUMB[3], PAL.SCROLL_THUMB[4])
-    sb:SetThumbTexture(thumb)
-    sb.thumb = thumb
-
-    local function PaintThumb(active)
-        if active then
-            local t = ComputeTiers()
-            thumb:SetColorTexture(t.r, t.g, t.b, t.strokeAlpha)
-        else
-            thumb:SetColorTexture(PAL.SCROLL_THUMB[1], PAL.SCROLL_THUMB[2], PAL.SCROLL_THUMB[3], PAL.SCROLL_THUMB[4])
-        end
-    end
-    sb:SetScript("OnEnter", function() PaintThumb(true) end)
-    sb:SetScript("OnLeave", function() PaintThumb(false) end)
-    return sb
+    return Chrome.MakeFlatCheckBox(parent, size or 15, {
+        lockOverlay = true,
+        borderUnchecked = LAYOUT.CHECKBOX_BORDER_UNCHECKED,
+        wellOpts = { wellLayer = "BACKGROUND", wellSubLevel = 2 },
+    })
 end
 
 local function AttachCopiedFeedback(box, editBox)
-    local copied = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    -- Anchor in top-right header area so it never collides with box.status at BOTTOMLEFT.
-    copied:SetPoint("TOPRIGHT", box, "TOPRIGHT", -16, -16)
-    copied:SetText("|cff33ff66" .. L["Copied!"] .. "|r")
-    Reface(copied, 11, "OUTLINE")
-    copied:Hide()
-    box.copiedFS = copied
-
-    local ag = copied:CreateAnimationGroup()
-    local fade = ag:CreateAnimation("Alpha")
-    fade:SetFromAlpha(1)
-    fade:SetToAlpha(0)
-    fade:SetStartDelay(0.6)
-    fade:SetDuration(0.8)
-    ag:SetScript("OnFinished", function()
-        copied:Hide()
-        copied:SetAlpha(1)
-    end)
-
-    editBox:HookScript("OnKeyDown", function(_, key)
-        local ctrlDown = _G.IsControlKeyDown and _G.IsControlKeyDown()
-        if box.mode == "export" and ctrlDown and (key == "C" or key == "c") then
-            ag:Stop()
-            copied:SetAlpha(1)
-            copied:Show()
-            ag:Play()
-        end
-    end)
+    return Chrome.AttachCopiedFeedback(box, editBox, {
+        point = "TOPRIGHT",
+        x = -16,
+        y = -16,
+        exportOnly = true,
+    })
 end
 
 --- One box, both directions. Export fills it and selects it; import reads whatever is in
@@ -2967,7 +2318,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footerBar = footerBar
 
-    local vStr = tostring(ns.version or "v12.1.32")
+    local vStr = tostring(ns.version or "v12.1.33")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footerBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -3198,13 +2549,21 @@ function UI:ShowOptionsMenu(anchor)
         },
         {
             text = L["Addon CPU usage"],
-            checked = GetCVar("scriptProfile") == "1",
+            checked = ((C_CVar and C_CVar.GetCVar) and C_CVar.GetCVar("scriptProfile") or (GetCVar and GetCVar("scriptProfile"))) == "1",
             disabled = not CPUProbe(),
             func = function()
-                local on = GetCVar("scriptProfile") ~= "1"
-                SetCVar("scriptProfile", on and "1" or "0")
+                if InCombatLockdown and InCombatLockdown() then
+                    Say(L["Leave combat first."] or "Leave combat first.")
+                    return
+                end
+                local getCvar = (C_CVar and C_CVar.GetCVar) or GetCVar
+                local setCvar = (C_CVar and C_CVar.SetCVar) or SetCVar
+                local on = (getCvar and getCvar("scriptProfile")) ~= "1"
+                if setCvar then
+                    setCvar("scriptProfile", on and "1" or "0")
+                end
                 DiagLog("addon_mgr", "cpu: scriptProfile set to %s, reads back %s",
-                    on and "1" or "0", tostring(GetCVar("scriptProfile")))
+                    on and "1" or "0", tostring(getCvar and getCvar("scriptProfile")))
                 Say(on and L["Addon CPU usage is on. Reload to start measuring."]
                     or L["Addon CPU usage is off after the next reload."])
                 UI:Refresh()

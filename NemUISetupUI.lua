@@ -13,6 +13,7 @@
 
 local ADDON_NAME, ns = ...
 local L = ns.L
+local Chrome = ns.Chrome
 
 local string_format = string.format
 local math_floor    = math.floor
@@ -35,609 +36,37 @@ local LIST_INSET    = 6
 local LIST_HEADER_H = 24
 local ACTION_COL_W  = 120
 local MODE_COL_W    = 84
-local EMBLEM_FRAME        = "Interface\\AddOns\\NemUISwap\\Media\\emblem-frame"
-local EMBLEM_SETUP        = "Interface\\AddOns\\NemUISwap\\Media\\emblem-setup"
-local KIT_TEXTURE         = "Interface\\AddOns\\NemUISwap\\Media\\nem-kit"
-local SHADOW_TEX          = "Interface\\AddOns\\NemUISwap\\Media\\nem-shadow"
-local GRAIN_TEX           = "Interface\\AddOns\\NemUISwap\\Media\\nem-grain"
-local PLATE_TEX           = "Interface\\AddOns\\NemUISwap\\Media\\nem-plate"
-local WELL_TEX            = "Interface\\AddOns\\NemUISwap\\Media\\nem-well"
-local GLOW_TEX            = "Interface\\AddOns\\NemUISwap\\Media\\nem-glow"
-local SEAT_TEX            = "Interface\\AddOns\\NemUISwap\\Media\\nem-seat"
-local MILLED_TEX          = "Interface\\AddOns\\NemUISwap\\Media\\nem-milled-seam"
-local HEADER_HEX_TEX      = "Interface\\AddOns\\NemUISwap\\Media\\nem-header-hex"
-local BAYGLOW_TEX         = "Interface\\AddOns\\NemUISwap\\Media\\nem-bayglow"
-local WATERMARK_SETUP_TEX = "Interface\\AddOns\\NemUISwap\\Media\\emblem-watermark-setup"
-local HEX_DOT_TEX         = "Interface\\AddOns\\NemUISwap\\Media\\nem-hex-dot"
+-- Shared media & chrome tokens (emblem-setup + nem-shadow via NemUIChrome.lua)
+local EMBLEM_FRAME        = Chrome.TEX.EMBLEM_FRAME
+local EMBLEM_SETUP        = Chrome.TEX.EMBLEM_SETUP
+local GLOW_TEX            = Chrome.TEX.GLOW
+local SEAT_TEX            = Chrome.TEX.SEAT
+local MILLED_TEX          = Chrome.TEX.MILLED
+local HEADER_HEX_TEX      = Chrome.TEX.HEADER_HEX
+local BAYGLOW_TEX         = Chrome.TEX.BAYGLOW
+local WATERMARK_SETUP_TEX = Chrome.TEX.WATERMARK_SETUP
+local HEX_DOT_TEX         = Chrome.TEX.HEX_DOT
+local FLAT_BACKDROP       = Chrome.FLAT_BACKDROP
 
-local FALLBACK_PALETTE = {
-    BG_WELL        = { 0.024, 0.035, 0.063, 1.00 },
-    BG_CHROME      = { 0.063, 0.090, 0.141, 1.00 },
-    BG_CANVAS      = { 0.043, 0.063, 0.102, 1.00 },
-    BG_CANVAS_BOT  = { 0.035, 0.051, 0.086, 1.00 },
-    BG_CARD        = { 0.078, 0.114, 0.180, 1.00 },
-    BG_CARD_HEADER = { 0.102, 0.145, 0.231, 1.00 },
-    BG_RAISED      = { 0.106, 0.141, 0.208, 1.00 },
-    BG_RAISED_HOV  = { 0.137, 0.184, 0.267, 1.00 },
-    BG_CTA         = { 0.115, 0.152, 0.220, 1.00 },
-    BG_CTA_HOV     = { 0.145, 0.192, 0.275, 1.00 },
-    BORDER_NEUTRAL = { 1.0,   1.0,   1.0,   0.08 },
-    BORDER_CARD    = { 1.0,   1.0,   1.0,   0.07 },
-    BORDER_INPUT   = { 0.60,  0.72,  0.88,  0.16 },
-    HIGHLIGHT_TOP  = { 0.70,  0.82,  1.00,  0.20 },
-    TEXT_LABEL     = { 1.0,   1.0,   1.0,   1.00 },
-    TEXT_SECONDARY = { 0.58,  0.64,  0.72,  1.00 },
-    TEXT_MUTED     = { 0.40,  0.45,  0.54,  1.00 },
-    TEXT_SLASH     = { 0.54,  0.59,  0.69,  1.00 },
-    TEXT_VERSION   = { 0.58,  0.65,  0.76,  1.00 },
-    SCROLL_TRACK   = { 0.0,   0.0,   0.0,   0.34 },
-    SCROLL_THUMB   = { 0.58,  0.64,  0.72,  0.40 },
-}
-
-local KIT_CELLS = {
-    ["chevron-down"]  = { 0, 0 },
-    ["chevron-right"] = { 1, 0 },
-    ["close-x"]       = { 2, 0 },
-    ["check"]         = { 3, 0 },
-    ["lock"]          = { 0, 2 },
-    ["radio-dot"]     = { 2, 2 },
-}
-
-local FLAT_BACKDROP = {
-    bgFile   = "Interface\\Buttons\\WHITE8x8",
-    edgeFile = "Interface\\Buttons\\WHITE8x8",
-    tile     = false,
-    edgeSize = 1,
-    insets   = { left = 1, right = 1, top = 1, bottom = 1 },
-}
-
-local NUS_UI_FONT = "Interface\\AddOns\\NemUISwap\\Fonts\\Prototype.ttf"
-local LOCALE_UI_FONTS = {
-    ruRU = "Interface\\AddOns\\NemUISwap\\Fonts\\DejaVuSans.ttf",
-    koKR = "Interface\\AddOns\\NemUISwap\\Fonts\\NanumGothic-Regular.ttf",
-    zhCN = false,
-    zhTW = false,
-}
-
-local function GetPalette()
-    return (ns.UI and ns.UI.PALETTE) or FALLBACK_PALETTE
-end
-
-local function LocaleUIFont()
-    local font = LOCALE_UI_FONTS[L:GetLocale()]
-    if font == false then return nil end
-    return font or NUS_UI_FONT
-end
-
-local function Reface(fs, size, flags)
-    if not fs or not fs.GetFont or not fs.SetFont then return fs end
-    local path = LocaleUIFont()
-    if path then
-        local _, curSize, curFlags = fs:GetFont()
-        -- UI.ApplyFont adds the per-alphabet fallback so non-Latin names do not render as boxes.
-        local applyFont = ns.UI and ns.UI.ApplyFont
-        local fontSize, fontFlags = size or curSize or 12, flags ~= nil and flags or (curFlags or "")
-        if applyFont then
-            applyFont(fs, path, fontSize, fontFlags)
-        else
-            fs:SetFont(path, fontSize, fontFlags)
-        end
-    end
-    return fs
-end
-
-local function GetClassTheme()
-    if ns.GetClassTheme then return ns.GetClassTheme() end
-    local _, class = UnitClass("player")
-    if class and C_ClassColor and C_ClassColor.GetClassColor then
-        local col = C_ClassColor.GetClassColor(class)
-        if col then return col.r, col.g, col.b end
-    end
-    local rcc = _G.RAID_CLASS_COLORS and class and _G.RAID_CLASS_COLORS[class]
-    if rcc then return rcc.r, rcc.g, rcc.b end
-    return 1, 1, 1
-end
-
-local function Clamp(v, lo, hi)
-    if v ~= v then return lo end
-    if v < lo then return lo end
-    if v > hi then return hi end
-    return v
-end
-
-local function ComputeLightColor(r, g, b)
-    if ns.UI and ns.UI.ComputeLightColor then
-        return ns.UI.ComputeLightColor(r, g, b)
-    end
-    r = Clamp(tonumber(r) or 1, 0, 1)
-    g = Clamp(tonumber(g) or 1, 0, 1)
-    b = Clamp(tonumber(b) or 1, 0, 1)
-    local Llum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-    local k = Clamp(0.55 / math_max(Llum, 0.20), 0.60, 1.60)
-    local lr, lg, lb = r, g, b
-    if r > 0.90 and g > 0.85 and b < 0.55 then
-        lr = 1.00
-        lg = math_max(0.76, g * 0.86)
-        lb = math_max(0.24, b * 0.65)
-    end
-    return lr, lg, lb, k, Llum
-end
-
-local function ClassLuminance(r, g, b)
-    if ns.UI and ns.UI.ClassLuminance then
-        return ns.UI.ClassLuminance(r, g, b)
-    end
-    return math_max(0.12, 0.2126 * (r or 1) + 0.7152 * (g or 1) + 0.0722 * (b or 1))
-end
-
-local function ComputeTiers(r, g, b)
-    if r == nil then r, g, b = GetClassTheme() end
-    if ns.UI and ns.UI.ComputeAccentTiers then
-        return ns.UI.ComputeAccentTiers(r, g, b)
-    end
-    local lr, lg, lb, k, Llum = ComputeLightColor(r, g, b)
-    local Y = ClassLuminance(r, g, b)
-    local ySafe = math_max(Llum, 0.22)
-    local strokeAlpha = Clamp(0.36 / ySafe, 0.38, 0.82)
-    local fillAlpha   = Clamp(0.12 / ySafe, 0.11, 0.28)
-    local glowAlpha   = Clamp(0.11 / ySafe, 0.09, 0.22)
-    local tr, tg, tb = r, g, b
-    local isPriestWhite = (r >= 0.99 and g >= 0.99 and b >= 0.99)
-    if Llum < 0.45 then
-        local lift = math.min(0.42, (0.50 - Llum) / 0.55)
-        tr = r + (1 - r) * lift
-        tg = g + (1 - g) * lift
-        tb = b + (1 - b) * lift
-    elseif Llum > 0.85 and not isPriestWhite then
-        tr, tg, tb = r * 0.88, g * 0.88, b * 0.88
-    end
-    local ar = 0.65 * 0.62 + 0.35 * lr
-    local ag = 0.65 * 0.72 + 0.35 * lg
-    local ab = 0.65 * 0.88 + 0.35 * lb
-    return {
-        r = r, g = g, b = b,
-        lr = lr, lg = lg, lb = lb,
-        ar = ar, ag = ag, ab = ab,
-        k = k, L = Llum, Y = Y,
-        strokeAlpha     = strokeAlpha,
-        fillAlpha       = fillAlpha,
-        glowAlpha       = glowAlpha,
-        topLineAlpha    = Clamp(0.55 * k, 0.48, 0.92),
-        traceAlpha      = Clamp(0.85 * k, 0.55, 1.00),
-        pipeIdleA       = Clamp(0.28 * k, 0.18, 0.42),
-        pipeHoverA      = Clamp(0.42 * k, 0.26, 0.56),
-        bayGlowA        = Clamp(0.036 / Y, 0.068, 0.145),
-        watermarkRimA   = Clamp(0.062 / Y, 0.09, 0.24),
-        headerHexV37A   = Clamp(0.065 / Y, 0.11, 0.28),
-        footerGlowA     = Clamp(0.038 / Y, 0.055, 0.12),
-        cardBleedA      = Clamp(0.045 / Y, 0.065, 0.13),
-        headerHexA      = Clamp(0.062 * k, 0.042, 0.082),
-        accentText      = { tr, tg, tb, 1 },
-        accentLine      = { lr, lg, lb, strokeAlpha },
-        accentFill      = { lr, lg, lb, fillAlpha },
-        accentGlow      = { lr, lg, lb, glowAlpha },
-    }
-end
-
-local function SetGradientSafe(tex, orientation, r1, g1, b1, a1, r2, g2, b2, a2)
-    if not tex then return end
-    if tex.SetColorTexture then tex:SetColorTexture(1, 1, 1, 1) end
-    if tex.SetGradient and CreateColor then
-        tex:SetGradient(orientation, CreateColor(r1, g1, b1, a1), CreateColor(r2, g2, b2, a2))
-    elseif tex.SetColorTexture then
-        tex:SetColorTexture((r1 + r2) * 0.5, (g1 + g2) * 0.5, (b1 + b2) * 0.5, (a1 + a2) * 0.5)
-    end
-end
-
-local function DisablePixelSnap(tex)
-    if not tex then return end
-    if tex.SetSnapToPixelGrid then tex:SetSnapToPixelGrid(false) end
-    if tex.SetTexelSnappingBias then tex:SetTexelSnappingBias(0) end
-end
-
-local function SetKitCell(tex, cellName)
-    if not tex then return tex end
-    if ns.UI and ns.UI.SetKitCell then
-        return ns.UI.SetKitCell(tex, cellName)
-    end
-    local cell = KIT_CELLS[cellName] or KIT_CELLS["chevron-down"]
-    local pad = 0.002
-    if tex.SetTexCoord then
-        tex:SetTexCoord(cell[1] * 0.25 + pad, (cell[1] + 1) * 0.25 - pad,
-            cell[2] * 0.25 + pad, (cell[2] + 1) * 0.25 - pad)
-    end
-    return tex
-end
-
-local function MakeKitIcon(parent, cellName, size, layer)
-    local tex = parent:CreateTexture(nil, layer or "ARTWORK")
-    if size then tex:SetSize(size, size) end
-    if tex.SetTexture then tex:SetTexture(KIT_TEXTURE) end
-    DisablePixelSnap(tex)
-    SetKitCell(tex, cellName)
-    tex.SetCell = function(s, nextCell) return SetKitCell(s, nextCell) end
-    return tex
-end
-
-local function SetAdditiveSafe(tex)
-    if tex and tex.SetBlendMode then tex:SetBlendMode("ADD") end
-end
-
-local function ApplySlice9(tex, margin)
-    if not tex then return end
-    margin = margin or 14
-    if tex.SetTextureSliceMargins then tex:SetTextureSliceMargins(margin, margin, margin, margin) end
-    if tex.SetTextureSliceMode and Enum and Enum.UITextureSliceMode then
-        tex:SetTextureSliceMode(Enum.UITextureSliceMode.Stretched)
-    end
-end
-
-local function ApplyBrushedGrain(frame, alpha, subLevel, uPhase)
-    if ns.UI and ns.UI.ApplyBrushedGrain then
-        return ns.UI.ApplyBrushedGrain(frame, alpha, subLevel, uPhase)
-    end
-    if not frame or not frame.CreateTexture then return nil end
-    local grain = frame:CreateTexture(nil, "BACKGROUND", nil, subLevel or 1)
-    grain:SetAllPoints(true)
-    if grain.SetTexture then grain:SetTexture(GRAIN_TEX, "REPEAT", "REPEAT") end
-    if uPhase and uPhase ~= 0 then
-        local function SyncGrainUV()
-            if not grain.SetTexCoord then return end
-            local fw = frame.GetWidth and frame:GetWidth()
-            local fh = frame.GetHeight and frame:GetHeight()
-            local uSpan = (type(fw) == "number" and fw > 1) and (fw / 512) or 1.60
-            local vSpan = (type(fh) == "number" and fh > 1) and (fh / 128) or 0.36
-            grain:SetTexCoord(uPhase, uPhase + uSpan, 0, vSpan)
-        end
-        SyncGrainUV()
-        if frame.HookScript then frame:HookScript("OnSizeChanged", SyncGrainUV) end
-        grain._uPhase = uPhase
-    else
-        if grain.SetHorizTile then grain:SetHorizTile(true) end
-        if grain.SetVertTile then grain:SetVertTile(true) end
-    end
-    if grain.SetVertexColor then grain:SetVertexColor(0.80, 0.87, 0.96, alpha or 0.055) end
-    DisablePixelSnap(grain)
-    frame._grainTex = grain
-    return grain
-end
-
-local function ApplyMachinedPlate(frame, fillColor, opts)
-    if ns.UI and ns.UI.ApplyMachinedPlate then
-        return ns.UI.ApplyMachinedPlate(frame, fillColor, opts)
-    end
-    if not frame or not frame.CreateTexture then return nil, nil end
-    local PAL = GetPalette()
-    local bg = fillColor or PAL.BG_CARD
-    local fill = rawget(frame, "_plateFill")
-    if not fill then
-        fill = frame:CreateTexture(nil, "BACKGROUND", nil, 0)
-        fill:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
-        fill:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        frame._plateFill = fill
-    end
-    fill:SetColorTexture(bg[1], bg[2], bg[3], bg[4] or 1)
-    local plate = rawget(frame, "_plateTex")
-    if not plate then
-        plate = frame:CreateTexture(nil, "BORDER", nil, 2)
-        plate:SetAllPoints(true)
-        if plate.SetTexture then plate:SetTexture(PLATE_TEX) end
-        ApplySlice9(plate, 14)
-        DisablePixelSnap(plate)
-        frame._plateTex = plate
-    end
-    if plate.SetVertexColor then plate:SetVertexColor(1, 1, 1, 1) end
-    return fill, plate
-end
-
-local function ApplyRecessedWell(frame, opts)
-    if ns.UI and ns.UI.ApplyRecessedWell then
-        return ns.UI.ApplyRecessedWell(frame, opts)
-    end
-    if not frame or not frame.CreateTexture then return nil, nil end
-    local PAL = GetPalette()
-    local bg = (opts and opts.fillColor) or PAL.BG_WELL
-    local fill = rawget(frame, "_wellFill")
-    if not fill then
-        fill = frame:CreateTexture(nil, "BACKGROUND", nil, 0)
-        fill:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
-        fill:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        frame._wellFill = fill
-    end
-    fill:SetColorTexture(bg[1], bg[2], bg[3], bg[4] or 1)
-    local well = rawget(frame, "_wellTex")
-    if not well then
-        well = frame:CreateTexture(nil, "BORDER", nil, 2)
-        well:SetAllPoints(true)
-        if well.SetTexture then well:SetTexture(WELL_TEX) end
-        ApplySlice9(well, 14)
-        DisablePixelSnap(well)
-        frame._wellTex = well
-    end
-    if well.SetVertexColor then well:SetVertexColor(1, 1, 1, 1) end
-    return fill, well
-end
-
-local function ApplyLightPipe(frame, opts)
-    if ns.UI and ns.UI.ApplyLightPipe then
-        return ns.UI.ApplyLightPipe(frame, opts)
-    end
-    if not frame or not frame.CreateTexture then return nil end
-    opts = opts or {}
-    local pipe = rawget(frame, "_lightPipe")
-    if not pipe then
-        local core = frame:CreateTexture(nil, "ARTWORK", nil, 2)
-        core:SetHeight(opts.coreHeight or 2)
-        core:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
-        core:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        local glow = frame:CreateTexture(nil, "ARTWORK", nil, 1)
-        glow:SetHeight(opts.glowHeight or 16)
-        glow:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
-        glow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 1)
-        if glow.SetTexture then glow:SetTexture(GLOW_TEX) end
-        SetAdditiveSafe(glow)
-        DisablePixelSnap(glow)
-        pipe = { core = core, glow = glow }
-        frame._lightPipe = pipe
-    end
-    function pipe:Paint(r, g, b, state)
-        local t = ComputeTiers(r, g, b)
-        if state == "hidden" then
-            self.core:Hide(); self.glow:Hide()
-        elseif state == "disabled" then
-            self.core:SetColorTexture(t.lr, t.lg, t.lb, 0.18); self.core:Show(); self.glow:Hide()
-        elseif state == "hover" then
-            self.core:SetColorTexture(t.lr, t.lg, t.lb, 1.0); self.core:Show()
-            if self.glow.SetVertexColor then self.glow:SetVertexColor(t.lr, t.lg, t.lb, t.pipeHoverA) end
-            self.glow:Show()
-        else
-            self.core:SetColorTexture(t.lr, t.lg, t.lb, 0.95); self.core:Show()
-            if self.glow.SetVertexColor then self.glow:SetVertexColor(t.lr, t.lg, t.lb, t.pipeIdleA) end
-            self.glow:Show()
-        end
-    end
-    return pipe
-end
-
-local function AttachDropShadow(frame, outset)
-    if not frame or not frame.CreateTexture then return nil end
-    outset = outset or 18
-    local shadow = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
-    shadow:SetPoint("TOPLEFT", frame, "TOPLEFT", -outset, outset)
-    shadow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", outset, -outset)
-    if shadow.SetTexture then shadow:SetTexture(SHADOW_TEX) end
-    ApplySlice9(shadow, 20)
-    return shadow
-end
-
-local function ApplyBackdrop(frame, bg, br, bgc, bb, ba)
-    if not frame or not frame.SetBackdrop then return end
-    frame:SetBackdrop(FLAT_BACKDROP)
-    if bg then frame:SetBackdropColor(bg[1], bg[2], bg[3], bg[4] or 1) end
-    if br then frame:SetBackdropBorderColor(br, bgc, bb, ba or 1) end
-end
+local GetPalette          = Chrome.GetPalette
+local Reface              = Chrome.Reface
+local Clamp               = Chrome.Clamp
+local ClassLuminance      = Chrome.ClassLuminance
+local ComputeTiers        = Chrome.ComputeTiers
+local SetGradientSafe     = Chrome.SetGradientSafe
+local DisablePixelSnap    = Chrome.DisablePixelSnap
+local MakeKitIcon         = Chrome.MakeKitIcon
+local SetAdditiveSafe     = Chrome.SetAdditiveSafe
+local ApplyBrushedGrain   = Chrome.ApplyBrushedGrain
+local ApplyMachinedPlate  = Chrome.ApplyMachinedPlate
+local ApplyRecessedWell   = Chrome.ApplyRecessedWell
+local AttachDropShadow    = Chrome.AttachDropShadow
+local ApplyBackdrop       = Chrome.ApplyBackdrop
+local CreateFlatScrollBar = Chrome.CreateFlatScrollBar
+local AttachCopiedFeedback = Chrome.AttachCopiedFeedback
 
 local function CreateFlatButton(parent, width, height, text, fontSize, fontFlags, variant)
-    local PAL = GetPalette()
-    local btnVariant = variant or "default"
-    local bw, bh = width or 120, height or 26
-    local btn = CreateFrame("Button", nil, parent, "BackdropTemplate")
-    btn:SetSize(bw, bh)
-    ApplyBackdrop(btn, { 0, 0, 0, 0 }, 0, 0, 0, 0)
-    local plateFill, plateTex = ApplyMachinedPlate(btn, PAL.BG_RAISED)
-
-    -- M2 + E3: neutral machined slate + additive light pipe + primary top-down class ADD wash + 1px white specular
-    local pipe = ApplyLightPipe(btn, {
-        coreHeight = 2,
-        glowHeight = math_max(12, math_floor(bh * 0.62)),
-    })
-
-    local topWash = btn:CreateTexture(nil, "ARTWORK", nil, 0)
-    topWash:SetHeight(math_max(12, math_floor(bh * 0.55)))
-    topWash:SetPoint("TOPLEFT", btn, "TOPLEFT", 1, -1)
-    topWash:SetPoint("TOPRIGHT", btn, "TOPRIGHT", -1, -1)
-    SetAdditiveSafe(topWash)
-    topWash:Hide()
-    btn.topWash = topWash
-
-    local topSpec = btn:CreateTexture(nil, "ARTWORK", nil, 2)
-    topSpec:SetHeight(1)
-    topSpec:SetPoint("TOPLEFT", btn, "TOPLEFT", 1, -1)
-    topSpec:SetPoint("TOPRIGHT", btn, "TOPRIGHT", -1, -1)
-    topSpec:SetColorTexture(1, 1, 1, 0.07)
-    SetAdditiveSafe(topSpec)
-    topSpec:Hide()
-    btn.topSpecular = topSpec
-
-    local hl = btn:CreateTexture(nil, "HIGHLIGHT")
-    hl:SetPoint("TOPLEFT", btn, "TOPLEFT", 1, -1)
-    hl:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", -1, 1)
-    btn.hl = hl
-
-    local fs = btn:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    fs:SetPoint("CENTER", btn, "CENTER", 0, 0)
-    Reface(fs, fontSize or 11.5, fontFlags or "")
-    if btn.SetFontString then btn:SetFontString(fs) end
-    btn.label = fs
-
-    local lockIcon = MakeKitIcon(btn, "lock", 11, "OVERLAY")
-    lockIcon:SetPoint("RIGHT", fs, "LEFT", -6, 0)
-    lockIcon:SetVertexColor(PAL.TEXT_MUTED[1], PAL.TEXT_MUTED[2], PAL.TEXT_MUTED[3], 0.90)
-    lockIcon:Hide()
-    btn.lockIcon = lockIcon
-
-    local hovered = false
-    local function Paint()
-        local r, g, b = GetClassTheme()
-        local t = ComputeTiers(r, g, b)
-        local enabled = (not btn.IsEnabled) or btn:IsEnabled()
-        if not enabled then
-            if plateFill then plateFill:SetColorTexture(0.06, 0.08, 0.12, 0.85); plateFill:Show() end
-            if plateTex then plateTex:Show() end
-            if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(1, 1, 1, 0.05) end
-            if pipe then pipe:Paint(r, g, b, btnVariant == "primary" and "disabled" or "hidden") end
-            topWash:Hide()
-            topSpec:Hide()
-            if hl.SetColorTexture then hl:SetColorTexture(0, 0, 0, 0) end
-            fs:SetTextColor(PAL.TEXT_MUTED[1], PAL.TEXT_MUTED[2], PAL.TEXT_MUTED[3], 1)
-            if btn.showLockWhenDisabled then
-                lockIcon:Show()
-                fs:ClearAllPoints()
-                fs:SetPoint("CENTER", btn, "CENTER", 8, 0)
-            else
-                lockIcon:Hide()
-                fs:ClearAllPoints()
-                fs:SetPoint("CENTER", btn, "CENTER", 0, 0)
-            end
-            return
-        end
-        lockIcon:Hide()
-        fs:ClearAllPoints()
-        fs:SetPoint("CENTER", btn, "CENTER", 0, 0)
-        if btnVariant == "primary" then
-            local ctaBg = hovered and (PAL.BG_CTA_HOV or { 0.145, 0.192, 0.275, 1.00 })
-                or (PAL.BG_CTA or { 0.115, 0.152, 0.220, 0.98 })
-            if plateFill then plateFill:SetColorTexture(ctaBg[1], ctaBg[2], ctaBg[3], ctaBg[4] or 0.98); plateFill:Show() end
-            if plateTex then plateTex:Show() end
-            if btn.SetBackdropBorderColor then
-                if hovered then
-                    btn:SetBackdropBorderColor(t.lr, t.lg, t.lb, Clamp(0.32 * t.k, 0.22, 0.48))
-                else
-                    btn:SetBackdropBorderColor(1, 1, 1, 0.12)
-                end
-            end
-            if pipe then pipe:Paint(r, g, b, hovered and "hover" or "idle") end
-            SetGradientSafe(topWash, "VERTICAL", t.r, t.g, t.b, 0, t.r, t.g, t.b, hovered and 0.14 or 0.10)
-            SetAdditiveSafe(topWash)
-            topWash:Show()
-            topSpec:Show()
-            hl:SetColorTexture(1, 1, 1, 0.05)
-            fs:SetTextColor(1, 1, 1, 1)
-        elseif btnVariant == "danger" then
-            if pipe then pipe:Paint(r, g, b, "hidden") end
-            topWash:Hide()
-            topSpec:Hide()
-            if hovered then
-                if plateFill then plateFill:SetColorTexture(0.78, 0.18, 0.18, 0.28); plateFill:Show() end
-                if plateTex then plateTex:Hide() end
-                if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(0.94, 0.27, 0.27, 0.60) end
-                fs:SetTextColor(1.0, 0.86, 0.86, 1)
-            else
-                if plateFill then plateFill:Hide() end
-                if plateTex then plateTex:Hide() end
-                if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(1, 1, 1, 0.08) end
-                fs:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
-            end
-            hl:SetColorTexture(0, 0, 0, 0)
-        else
-            if pipe then pipe:Paint(r, g, b, "hidden") end
-            topWash:Hide()
-            topSpec:Hide()
-            if plateFill then plateFill:Show() end
-            if plateTex then plateTex:Show() end
-            if hovered then
-                if plateFill then
-                    plateFill:SetColorTexture(PAL.BG_RAISED_HOV[1], PAL.BG_RAISED_HOV[2],
-                        PAL.BG_RAISED_HOV[3], PAL.BG_RAISED_HOV[4])
-                end
-                if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(1, 1, 1, 0.18) end
-            else
-                if plateFill then
-                    plateFill:SetColorTexture(PAL.BG_RAISED[1], PAL.BG_RAISED[2],
-                        PAL.BG_RAISED[3], PAL.BG_RAISED[4])
-                end
-                if btn.SetBackdropBorderColor then btn:SetBackdropBorderColor(0, 0, 0, 0) end
-            end
-            hl:SetColorTexture(1, 1, 1, 0.04)
-            fs:SetTextColor(1, 1, 1, 1)
-        end
-    end
-
-    btn:SetText(text or "")
-    Paint()
-    btn:SetScript("OnEnter", function() hovered = true; Paint() end)
-    btn:SetScript("OnLeave", function() hovered = false; Paint() end)
-    btn:SetScript("OnEnable", Paint)
-    btn:SetScript("OnDisable", Paint)
-    btn.SetVariant = function(_, v) btnVariant = v or "default"; Paint() end
-    btn.Repaint = Paint
-    return btn
-end
-
-local function CreateFlatScrollBar(name, parent)
-    local PAL = GetPalette()
-    local sb = CreateFrame("Slider", name, parent)
-    if sb.SetOrientation then sb:SetOrientation("VERTICAL") end
-    sb:SetWidth(6)
-    sb:SetMinMaxValues(0, 0)
-    sb:SetValueStep(1)
-    if sb.SetObeyStepOnDrag then sb:SetObeyStepOnDrag(true) end
-    sb:SetValue(0)
-
-    local rail = sb:CreateTexture(nil, "BACKGROUND")
-    rail:SetPoint("TOPLEFT", sb, "TOPLEFT", 1, 0)
-    rail:SetPoint("BOTTOMRIGHT", sb, "BOTTOMRIGHT", -1, 0)
-    rail:SetColorTexture(PAL.SCROLL_TRACK[1], PAL.SCROLL_TRACK[2], PAL.SCROLL_TRACK[3], PAL.SCROLL_TRACK[4])
-    sb.rail = rail
-
-    local thumb = sb:CreateTexture(nil, "ARTWORK")
-    thumb:SetSize(4, 36)
-    thumb:SetColorTexture(PAL.SCROLL_THUMB[1], PAL.SCROLL_THUMB[2], PAL.SCROLL_THUMB[3], PAL.SCROLL_THUMB[4])
-    if sb.SetThumbTexture then sb:SetThumbTexture(thumb) end
-    sb.thumb = thumb
-
-    local function PaintThumb(active)
-        if active then
-            local t = ComputeTiers()
-            thumb:SetColorTexture(t.r, t.g, t.b, t.strokeAlpha)
-        else
-            thumb:SetColorTexture(PAL.SCROLL_THUMB[1], PAL.SCROLL_THUMB[2], PAL.SCROLL_THUMB[3], PAL.SCROLL_THUMB[4])
-        end
-    end
-    sb:SetScript("OnEnter", function() PaintThumb(true) end)
-    sb:SetScript("OnLeave", function() PaintThumb(false) end)
-    return sb
-end
-
-local function AttachCopiedFeedback(box, editBox)
-    local copied = box.copiedFS
-    local ag = box._copiedAnim
-    if not copied then
-        copied = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        copied:SetPoint("BOTTOMLEFT", box, "BOTTOMLEFT", 16, 16)
-        copied:SetText("|cff33ff66" .. (L["Copied!"] or "Copied!") .. "|r")
-        Reface(copied, 11, "OUTLINE")
-        copied:Hide()
-        box.copiedFS = copied
-
-        if copied.CreateAnimationGroup then
-            ag = copied:CreateAnimationGroup()
-            local fade = ag:CreateAnimation("Alpha")
-            if fade then
-                fade:SetFromAlpha(1)
-                fade:SetToAlpha(0)
-                fade:SetStartDelay(0.6)
-                fade:SetDuration(0.8)
-            end
-            ag:SetScript("OnFinished", function()
-                copied:Hide()
-                if copied.SetAlpha then copied:SetAlpha(1) end
-            end)
-        end
-        box._copiedAnim = ag
-    end
-
-    if editBox and editBox.HookScript then
-        editBox:HookScript("OnKeyDown", function(_, key)
-            local ctrlDown = _G.IsControlKeyDown and _G.IsControlKeyDown()
-            if ctrlDown and (key == "C" or key == "c") then
-                if ag then ag:Stop() end
-                if copied.SetAlpha then copied:SetAlpha(1) end
-                copied:Show()
-                if ag then ag:Play() end
-            end
-        end)
-    end
+    return Chrome.CreateFlatButton(parent, width, height, text, fontSize, fontFlags, variant, { withLockIcon = true })
 end
 
 local function IsPlayerRogue()
@@ -862,124 +291,9 @@ local function ReadCheck(cb, default)
     return default
 end
 
--------------------------------------------------------------------------------
--- Master Addon Catalog (70 addons)
--------------------------------------------------------------------------------
-UI.ALL_ADDONS = {
-    -- Core UI & Nem: Alerts (Tab 2 & Tab 3 shared - 24 addons)
-    { folder = "EnhanceQoL", title = "Enhance QoL Core", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1076354" },
-    { folder = "Chattynator", title = "Chattynator", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1273281" },
-    { folder = "MiniAuras", title = "MiniAuras", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1439482" },
-    { folder = "NemDpsAlerts", title = "Nem: DPS Alerts", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1687081" },
-    { folder = "NemHealerAlerts", title = "Nem: Healer Alerts", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1501031" },
-    { folder = "NemPetAlerts", title = "Nem: Pet Alerts", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1480244" },
-    { folder = "NemTankAlerts", title = "Nem: Tank Alerts", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/1687083" },
-    { folder = "FrameColor", title = "FrameColor", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/693720" },
-    { folder = "HealthBarColor", title = "HealthBarColor", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/682398" },
-    { folder = "Masque", title = "Masque", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/13592" },
-    { folder = "Masque_RetinaReborn", title = "Masque: RetinaReborn", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/415741" },
-    { folder = "Masque_Serenity", title = "Masque: Serenity", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/13601" },
-    { folder = "MasqueBlizzBars", title = "Masque Blizzard Bars", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/694481" },
-    { folder = "BlizzBuffsFacade", title = "Masque Skinner: Blizz Buffs", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/27778" },
-    { folder = "SharedMedia", title = "SharedMedia", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/14638" },
-    { folder = "MiniOvershields", title = "MiniOvershields", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/1429179" },
-    { folder = "OPie", title = "OPie", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/19406" },
-    { folder = "Baganator", title = "Baganator", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/914482" },
-    { folder = "Syndicator", title = "Syndicator", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/988370" },
-    { folder = "Myslot", title = "Myslot", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/48863" },
-    { folder = "MacroToolkit", title = "Macro Toolkit", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/47117" },
-    { folder = "TalentLoadoutsEx", title = "Talent Loadout Ex", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/730873" },
-    { folder = "TalentTreeTweaks", title = "Talent Tree Tweaks", tab = "core", section = "core", hasProfile = true, url = "https://www.curseforge.com/projects/678792" },
-    { folder = "AdvancedInterfaceOptions", title = "Advanced Interface Options", tab = "core", section = "core", hasProfile = false, url = "https://www.curseforge.com/projects/99982" },
-
-    -- PvE Dungeons & Raids (Tab 2 specific - 9 addons)
-    { folder = "BigWigs", title = "BigWigs", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/2382" },
-    { folder = "LittleWigs", title = "LittleWigs", tab = "pve", section = "pve_dungeons", hasProfile = false, url = "https://www.curseforge.com/projects/4383" },
-    { folder = "Platynator", title = "Platynator", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/1361299" },
-    { folder = "WarpDeplete", title = "WarpDeplete", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/460155" },
-    { folder = "CooldownManagerCentered", title = "Cooldown Manager Centered", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/1393605" },
-    { folder = "!WilduTools", title = "!WilduTools", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/1386859" },
-    { folder = "KeystoneLoot", title = "KeystoneLoot", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/879797" },
-    { folder = "RaiderIO", title = "Raider.IO", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/279257" },
-    { folder = "PremadeGroupsFilter", title = "Premade Groups Filter", tab = "pve", section = "pve_dungeons", hasProfile = true, url = "https://www.curseforge.com/projects/102896" },
-
-    -- PvP Arenas & Battlegrounds (Tab 3 specific - 8 addons)
-    { folder = "sArena_Reloaded", title = "sArena Reloaded", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/1351104" },
-    { folder = "BattleGroundEnemiesFixed", title = "BattleGroundEnemiesFixed", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/1444858" },
-    { folder = "BetterBlizzPlates", title = "BetterBlizzPlates", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/913377" },
-    { folder = "BetterBlizzFrames", title = "BetterBlizzFrames", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/940950" },
-    { folder = "FrameSort", title = "FrameSort", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/709847" },
-    { folder = "Capping", title = "Capping", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/20143" },
-    { folder = "BattlegroundWinConditions", title = "Battleground Win Conditions", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/932307" },
-    { folder = "MiniTabTarget", title = "MiniTabTarget", tab = "pvp", section = "pvp_arenas", hasProfile = true, url = "https://www.curseforge.com/projects/1418962" },
-
-    -- Bonus: World & Quests (Tab 4 - 8 addons)
-    { folder = "Plumber", title = "Plumber", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/888580" },
-    { folder = "DialogueUI", title = "Dialogue UI", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/989270" },
-    { folder = "WaypointUI", title = "Waypoint UI", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/1275146" },
-    { folder = "WorldQuestTracker", title = "World Quest Tracker", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/100610" },
-    { folder = "Falcon", title = "Skyriding Falcon", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/1403108" },
-    { folder = "CityGuide", title = "City Guide", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/1361657" },
-    { folder = "TeleportMenu", title = "Teleport Menu", tab = "bonus", section = "bonus_world", hasProfile = false, url = "https://www.curseforge.com/projects/1087836" },
-    { folder = "APR", title = "Azeroth Pilot Reloaded", tab = "bonus", section = "bonus_world", hasProfile = true, url = "https://www.curseforge.com/projects/618667" },
-
-    -- Bonus: Interface & Tooltips (Tab 4 - 10 addons)
-    { folder = "BetterCharacterPanel", title = "BetterCharacterPanel", tab = "bonus", section = "bonus_interface", hasProfile = false, url = "https://www.curseforge.com/projects/419433" },
-    { folder = "TrueStatValues", title = "True Stat Values", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/437378" },
-    { folder = "HarreksAdvancedTooltips", title = "Harreks Advanced Tooltips", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/973046" },
-    { folder = "idTip", title = "idTip", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/24541" },
-    { folder = "MinimapButtonButton", title = "MinimapButtonButton", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/446096" },
-    { folder = "MovableLFGEye", title = "Movable LFG Eye", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/1397310" },
-    { folder = "MiniHider", title = "MiniHider", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/1420904" },
-    { folder = "MiniRangeFader", title = "MiniRangeFader", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/1447128" },
-    { folder = "MiniCombatNotifier", title = "MiniCombatNotifier", tab = "bonus", section = "bonus_interface", hasProfile = true, url = "https://www.curseforge.com/projects/1421099" },
-    { folder = "Simulationcraft", title = "Simulationcraft", tab = "bonus", section = "bonus_interface", hasProfile = false, url = "https://www.curseforge.com/projects/82745" },
-
-    -- Bonus: Economy & Professions (Tab 4 - 2 addons)
-    { folder = "Auctionator", title = "Auctionator", tab = "bonus", section = "bonus_economy", hasProfile = true, url = "https://www.curseforge.com/projects/6124" },
-    { folder = "VendorFilter", title = "Vendor Filter", tab = "bonus", section = "bonus_economy", hasProfile = true, url = "https://www.curseforge.com/projects/1366459" },
-
-    -- Bonus: PvE & PvP Companions (Tab 4 - 8 addons)
-    { folder = "PVPHUB", title = "PVPHUB", tab = "bonus", section = "bonus_companions", hasProfile = false, url = "https://www.curseforge.com/projects/1278845" },
-    { folder = "RCT", title = "Hated Crate Tracker", tab = "bonus", section = "bonus_companions", hasProfile = false, url = "https://www.curseforge.com/projects/1346323" },
-    { folder = "MiniHonorCapped", title = "MiniHonorCapped", tab = "bonus", section = "bonus_companions", hasProfile = false, url = "https://www.curseforge.com/projects/1418708" },
-    { folder = "MiniWinLoss", title = "MiniWinLoss", tab = "bonus", section = "bonus_companions", hasProfile = false, url = "https://www.curseforge.com/projects/1419503" },
-    { folder = "MiniSurrender", title = "MiniSurrender", tab = "bonus", section = "bonus_companions", hasProfile = false, url = "https://www.curseforge.com/projects/1419004" },
-    { folder = "GladiatorShuffleBlitzWinsTracker", title = "GladiatorShuffleBlitzWinsTracker", tab = "bonus", section = "bonus_companions", hasProfile = false, url = "https://www.curseforge.com/projects/453750" },
-    { folder = "BugSack", title = "BugSack", tab = "bonus", section = "bonus_interface", hasProfile = false, url = "https://www.curseforge.com/projects/6273" },
-    { folder = "!BugGrabber", title = "!BugGrabber", tab = "bonus", section = "bonus_interface", hasProfile = false, url = "https://www.curseforge.com/projects/13344" },
-}
-
--------------------------------------------------------------------------------
--- Profile tiers (2026-11-22, .claude/specs/2026-11-22-fresh-install/profile-verdicts.md)
--- core: the profile is the Nem UI, ticked by default. optional: small visible changes, offered
--- unticked. personal: the author's own rings, bars and macros, offered unticked. archived: the
--- profile is the addon's defaults, so it is not offered. Archived profiles stay in Data/ so a
--- tier can be changed back here without regenerating anything.
--------------------------------------------------------------------------------
-UI.PROFILE_TIERS = {
-    EnhanceQoL = "core", MiniAuras = "core", Chattynator = "core", Platynator = "core",
-    BetterBlizzPlates = "core", BetterBlizzFrames = "core", sArena_Reloaded = "core",
-    CooldownManagerCentered = "core", BattleGroundEnemiesFixed = "core", Masque = "core",
-    MiniHider = "core", BigWigs = "core", FrameColor = "core", Capping = "core",
-    WarpDeplete = "core", FrameSort = "core", BattlegroundWinConditions = "core", RaiderIO = "core",
-    KeystoneLoot = "core", APR = "core",
-
-    Falcon = "optional", Plumber = "optional",
-    DialogueUI = "optional", Baganator = "optional", ["!WilduTools"] = "optional",
-    CityGuide = "optional", MinimapButtonButton = "optional", MovableLFGEye = "optional",
-    HealthBarColor = "optional", Auctionator = "optional", MiniCombatNotifier = "optional",
-    idTip = "optional", TalentLoadoutsEx = "optional",
-
-    OPie = "personal", Myslot = "personal", MacroToolkit = "personal",
-    TalentTreeTweaks = "personal",
-
-    NemDpsAlerts = "archived", NemHealerAlerts = "archived",
-    NemPetAlerts = "archived", NemTankAlerts = "archived", WorldQuestTracker = "archived",
-    PremadeGroupsFilter = "archived", WaypointUI = "archived",
-    HarreksAdvancedTooltips = "archived", MiniRangeFader = "archived", MiniTabTarget = "archived",
-    VendorFilter = "archived", TrueStatValues = "archived",
-}
+-- Master Addon Catalog & Profile Tiers live in NemPackCatalog.lua.
+UI.ALL_ADDONS = ns.PackCatalog and ns.PackCatalog.ALL_ADDONS or {}
+UI.PROFILE_TIERS = ns.PackCatalog and ns.PackCatalog.PROFILE_TIERS or {}
 
 local function Tier(addon)
     if not (addon and addon.hasProfile) then return nil end
@@ -2276,101 +1590,8 @@ local function EditModeReady()
     return true
 end
 
--- E3 / R4-4: Suite checkbox delegating to NemFramework UI.CreateCheckbox (#060910 recessed well, class ADD fill + crisp tick)
 local function MakeFlatCheckBox(parent, size)
-    size = size or 16
-    if ns.UI and ns.UI.CreateCheckbox then
-        local cb = ns.UI.CreateCheckbox(parent, {
-            size   = size,
-            width  = size,
-            height = size,
-            theme  = GetClassTheme,
-        })
-        cb.isSuiteCheckbox = true
-        local origSetChecked = cb.SetChecked
-        cb.SetChecked = function(s, v)
-            if origSetChecked then origSetChecked(s, v and true or false) end
-            if s.PaintTheme then s:PaintTheme() end
-        end
-        local origSetEnabled = cb.SetEnabled
-        cb.SetEnabled = function(s, v)
-            local en = v and true or false
-            if origSetEnabled then origSetEnabled(s, en) end
-            if s.SetAlpha then s:SetAlpha(en and 1 or 0.45) end
-            if s.PaintTheme then s:PaintTheme() end
-        end
-        cb.Repaint = function()
-            if cb.PaintTheme then cb:PaintTheme() end
-        end
-        return cb
-    end
-    local PAL = GetPalette()
-    local cb = CreateFrame("CheckButton", nil, parent, "BackdropTemplate")
-    cb:SetSize(size, size)
-    ApplyBackdrop(cb, { 0, 0, 0, 0 }, PAL.BORDER_INPUT[1], PAL.BORDER_INPUT[2],
-        PAL.BORDER_INPUT[3], PAL.BORDER_INPUT[4])
-    ApplyRecessedWell(cb)
-
-    local glow = cb:CreateTexture(nil, "ARTWORK", nil, 0)
-    glow:SetPoint("TOPLEFT", cb, "TOPLEFT", 1, -1)
-    glow:SetPoint("BOTTOMRIGHT", cb, "BOTTOMRIGHT", -1, 1)
-    SetAdditiveSafe(glow)
-    glow:Hide()
-    cb.checkFill = glow
-
-    local glyph = MakeKitIcon(cb, "check", math_max(9, size - 5), "OVERLAY")
-    glyph:SetPoint("CENTER", cb, "CENTER", 0, 0)
-    glyph:Hide()
-    cb.checkTick = glyph
-
-    local hovered = false
-    local function Paint()
-        local t = ComputeTiers()
-        local checked = cb:GetChecked() and true or false
-        local enabled = (not cb.IsEnabled) or cb:IsEnabled()
-        if not enabled then
-            glow:Hide()
-            if cb.SetBackdropBorderColor then cb:SetBackdropBorderColor(1, 1, 1, 0.06) end
-            glyph:SetShown(checked)
-            glyph:SetVertexColor(PAL.TEXT_MUTED[1], PAL.TEXT_MUTED[2], PAL.TEXT_MUTED[3], 0.65)
-            return
-        end
-        if checked then
-            if cb.SetBackdropBorderColor then cb:SetBackdropBorderColor(t.lr, t.lg, t.lb, 0.85) end
-            glow:SetColorTexture(t.r, t.g, t.b, Clamp(0.18 / (t.Y or 0.5), 0.24, 0.44))
-            glow:Show()
-            glyph:SetVertexColor(1, 1, 1, 1)
-            glyph:Show()
-        else
-            glow:Hide()
-            if cb.SetBackdropBorderColor then
-                if hovered then
-                    cb:SetBackdropBorderColor(t.lr, t.lg, t.lb, t.strokeAlpha)
-                else
-                    cb:SetBackdropBorderColor(PAL.BORDER_INPUT[1], PAL.BORDER_INPUT[2],
-                        PAL.BORDER_INPUT[3], PAL.BORDER_INPUT[4])
-                end
-            end
-            glyph:Hide()
-        end
-    end
-
-    local origSetChecked = cb.SetChecked
-    cb.SetChecked = function(s, v)
-        if origSetChecked then origSetChecked(s, v and true or false) end
-        Paint()
-    end
-    local origSetEnabled = cb.SetEnabled
-    cb.SetEnabled = function(s, v)
-        if origSetEnabled then origSetEnabled(s, v and true or false) end
-        Paint()
-    end
-    cb:SetScript("OnEnter", function() hovered = true; Paint() end)
-    cb:SetScript("OnLeave", function() hovered = false; Paint() end)
-    cb:HookScript("OnClick", Paint)
-    cb.Repaint = Paint
-    Paint()
-    return cb
+    return Chrome.MakeFlatCheckBox(parent, size or 16, { dimDisabled = true })
 end
 
 -- M4: Circular radio control using nem-kit (2,2) radio-dot ring + dark cavity + glowing class dot
@@ -5246,7 +4467,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footer = footer
 
-    local vStr = tostring(ns.version or "v12.1.32")
+    local vStr = tostring(ns.version or "v12.1.33")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footer:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -5511,17 +4732,7 @@ local function VerifyLine(v)
     return "|cff33ff66" .. L["Last install verified."] .. "|r"
 end
 
-local function SafePlain(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local ok, a, b = pcall(fn, ...)
-    if not ok then return nil end
-    local isSec = _G.issecretvalue
-    if isSec and (isSec(a) or isSec(b)) then
-        if isSec(a) then a = nil end
-        if isSec(b) then b = nil end
-    end
-    return (type(a) == "string" and a ~= "" and a) or nil, (type(b) == "string" and b ~= "" and b) or nil
-end
+local SafePlain = ns.SafePlain
 
 local function HasAnySelectedAddon(self)
     local allAddons = self.ALL_ADDONS
@@ -5598,12 +4809,7 @@ function UI:Refresh()
     self:UpdateWowUpImportButton()
     local f = self.frame
 
-    local name, surname = SafePlain(_G.UnitNameUnmodified or UnitName, "player")
-    if not name then
-        name, surname = SafePlain(UnitName, "player")
-    end
-    local realm = SafePlain(GetRealmName)
-    local className = SafePlain(UnitClass, "player") or "Class"
+    local className = (SafePlain and SafePlain(UnitClass, "player")) or "Class"
     local isRogue = IsPlayerRogue()
     local isSource = (ns.IsSourceAccount and ns.IsSourceAccount())
     local inCombat = (InCombatLockdown and InCombatLockdown())
@@ -5618,16 +4824,7 @@ function UI:Refresh()
             math_floor(t.accentText[2] * 255),
             math_floor(t.accentText[3] * 255))
         -- G4: Avoid trailing "Name - " on blank-realm regional Forever servers; guard secret values.
-        local charLabel
-        if name and realm then
-            charLabel = string_format("%s - %s", name, realm)
-        elseif name and surname then
-            charLabel = string_format("%s %s", name, surname)
-        elseif name then
-            charLabel = name
-        else
-            charLabel = "Player"
-        end
+        local charLabel = ns.FormatPlayerDisplayName and ns.FormatPlayerDisplayName() or "Player"
         self.identTitle:SetText(string_format("%s  (|cff%s%s|r)", charLabel, hex, className))
     end
     if self.identSub then

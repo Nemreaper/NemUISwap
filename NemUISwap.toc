@@ -7,7 +7,7 @@
 ## AddonCompartmentFuncOnEnter: NemUISwap_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: NemUISwap_OnAddonCompartmentLeave
 ## Author: Nemreaper
-## Version: 12.1.32
+## Version: 12.1.33
 ## OptionalDeps: LibSharedMedia-3.0, SharedMedia
 ## SavedVariables: NemUISwapSV, NemUISwapBackupSV, NemDiagnosticsDB
 ## X-License: MIT
@@ -20,6 +20,7 @@ Libs\LibDeflate\LibDeflateBounded.lua
 
 NemFramework.lua
 NemDiagnostics.lua
+NemRuntime.lua
 
 Locales\Locale.lua
 Locales\enUS.lua
@@ -34,13 +35,20 @@ Locales\ruRU.lua
 Locales\zhCN.lua
 Locales\zhTW.lua
 
+NemUIChrome.lua
+
 NemAddonSetCodec.lua
 NemAddonManager.lua
 NemAddonManagerUI.lua
 
 NemUIInstallerEngine.lua
+NemEditModeStore.lua
+NemBackupStore.lua
 Data\Data.xml
 NemUIInstallerWriters.lua
+NemPackCatalog.lua
 NemUISetupUI.lua
 NemMasqueClassColor.lua
 NemUISwap.lua
+NemUISwapOverlays.lua
+NemUISwapOptionsUI.lua

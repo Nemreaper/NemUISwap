@@ -40,8 +40,7 @@ local function Text(s)
 end
 
 local function IsSecret(v)
-    local check = _G.issecretvalue
-    return check ~= nil and check(v) == true
+    return ns.IsSecretValue and ns.IsSecretValue(v) or false
 end
 
 -- nil means unknown, never "no name".
@@ -79,31 +78,14 @@ local function DescribeCall(fn, two, ...)
     return DescribeVal(a)
 end
 
-local function SafeCall(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    local ok, a, b = pcall(fn, ...)
-    if not ok then return nil end
-    return a, b
-end
+local SafeCall = ns.SafeCall
 
 -- true, false, or nil when the rule cannot be read.
-local function RegionalNames()
-    local fn = _G.RegionalUniqueNamesEnabled
-    if type(fn) ~= "function" then return false end
-    local ok, on = pcall(fn)
-    if not ok or IsSecret(on) then return nil end
-    return on and true or false
-end
+local RegionalNames = ns.IsRegionalUniqueNames
 
 local function RegionalTwoName()
-    local name, surname = SafeCall(_G.UnitNameUnmodified, "player")
-    name, surname = Plain(name), Plain(surname)
-    if name == nil or surname == nil then
-        local uName, uSurname = SafeCall(UnitName, "player")
-        name, surname = Plain(uName), Plain(uSurname)
-    end
-    if name == nil or surname == nil then return nil end
-    return name .. " " .. surname
+    local full = ns.ReadRegionalTwoName(Plain)
+    return full
 end
 
 -- Mirrors the charKey of AceDB-3.0 minor 40 as bundled on Forever.
@@ -113,10 +95,7 @@ local function AceKey()
     if regional then
         return RegionalTwoName()
     end
-    local name = Plain((SafeCall(_G.UnitNameUnmodified, "player")))
-    if name == nil then
-        name = Plain((SafeCall(UnitName, "player")))
-    end
+    local name = ns.ReadPlayerFirstName(Plain)
     local realm = Plain((SafeCall(GetRealmName)))
     if name == nil or realm == nil then return nil end
     return name .. " - " .. realm
@@ -129,10 +108,7 @@ local function NemKey()
     if regional then
         return RegionalTwoName()
     end
-    local name = Plain((SafeCall(_G.UnitNameUnmodified, "player")))
-    if name == nil then
-        name = Plain((SafeCall(UnitName, "player")))
-    end
+    local name = ns.ReadPlayerFirstName(Plain)
     local realm = PlainOrEmpty((SafeCall(GetRealmName)))
     if name == nil or realm == nil then return nil end
     return name .. " - " .. realm

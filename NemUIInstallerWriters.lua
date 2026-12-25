@@ -588,28 +588,11 @@ end
 local MASQUE_MANAGED_COLOR_LAYERS = { "Normal", "Pushed", "Checked", "Highlight", "Flash" }
 
 local function IsMasqueGroupDisabled(groups, groupID, grp)
-    if type(grp) == "table" and grp.Disabled == true then
-        return true
+    local mcc = ns.MasqueClassColor
+    if type(mcc) == "table" and type(mcc.IsSavedGroupDisabled) == "function" then
+        return mcc.IsSavedGroupDisabled(groups, groupID, grp)
     end
-    if type(groupID) == "string" and type(groups) == "table" then
-        local pos = 1
-        while true do
-            local sep = groupID:find("_", pos, true)
-            if not sep then break end
-            if sep > 1 then
-                local parentEntry = groups[groupID:sub(1, sep - 1)]
-                if type(parentEntry) == "table" and parentEntry.Disabled == true then
-                    return true
-                end
-            end
-            pos = sep + 1
-        end
-        local rootEntry = groups["Masque"]
-        if groupID ~= "Masque" and type(rootEntry) == "table" and rootEntry.Disabled == true then
-            return true
-        end
-    end
-    return false
+    return type(grp) == "table" and grp.Disabled == true
 end
 
 local function StripMasqueManagedColors(profiles)
@@ -771,15 +754,18 @@ W.eqol = {
 
 local MYSLOT_PREFIX = "Nem: "
 local MYSLOT_MAX_PROFILES_COUNT = 100
+local MYSLOT_MAX_DECOMPRESSED_BYTES = 1048576
 
 local function DecodeMyslotBlob(blob)
     if type(blob) ~= "string" or blob == "" then return nil end
     if not _G.LibStub then return nil end
-    local okLib, LD = pcall(_G.LibStub, "LibDeflate", true)
-    if not okLib or type(LD) ~= "table" then return nil end
+    local okLib, LD = pcall(_G.LibStub, "LibDeflate-NemUISwap", true)
+    if not okLib or type(LD) ~= "table" or type(LD.DecompressDeflateWithLimit) ~= "function" then
+        return nil
+    end
     local compressed = LD:DecodeForPrint(blob)
     if type(compressed) ~= "string" then return nil end
-    local raw = LD:DecompressDeflate(compressed)
+    local raw = LD:DecompressDeflateWithLimit(compressed, MYSLOT_MAX_DECOMPRESSED_BYTES)
     if type(raw) ~= "string" then return nil end
     local out = {}
     local pos, total = 1, #raw
