@@ -886,6 +886,9 @@ local t = {
     ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "窄螢幕自動適配介面縮放（16:10 / 3:2）",
     ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "在窄於 16:9 的螢幕上自動調整介面縮放（例如 16:10 筆電使用 0.72，下限 0.65），避免快捷列與聊天視窗重疊。16:9、21:9 與 32:9 保持不變。",
     ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "已為多解析度對齊更新 %d 個未修改的插件錨點（您的自訂修改已保留）。",
+    ["commands: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]"] = "指令：/nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]",
+    ["  /nemui opens options · /nemui toggle (or swap) flips PvE/PvP · /NemPvE and /NemPvP swap directly · /nemui minimap toggles the minimap button · /nemui migrate-editmode runs Edit Mode layout migration."] = "  /nemui 開啟選項 · /nemui toggle（或 swap）切換 PvE/PvP · /NemPvE 與 /NemPvP 直接切換 · /nemui minimap 切換小地圖按鈕 · /nemui migrate-editmode 執行編輯模式版面遷移。",
+    ["  Rollbacks: /nemui undo = Staged Swap Undo · /nemui restore = Last-Good Addon Restore · Setup Backup Restore is in /nemsetup (or /nemui Preferences)."] = "  還原：/nemui undo = 取消待執行切換 · /nemui restore = 還原上次正常插件狀態 · 安裝備份還原位於 /nemsetup（或 /nemui 偏好設定）。",
 }
 
 L:RegisterLocale("zhTW", t)

@@ -512,8 +512,8 @@ local function ApplyCooldownViewerLayout(data)
             return false, tostring(failureReason or "Cooldown Viewer unavailable")
         end
     end
-    -- Pass 1 arg only: on 12.2+, autoReload defaults to false so SetLayoutData never triggers
-    -- a premature reload before sv.installed/sv.verify/HandOff complete.
+    -- Pass 1 arg only: stays compatible with 12.1.7 and keeps 12.2+ autoReload=false (so
+    -- COOLDOWN_VIEWER_DATA_SAVED skips CooldownViewerSettings:LoadCooldownSettings before our ReloadUI).
     local ok, err = pcall(cv.SetLayoutData, data)
     if not ok then
         return false, tostring(err)

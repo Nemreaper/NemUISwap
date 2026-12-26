@@ -886,6 +886,9 @@ local t = {
     ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "Adatta scala IU su schermi stretti (16:10 / 3:2)",
     ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "Regola automaticamente la scala dell'IU su schermi più stretti di 16:9 (es. 0,72 su laptop 16:10, minimo 0,65) per evitare sovrapposizioni tra barre e chat. Invariato su 16:9, 21:9 e 32:9.",
     ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "Aggiornati %d ancoraggi addon non modificati per tutte le risoluzioni (le tue modifiche sono rimaste intatte).",
+    ["commands: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]"] = "comandi: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]",
+    ["  /nemui opens options · /nemui toggle (or swap) flips PvE/PvP · /NemPvE and /NemPvP swap directly · /nemui minimap toggles the minimap button · /nemui migrate-editmode runs Edit Mode layout migration."] = "  /nemui apre opzioni · /nemui toggle (o swap) alterna PvE/PvP · /NemPvE e /NemPvP scambiano subito · /nemui minimap mostra/nasconde il pulsante minimappa · /nemui migrate-editmode esegue la migrazione dei layout Modalità modifica.",
+    ["  Rollbacks: /nemui undo = Staged Swap Undo · /nemui restore = Last-Good Addon Restore · Setup Backup Restore is in /nemsetup (or /nemui Preferences)."] = "  Ripristini: /nemui undo = Annulla cambio in attesa · /nemui restore = Ripristina ultimo stato valido degli addon · Ripristino backup Config. IU è in /nemsetup (o /nemui Preferenze).",
 }
 
 L:RegisterLocale("itIT", t)

@@ -886,6 +886,9 @@ local t = {
     ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "좁은 화면 비율 맞춤 UI 크기 (16:10 / 3:2)",
     ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "16:9보다 좁은 화면(예: 16:10 노트북 0.72, 하한 0.65)에서 행동 단축바와 대화창이 겹치지 않도록 UI 크기를 자동으로 조정합니다. 16:9, 21:9, 32:9에서는 변경되지 않습니다.",
     ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "해상도 정렬을 위해 수정되지 않은 애드온 기준점 %d개를 업데이트했습니다(사용자 수정 사항 유지).",
+    ["commands: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]"] = "명령어: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]",
+    ["  /nemui opens options · /nemui toggle (or swap) flips PvE/PvP · /NemPvE and /NemPvP swap directly · /nemui minimap toggles the minimap button · /nemui migrate-editmode runs Edit Mode layout migration."] = "  /nemui 옵션 열기 · /nemui toggle(또는 swap) PvE/PvP 전환 · /NemPvE 및 /NemPvP 바로 전환 · /nemui minimap 미니맵 버튼 전환 · /nemui migrate-editmode 편집 모드 레이아웃 마이그레이션 실행.",
+    ["  Rollbacks: /nemui undo = Staged Swap Undo · /nemui restore = Last-Good Addon Restore · Setup Backup Restore is in /nemsetup (or /nemui Preferences)."] = "  복원: /nemui undo = 대기 중인 전환 취소 · /nemui restore = 최근 정상 애드온 상태 복원 · 설정 백업 복원은 /nemsetup(또는 /nemui 환경설정)에 있습니다.",
 }
 
 L:RegisterLocale("koKR", t)

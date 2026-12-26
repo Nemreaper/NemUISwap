@@ -886,6 +886,9 @@ local t = {
     ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "Adapter l'échelle de l'IU aux écrans étroits (16:10 / 3:2)",
     ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "Ajuste automatiquement l'échelle de l'IU sur les écrans plus étroits que 16:9 (ex. 0,72 sur PC portables 16:10, minimum 0,65) afin que les barres et la discussion ne se chevauchent jamais. Inchangé en 16:9, 21:9 et 32:9.",
     ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "%d ancre(s) d'addon non modifiée(s) ajustée(s) pour toutes les résolutions (vos modifications sont conservées).",
+    ["commands: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]"] = "commandes : /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]",
+    ["  /nemui opens options · /nemui toggle (or swap) flips PvE/PvP · /NemPvE and /NemPvP swap directly · /nemui minimap toggles the minimap button · /nemui migrate-editmode runs Edit Mode layout migration."] = "  /nemui ouvre les options · /nemui toggle (ou swap) bascule PvE/PvP · /NemPvE et /NemPvP basculent directement · /nemui minimap affiche/masque le bouton de minicarte · /nemui migrate-editmode lance la migration des dispositions du Mode Édition.",
+    ["  Rollbacks: /nemui undo = Staged Swap Undo · /nemui restore = Last-Good Addon Restore · Setup Backup Restore is in /nemsetup (or /nemui Preferences)."] = "  Restaurations : /nemui undo = Annuler la bascule en attente · /nemui restore = Restaurer le dernier état valide des addons · La restauration de sauvegarde Config. IU est dans /nemsetup (ou /nemui Préférences).",
 }
 
 L:RegisterLocale("frFR", t)

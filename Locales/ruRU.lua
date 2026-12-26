@@ -886,6 +886,9 @@ local t = {
     ["Aspect-fit UI Scale on narrow screens (16:10 / 3:2)"] = "Подгонять масштаб интерфейса под узкие экраны (16:10 / 3:2)",
     ["Automatically adjusts UI Scale on screens narrower than 16:9 (e.g. 0.72 on 16:10 laptops, floor 0.65) so bars and chat never overlap. Unchanged on 16:9, 21:9, and 32:9."] = "Автоматически подстраивает масштаб интерфейса на экранах уже 16:9 (напр. 0.72 на ноутбуках 16:10, минимум 0.65), чтобы панели и чат не перекрывались. Без изменений на 16:9, 21:9 и 32:9.",
     ["Updated %d untouched addon anchor(s) for cross-resolution alignment (your edits were preserved)."] = "Обновлено %d нетронутых привязок аддонов для всех разрешений (ваши правки сохранены).",
+    ["commands: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]"] = "команды: /nemui [swap | toggle | pve | pvp | undo | addons | setup | minimap | masque | migrate-editmode | restore | status | diag]",
+    ["  /nemui opens options · /nemui toggle (or swap) flips PvE/PvP · /NemPvE and /NemPvP swap directly · /nemui minimap toggles the minimap button · /nemui migrate-editmode runs Edit Mode layout migration."] = "  /nemui открывает настройки · /nemui toggle (или swap) переключает PvE/PvP · /NemPvE и /NemPvP переключают сразу · /nemui minimap переключает кнопку у миникарты · /nemui migrate-editmode запускает миграцию макетов Режима редактирования.",
+    ["  Rollbacks: /nemui undo = Staged Swap Undo · /nemui restore = Last-Good Addon Restore · Setup Backup Restore is in /nemsetup (or /nemui Preferences)."] = "  Откат: /nemui undo = Отмена подготовленного переключения · /nemui restore = Восстановление последнего рабочего набора аддонов · Восстановление резервной копии в /nemsetup (или /nemui Предпочтения).",
 }
 
 L:RegisterLocale("ruRU", t)

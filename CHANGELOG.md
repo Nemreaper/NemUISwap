@@ -2,6 +2,12 @@
 
 ---
 
+## v12.1.35 — December 26, 2026
+
+- **Hex-Only AddOn List Icon:** Wired a new miniature hex-only AddOn List icon (`Media/addon-icon.tga`) in both Retail and WoW Forever TOCs while keeping existing logo and border assets intact.
+- **Slash-Help Locale Parity & Coverage Guard:** Added 3 missing slash-help locale keys across all 11 locales (`enUS` + 10 locales) and expanded runtime `L[]` locale-key drift test coverage.
+- **Patch 12.2 Edit Mode Readiness:** Added Patch 12.2 Edit Mode `BossFrameContainer` (`3.8`) generator mapping and combat-lockdown `SetLayoutData` test coverage as forward-compatibility preparation while keeping live 12.1.7 layouts intact.
+
 ## v12.1.34 — December 25, 2026
 
 - **Addon Manager Checkbox Anchor Fix:** Fixed the `Nem: Addon Manager` (`/nemaddons`) `Load out of date AddOns` checkbox overlapping the `Not in set` filter tab when the Categories panel is open across all 11 locales by re-anchoring it cleanly onto the bottom stats row.
