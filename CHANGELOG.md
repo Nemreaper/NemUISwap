@@ -2,6 +2,12 @@
 
 ---
 
+## v12.1.34 — December 25, 2026
+
+- **Addon Manager Checkbox Anchor Fix:** Fixed the `Nem: Addon Manager` (`/nemaddons`) `Load out of date AddOns` checkbox overlapping the `Not in set` filter tab when the Categories panel is open across all 11 locales by re-anchoring it cleanly onto the bottom stats row.
+- **Unobstructed Live HUD Preview Stage:** Moved the `NemFramework` Live HUD Preview alert-name pill into the top header strip, keeping the 62px calibration stage unobstructed.
+- **Pooled Shared Diagnostics:** Pooled `NemDiagnostics` log formatting and ring-buffer entries to eliminate diagnostic GC churn.
+
 ## v12.1.33 — December 25, 2026
 
 - **Modularized Core, Installer & Runtime Subsystems:** Extracted `NemRuntime.lua`, `NemUIChrome.lua` (delegating directly to `NemFramework`), `EditModeStore`, `BackupStore`, `PackCatalog`, and dedicated engine, overlay, and options UI modules for cleaner separation of concerns.

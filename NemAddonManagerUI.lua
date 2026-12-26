@@ -1763,6 +1763,12 @@ function UI:CreateFrame()
     -- M6: Dedicated "Not in set" quick-filter pill beside the 4-segment bar
     local notInSetBtn = AM.CreateFlatButton(f, 84, 24, L["Not in set"] or "Not in set", 10.5, "", "default")
     notInSetBtn:SetPoint("LEFT", filterBar, "RIGHT", 6, 0)
+    AM.FitButton(notInSetBtn, 84)
+    local maxNotInSetW = math_max(84, (AM.LAYOUT.FRAME_WIDTH or 820) - 32 - (AM.LAYOUT.SIDEBAR_WIDTH or 190) - 8 - 370 - 6)
+    if notInSetBtn:GetWidth() > maxNotInSetW then
+        notInSetBtn:SetWidth(maxNotInSetW)
+        AM.ClampLabel(notInSetBtn, maxNotInSetW - 12)
+    end
     if notInSetBtn.SetFrameLevel then notInSetBtn:SetFrameLevel(baseLvl + 2) end
     notInSetBtn:SetScript("OnClick", function()
         UI.filterNotInSet = not UI.filterNotInSet
@@ -1960,58 +1966,6 @@ function UI:CreateFrame()
     listContainer.topCatchlight = listCatch
     listContainer:SetClipsChildren(true)
     f.listContainer = listContainer
-
-    -- F10: "Load out of date AddOns" toggle, right-aligned on the Smart Filter Bar row
-    local outOfDateBtn = CreateFrame("Button", nil, f)
-    outOfDateBtn:SetHeight(24)
-    outOfDateBtn:SetPoint("BOTTOMRIGHT", listContainer, "TOPRIGHT", -2, 6)
-    if outOfDateBtn.SetFrameLevel then outOfDateBtn:SetFrameLevel(baseLvl + 2) end
-
-    local oodCheck = AM.MakeFlatCheckBox(outOfDateBtn, 14)
-    oodCheck:SetPoint("LEFT", outOfDateBtn, "LEFT", 0, 0)
-    if oodCheck.EnableMouse then oodCheck:EnableMouse(false) end
-
-    local oodLabel = outOfDateBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    oodLabel:SetPoint("LEFT", oodCheck, "RIGHT", 6, 0)
-    AM.Reface(oodLabel, 11, "")
-    oodLabel:SetTextColor(1, 1, 1, 1)
-    oodLabel:SetText(L["Load out of date AddOns"] or _G.ADDON_LOAD_OUT_OF_DATE or "Load out of date AddOns")
-
-    local labelW = (oodLabel.GetStringWidth and oodLabel:GetStringWidth()) or 140
-    if type(labelW) ~= "number" or labelW < 60 then labelW = 140 end
-    local maxOodW = math_max(80, (f:GetWidth() or 760) - 32 - 370 - 12)
-    outOfDateBtn:SetWidth(math_min(maxOodW, math_floor(14 + 6 + labelW + 4 + 0.5)))
-
-    outOfDateBtn:SetScript("OnEnter", function()
-        local ti = ComputeTiers()
-        local target = oodCheck.well or oodCheck
-        if target and target.SetBackdropBorderColor then
-            target:SetBackdropBorderColor(ti.lr, ti.lg, ti.lb, ti.strokeAlpha)
-        end
-    end)
-    outOfDateBtn:SetScript("OnLeave", function()
-        if oodCheck.Repaint then oodCheck:Repaint() end
-    end)
-    AM.AddTip(outOfDateBtn,
-        L["Load out of date AddOns"] or _G.ADDON_LOAD_OUT_OF_DATE or "Load out of date AddOns",
-        L["Allows addons marked for an older WoW interface version to load after a reload. If the client restricts changing this in-game, toggle it from Character Select -> AddOns."])
-
-    outOfDateBtn:SetScript("OnClick", function()
-        if GuardCombat() then return end
-        local want = not Mgr:IsOutOfDateLoadingEnabled()
-        local ok, changed = Mgr:SetOutOfDateLoadingEnabled(want)
-        oodCheck:SetChecked(Mgr:IsOutOfDateLoadingEnabled())
-        if not ok or not changed then
-            Say(L["Could not toggle 'Load out of date AddOns' in-game. Enable it from Character Select -> AddOns."]
-                or "Could not toggle 'Load out of date AddOns' in-game. Enable it from Character Select -> AddOns.")
-        end
-        UI:Refresh()
-    end)
-
-    outOfDateBtn.check = oodCheck
-    outOfDateBtn.label = oodLabel
-    f.outOfDateBtn = outOfDateBtn
-    f.outOfDateCheck = oodCheck
 
     -- Calm CPU summary bar + crisp 1px neutral horizontal divider (M3)
     local cpuBar = CreateFrame("Frame", nil, listContainer)
@@ -2264,18 +2218,82 @@ function UI:CreateFrame()
     ---------------------------------------------------------------------------
     -- Status line and Footer Bar (S0-CNC #101724 + E3 speculars + right class glow echo + version + Apply CTA)
     ---------------------------------------------------------------------------
-    -- Parented to canvasBay (OVERLAY) so statusText & pendingText stay above canvasBay's BACKGROUND baySatinGrad
-    local statusText = canvasBay:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    statusText:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18, 52)
-    statusText:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
-    AM.Reface(statusText, 10.5, "")
-    f.statusText = statusText
+    -- F10: "Load out of date AddOns" toggle, right-aligned on the full-width bottom stats row
+    -- so narrowing the list pane when Categories opens can never collide with the filter tabs.
+    local outOfDateBtn = CreateFrame("Button", nil, f)
+    outOfDateBtn:SetHeight(22)
+    outOfDateBtn:SetPoint("RIGHT", f, "BOTTOMRIGHT", -16, 60)
+    if outOfDateBtn.SetFrameLevel then outOfDateBtn:SetFrameLevel(baseLvl + 2) end
 
+    local oodCheck = AM.MakeFlatCheckBox(outOfDateBtn, 14)
+    oodCheck:SetPoint("LEFT", outOfDateBtn, "LEFT", 0, 0)
+    if oodCheck.EnableMouse then oodCheck:EnableMouse(false) end
+
+    local oodLabel = outOfDateBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    oodLabel:SetPoint("LEFT", oodCheck, "RIGHT", 6, 0)
+    oodLabel:SetPoint("RIGHT", outOfDateBtn, "RIGHT", -2, 0)
+    oodLabel:SetJustifyH("LEFT")
+    oodLabel:SetWordWrap(false)
+    AM.Reface(oodLabel, 11, "")
+    oodLabel:SetTextColor(1, 1, 1, 1)
+    oodLabel:SetText(L["Load out of date AddOns"] or _G.ADDON_LOAD_OUT_OF_DATE or "Load out of date AddOns")
+
+    local labelW = oodLabel.GetUnboundedStringWidth and oodLabel:GetUnboundedStringWidth()
+    if type(labelW) ~= "number" or labelW <= 0 then
+        labelW = oodLabel.GetStringWidth and oodLabel:GetStringWidth()
+    end
+    if type(labelW) ~= "number" or labelW <= 0 then labelW = 140 end
+    local maxOodW = math_max(120, math_floor(((f:GetWidth() or AM.LAYOUT.FRAME_WIDTH) - 34) * 0.36))
+    outOfDateBtn:SetWidth(math_min(maxOodW, math.ceil(14 + 6 + labelW + 4)))
+
+    outOfDateBtn:SetScript("OnEnter", function()
+        local ti = AM.ComputeTiers()
+        local target = oodCheck.well or oodCheck
+        if target and target.SetBackdropBorderColor then
+            target:SetBackdropBorderColor(ti.lr, ti.lg, ti.lb, ti.strokeAlpha)
+        end
+    end)
+    outOfDateBtn:SetScript("OnLeave", function()
+        if oodCheck.Repaint then oodCheck:Repaint() end
+    end)
+    AM.AddTip(outOfDateBtn,
+        L["Load out of date AddOns"] or _G.ADDON_LOAD_OUT_OF_DATE or "Load out of date AddOns",
+        L["Allows addons marked for an older WoW interface version to load after a reload. If the client restricts changing this in-game, toggle it from Character Select -> AddOns."])
+
+    outOfDateBtn:SetScript("OnClick", function()
+        if GuardCombat() then return end
+        local want = not Mgr:IsOutOfDateLoadingEnabled()
+        local ok, changed = Mgr:SetOutOfDateLoadingEnabled(want)
+        oodCheck:SetChecked(Mgr:IsOutOfDateLoadingEnabled())
+        if not ok or not changed then
+            Say(L["Could not toggle 'Load out of date AddOns' in-game. Enable it from Character Select -> AddOns."]
+                or "Could not toggle 'Load out of date AddOns' in-game. Enable it from Character Select -> AddOns.")
+        end
+        UI:Refresh()
+    end)
+
+    outOfDateBtn.check = oodCheck
+    outOfDateBtn.label = oodLabel
+    f.outOfDateBtn = outOfDateBtn
+    f.outOfDateCheck = oodCheck
+
+    -- Parented to canvasBay (OVERLAY) so statusText & pendingText stay above canvasBay's BACKGROUND baySatinGrad
     local pendingText = canvasBay:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    pendingText:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -18, 52)
+    pendingText:SetPoint("RIGHT", outOfDateBtn, "LEFT", -12, 0)
+    pendingText:SetJustifyH("RIGHT")
+    pendingText:SetWordWrap(false)
     pendingText:Hide()
     AM.Reface(pendingText, 10.5, "")
     f.pendingText = pendingText
+
+    local statusText = canvasBay:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    statusText:SetPoint("LEFT", f, "BOTTOMLEFT", 18, 60)
+    statusText:SetPoint("RIGHT", outOfDateBtn, "LEFT", -12, 0)
+    statusText:SetJustifyH("LEFT")
+    statusText:SetWordWrap(false)
+    statusText:SetTextColor(PAL.TEXT_SECONDARY[1], PAL.TEXT_SECONDARY[2], PAL.TEXT_SECONDARY[3], 1)
+    AM.Reface(statusText, 10.5, "")
+    f.statusText = statusText
 
     local footerBar = CreateFrame("Frame", nil, f, "BackdropTemplate")
     footerBar:SetHeight(44)
@@ -2318,7 +2336,7 @@ function UI:CreateFrame()
     footerDiv:SetColorTexture(1, 1, 1, 0.08)
     f.footerBar = footerBar
 
-    local vStr = tostring(ns.version or "v12.1.33")
+    local vStr = tostring(ns.version or "v12.1.34")
     if vStr ~= "" and not vStr:match("^[vV]") then vStr = "v" .. vStr end
     local verCol = PAL.TEXT_VERSION or { 0.58, 0.65, 0.76, 1.00 }
     local versionFS = footerBar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -3073,6 +3091,11 @@ function UI:Refresh()
     if pending > 0 then
         f.pendingText:SetText(string_format("|cffffaa00" .. L["%d changes pending"] .. "|r", pending))
     end
+    if f.statusText and f.outOfDateBtn then
+        f.statusText:ClearAllPoints()
+        f.statusText:SetPoint("LEFT", f, "BOTTOMLEFT", 18, 60)
+        f.statusText:SetPoint("RIGHT", (pending > 0 and f.pendingText) or f.outOfDateBtn, "LEFT", -12, 0)
+    end
 end
 
 function UI:Open()
@@ -3110,6 +3133,7 @@ function UI:Open()
     if f.btnOptions and f.btnOptions.SetFrameLevel then f.btnOptions:SetFrameLevel(baseLvl + 2) end
     if f.searchBox and f.searchBox.SetFrameLevel then f.searchBox:SetFrameLevel(baseLvl + 2) end
     if f.filterBar and f.filterBar.SetFrameLevel then f.filterBar:SetFrameLevel(baseLvl + 2) end
+    if f.notInSetFilterBtn and f.notInSetFilterBtn.SetFrameLevel then f.notInSetFilterBtn:SetFrameLevel(baseLvl + 2) end
     if f.outOfDateBtn and f.outOfDateBtn.SetFrameLevel then f.outOfDateBtn:SetFrameLevel(baseLvl + 2) end
     if f.listContainer and f.listContainer.SetFrameLevel then f.listContainer:SetFrameLevel(baseLvl + 2) end
     if f.sidebar and f.sidebar.SetFrameLevel then f.sidebar:SetFrameLevel(baseLvl + 2) end
