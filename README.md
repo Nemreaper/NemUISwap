@@ -6,6 +6,20 @@ One-click PvE and PvP UI swapper for addons, profiles, CVars, and Edit Mode with
 
 ![Nem: UI Swap](images/cover.png)
 
+## Video Demo
+
+[![Watch Nem: UI Swap Demo on YouTube](https://i.ytimg.com/vi/OBkc3M8tK90/maxresdefault.jpg)](https://youtu.be/OBkc3M8tK90)
+
+*Click to watch the 1:47 walkthrough on YouTube ([full video](https://youtu.be/OBkc3M8tK90) · [30s Short](https://youtube.com/shorts/zfnzSv1mtF8)).*
+
+
+## Video Demo
+
+[![Watch Nem: UI Swap Demo on YouTube](https://i.ytimg.com/vi/OBkc3M8tK90/maxresdefault.jpg)](https://youtu.be/OBkc3M8tK90)
+
+*Click to watch the 1:47 walkthrough on YouTube ([full video](https://youtu.be/OBkc3M8tK90) · [30s Short](https://youtube.com/shorts/zfnzSv1mtF8)).*
+
+
 <details>
 <summary>Screenshots</summary>
 
